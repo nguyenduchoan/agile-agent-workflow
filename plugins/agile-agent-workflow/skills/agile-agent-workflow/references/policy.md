@@ -118,6 +118,18 @@ Use `backlog` or `ready` for planned work and `in_progress` for assigned work.
 Use `blocked` with the reason and next step. Mark `review` only after completing the checks.
 The helper validates structure. A reviewer must still verify the truth of the evidence.
 
+### Product tasks
+
+With `--milestone`, the helper also manages `milestone` and `role` and appends an English or
+Vietnamese [delivery worksheet](delivery.md) after the project template. Keep these headings stable.
+Hand off roles explicitly. A change of owner alone keeps the current role. The registry records
+the reviewed sections as digests and the history of handoffs. The review draft includes the worksheet.
+A fresh reservation always starts at BA, even for an adopted record with later-stage notes.
+New 2.2 milestone reservations also require [Business Review](business-review.md). The decision
+is held in the registry and checked when handing off and preparing closure. Do not paste an
+approval into task metadata. A 2.1 reservation without the new registry key keeps its original
+gates. Finish it with its original helper before upgrading all installed copies together.
+
 ## Registry
 
 Ownership lives outside the working tree in `<git-common-dir>/agent-workflow/registry.json`, shared by all
