@@ -4,7 +4,7 @@
 
 [English guide](README.md) · [Hướng dẫn cho trợ lý](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [Giấy phép MIT](LICENSE)
 
-**Bản thử nghiệm công khai 2.0.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
+**Bản thử nghiệm công khai 2.2.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
 Mỗi công việc có một người phụ trách, một thư mục Git riêng và kết quả kiểm chứng trước khi gộp mã.
 Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ điều phối.
 
@@ -13,11 +13,106 @@ Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ đi�
 Bản [tiện ích thử nghiệm](plugins/agile-agent-workflow) dùng chung tên và biểu tượng cho Codex và Claude Code.
 Có thể [xem bộ nhận diện](brand/README.md) và thử trên máy trong thời gian thu thập phản hồi.
 
+## Business Review trước khi giao Dev
+
+Giữ bốn vai trò. Với công việc mới có mốc MVP, UAT hoặc PROD, BA phải mô tả lúc chưa có dữ liệu,
+một vòng nghiệp vụ trọn vẹn và ranh giới giữa thử nghiệm với sản phẩm. SA tự tìm trường hợp kết quả
+sai nhưng kiểm tra cũ vẫn đạt. QC chạy lại trường hợp ấy và đối chiếu mã AC ở `QC.business`.
+
+| Lựa chọn của SA | Hệ quả |
+| --- | --- |
+| `PASS` | Cho phép bàn giao Dev theo nội dung đã xét. Ghi rõ lý do, không suy ra khách đã nghiệm thu. |
+| `RETURN` | Trả về BA trong cùng lệnh, cần `--to-owner ba` và `--reason`. Sau khi sửa phải duyệt lại. |
+| `BLOCK` | Tạm dừng khi cần khách quyết định. Ghi câu hỏi và hệ quả, không tự tạo câu trả lời. |
+
+Ví dụ khi thiếu cách bắt đầu, SA chạy `python3 "$helper" business-review --id slots --owner sa --decision RETURN --to-owner ba --reason "Chưa rõ ai mở ca đầu tiên và khi hết ca khách làm gì."`.
+Nếu thay đổi phần đã xét, kể cả mở rộng phạm vi tệp, phải quay lại vai trò liên quan và duyệt lại.
+Công cụ kiểm tra nội dung đã duyệt có đổi hay thiếu bằng chứng. Agent chịu trách nhiệm đánh giá nghiệp vụ.
+Xem [cách đánh giá và lệnh](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/business-review.md).
+Công việc đang giữ chỗ từ 2.1 và công việc không chọn mốc vẫn theo quy tắc cũ.
+Khi nâng cấp hãy đồng bộ cả gói trên các thư mục làm việc.
+
+## Từ yêu cầu chung chung tới bản có thể nghiệm thu
+
+Bắt đầu với một câu của khách. Ví dụ có thể giao cho agent như sau.
+
+> $agile-agent-workflow Khách chỉ nói “Tôi muốn làm web đặt lịch cho salon”.
+> Hãy làm BA trước, cho tôi xem luồng đề xuất, rủi ro nghiệp vụ, những gì cần hỏi và mock thô
+> nếu cần. Sau đó để SA phản biện phương án MVP. Dừng trước khi viết mã.
+
+Xem [cách BA trả lời và SA phản biện bằng tiếng Việt](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/example.vi.md)
+và [mock có thể bấm thử](examples/salon.html) (tải xuống và mở trong trình duyệt).
+BA cần làm rõ **khi nào khách thật sự có lịch**. SA cần phân biệt **hai khách cùng đặt một giờ**
+với **một khách gửi lại vì mất phản hồi**. Mỗi tình huống cần kết quả khác nhau.
+
+| Mốc cần đạt | Nội dung phải làm rõ trước khi Dev | Điều cần chứng minh |
+| --- | --- | --- |
+| MVP | Ai gặp vấn đề, giả thuyết về giá trị, một luồng trọn vẹn, lỗi chính và giới hạn | Demo thành công và thất bại, cách đo xem có nên làm tiếp |
+| UAT | Vai trò, dữ liệu mẫu, kịch bản nghiệm thu, tích hợp, người quyết định và điều kiện đạt | Kết quả từng kịch bản, lỗi đã kiểm tra lại, trạng thái xác nhận thực tế của khách |
+| PROD | Dữ liệu thật, tải, phân quyền, giám sát, đầu mối xử lý sự cố và điều kiện dừng | Kiểm tra phát hành, cảnh báo, diễn tập khôi phục và rủi ro còn lại |
+
+Chọn mốc cho từng phần việc. Có thể bắt đầu thẳng ở UAT hay PROD. Nếu chưa rõ, BA đề xuất MVP
+để trao đổi. Mốc sản phẩm và mức rủi ro kỹ thuật độc lập. MVP và UAT tối thiểu là `STANDARD`,
+PROD luôn là `STRICT`. Sửa lỗi kỹ thuật thông thường vẫn dùng lệnh cũ khi bỏ `--milestone`.
+
+Để giao trọn một vòng khi dự án đã cài công cụ, có thể dùng mẫu sau.
+
+> $agile-agent-workflow Thực hiện [yêu cầu] ở mốc [MVP/UAT/PROD]. Dùng agent riêng cho
+> BA, SA, Dev và QC nếu có thể. BA trao đổi với tôi bằng tiếng Việt và đưa ra đề xuất trước khi hỏi.
+> SA tìm điểm sai trong đề xuất rồi thiết kế. Chỉ giao Dev phần đủ rõ. QC kiểm tra độc lập từng tiêu chí,
+> trả lỗi về đúng vai trò. Chuẩn bị bản để tôi duyệt. Chưa đẩy mã, gộp nhánh hay triển khai.
+
+### Thử ngay từ thư mục mã nguồn
+
+```sh
+python3 plugins/agile-agent-workflow/skills/agile-agent-workflow/scripts/workflow.py brief --milestone mvp --lang vi
+```
+
+Lệnh chỉ in mẫu làm việc, chưa cần dự án Git. Agent dùng [hướng dẫn khám phá yêu cầu](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/discovery.md)
+để phát triển câu trả lời. Muốn triển khai, hãy cài bộ công cụ và lưu thiết lập vào nhánh nền trước.
+
+### Bàn giao trong dự án đã cài
+
+Ví dụ dùng dự án cục bộ, nhánh `main` và các đường dẫn minh họa. Chạy từ gốc dự án, thay phạm vi
+theo mã thực tế. Mỗi lệnh bàn giao chỉ chạy sau khi vai trò tương ứng đã hoàn thành công việc.
+
+```sh
+helper=.agents/skills/agile-agent-workflow/scripts/workflow.py
+python3 "$helper" sync --no-fetch
+python3 "$helper" status --format text
+python3 "$helper" start --id slots --owner ba --milestone mvp --title "Đặt khung giờ" \
+  --base main --target main --scope src/slots.py --scope tests/test_slots.py
+cd .local/worktrees/slots
+python3 "$helper" check --id slots --owner ba
+```
+
+1. BA điền các mục `BA.*` trong hồ sơ `document`, gồm tiêu chí thành công và thất bại. Phân biệt
+   dữ kiện, giả định, đề xuất và quyết định còn chờ. Ghi `BLOCKER` nếu có điểm chưa thể giao Dev.
+   Sau đó chạy `python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA`.
+2. SA đối chiếu mã, phản biện quy tắc, chọn phương án và ánh xạ từng mã AC với phép kiểm tra.
+   Khi đủ căn cứ, chạy `python3 "$helper" business-review --id slots --owner sa --decision PASS --reason "Lễ tân đối chiếu được một lịch duy nhất sau khi khách gửi lại."`.
+   Sau đó dùng `python3 "$helper" handoff --id slots --from-owner sa --to-owner dev --to-role DEV`.
+3. Dev triển khai, ghi tệp và kiểm thử theo từng AC, điền `architecture` và kết quả đạt có tên
+   kèm `PASS` vào `validation`. Chạy `python3 "$helper" handoff --id slots --from-owner dev --to-owner qc --to-role QC`.
+4. QC kiểm thử từng AC và phản ví dụ độc lập. Nếu có lỗi, ví dụ dùng
+   `python3 "$helper" handoff --id slots --from-owner qc --to-owner dev --to-role DEV --reason "AC-2 cho phép đặt trùng"`.
+   Nếu đúng, đánh dấu tiêu chí, điền `QC.results`, chuyển `status` sang `"review"`, chạy
+   `python3 "$helper" check --id slots --owner qc` và `python3 "$helper" prepare-close --id slots --owner qc`.
+
+Mỗi người nhận chạy `check` với tên của mình. Khi trả việc, giữ ghi chú, bỏ đánh dấu các AC,
+kiểm thử lại và cập nhật bằng chứng. Đổi nội dung đã bàn giao phải quay về đúng vai trò.
+Xem [định dạng và điều kiện bàn giao](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/delivery.md).
+
+Có thể dùng bốn agent nếu môi trường hỗ trợ, hoặc một agent lần lượt đóng bốn vai và dùng cùng
+tên cho `--from-owner` và `--to-owner`. CLI quản lý hồ sơ và kiểm tra cấu trúc. Việc khởi chạy
+agent do môi trường thực hiện. Đạt kiểm tra kỹ thuật chưa đồng nghĩa khách đã nghiệm thu hay cho phép phát hành.
+
 ## Cài vào một dự án
 
 Dùng Python 3.10 trở lên và Git hỗ trợ `git worktree list --porcelain -z` trên Linux hoặc macOS.
 Nếu dự án đã có bộ công cụ, hãy [kiểm tra bản đang dùng](#khi-tải-dự-án-đã-cài-về-máy).
-Để cài lần đầu, mở thư mục gốc của dự án Git cần cài. Tải kho phân phối về thư mục bên cạnh nếu chưa có.
+Để cài lần đầu, mở thư mục gốc của dự án Git cần cài. Nếu có bản ZIP, giải nén thành thư mục
+`../agile-agent-workflow` và bỏ qua lệnh clone. Nếu chưa có mã nguồn, tải kho phân phối về thư mục bên cạnh.
 
 ```sh
 git clone https://github.com/nguyenduchoan/agile-agent-workflow.git ../agile-agent-workflow
