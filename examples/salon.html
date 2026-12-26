@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử luồng đặt lịch · BA / MVP</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 32px 20px; min-height: 100vh; display: grid; place-items: center;
+         background: #f5f4ef; color: #203d3a; font: 16px/1.55 system-ui, sans-serif }
+  main { width: min(940px,100%); display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center }
+  h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.15; letter-spacing: -.035em }
+  h1 { margin: 16px 0; font-size: clamp(36px,4.5vw,54px) }
+  h2 { font-size: 32px; margin: 10px 0 }
+  small { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #4b706a }
+  p { color: #49605c; margin: 10px 0 }
+  fieldset { border: 0; padding: 0; margin: 28px 0 12px; min-width: 0 }
+  legend { padding: 0; font-weight: 600; margin-bottom: 10px }
+  label { display: flex; align-items: center; gap: 10px; padding: 10px 0; cursor: pointer }
+  label span { margin-left: auto; color: #49605c; font-size: 13px }
+  input { margin: 0; width: 18px; height: 18px; accent-color: #14675e }
+  button { border: 1px solid #b7c9c4; border-radius: 10px; cursor: pointer; font: inherit;
+           color: inherit; background: white; min-height: 46px; padding: 8px }
+  button:focus-visible, input:focus-visible { outline: 3px solid #d17934; outline-offset: 3px }
+  button:disabled { opacity: .55; cursor: default; text-decoration: line-through }
+  article { padding: clamp(20px,3vw,36px); background: white; border: 1px solid #dce3df;
+            border-radius: 24px; box-shadow: 0 18px 48px #1b342c0c }
+  .times { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px }
+  [aria-pressed=true] { color: #0a594f; background: #e6f4eb; border: 2px solid #14675e; font-weight: bold }
+  #note { border-radius: 12px; padding: 15px; font-size: 15px; background: #f2f5f3; min-height: 80px }
+  #note[data-tone=alert] { color: #7d391a; background: #fff1e3 }
+  #note[data-tone=success] { color: #0c5541; background: #def5e9 }
+  #submit { color: white; background: #185e55; width: 100%; border: 0; font-weight: 600; margin-top: 8px }
+  #submit:hover { background: #104941 }
+  #reset { background: transparent; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 4px }
+  footer { border-top: 1px solid #cfdad4; margin-top: 24px; padding-top: 16px; font-size: 14px }
+  @media (max-width: 740px) {
+    main { grid-template-columns: 1fr; gap: 24px; max-width: 460px }
+    fieldset { margin-top: 15px }
+    body { padding: 22px 14px }
+    footer { margin-top: 12px }
+  }
+</style>
+<main>
+  <section>
+    <small>BA &nbsp; / &nbsp; MVP &nbsp; · &nbsp; BẢN PHÁC</small>
+    <h1>Khi nào khách chắc chắn có lịch?</h1>
+    <p>Chọn một tình huống rồi thử đặt giờ. Đổi tình huống để bắt đầu lại.</p>
+    <fieldset id="cases">
+      <legend>Tình huống thử</legend>
+      <label><input type="radio" name="case" value="free" checked>Giờ còn trống<span>AC-1</span></label>
+      <label><input type="radio" name="case" value="taken">Người khác vừa đặt<span>AC-2</span></label>
+      <label><input type="radio" name="case" value="lost">Mất mạng sau khi lưu<span>AC-3</span></label>
+    </fieldset>
+    <button id="reset">Thử lại từ đầu</button>
+    <footer>Dữ liệu minh họa. Không gửi thông tin hay tạo lịch thật.</footer>
+  </section>
+  <article>
+    <small>SALON MẪU &nbsp; / &nbsp; ĐẶT LỊCH</small>
+    <h2>Cắt tóc · 30 phút</h2>
+    <p>Ngày 15 tháng 5 &nbsp; · &nbsp; Khách mẫu Minh</p>
+    <fieldset id="slots">
+      <legend>Chọn giờ bắt đầu</legend>
+      <div class="times"><button>10:00</button><button>10:30</button><button>11:00</button></div>
+    </fieldset>
+    <p id="note" role="status" aria-live="polite"></p>
+    <button id="submit"></button>
+  </article>
+</main>
+<script>
+  const note = document.querySelector('#note');
+  const submit = document.querySelector('#submit');
+  const slots = [...document.querySelectorAll('#slots button')];
+  let selected, state, unavailable;
+  function render() {
+    const time = selected.textContent;
+    const views = {
+      ready: ['info', 'Bạn chọn ' + time + '. Giờ này chưa được giữ cho tới khi có mã hẹn.', 'Xác nhận ' + time],
+      conflict: ['alert', 'Giờ ' + unavailable?.textContent + ' vừa có người đặt. Vui lòng chọn giờ khác.', 'Chọn giờ khác'],
+      uncertain: ['alert', 'Mất kết nối. Chưa rõ kết quả đặt giờ ' + time + '. Kiểm tra lại trước khi đặt mới.', 'Kiểm tra lại'],
+      done: ['success', 'Đã xác nhận lịch ' + time + '. Mã hẹn M-018. Lễ tân đã nhận được lịch của bạn.', 'Kết thúc bản thử']
+    };
+    const [tone, message, action] = views[state];
+    note.dataset.tone = tone;
+    note.textContent = message;
+    submit.textContent = action;
+    for (const slot of slots) {
+      slot.disabled = slot === unavailable || state === 'uncertain' || state === 'done';
+      slot.setAttribute('aria-pressed', String(slot === selected && slot !== unavailable));
+    }
+  }
+  function reset() {
+    selected = slots[0];
+    state = 'ready';
+    unavailable = null;
+    render();
+  }
+  for (const slot of slots) {
+    slot.onclick = () => { selected = slot; state = 'ready'; render(); };
+  }
+  submit.onclick = () => {
+    const scenario = document.querySelector('input:checked').value;
+    if (state === 'done') return reset();
+    if (state === 'conflict') return slots.find(slot => !slot.disabled).focus();
+    if (state === 'ready' && scenario === 'taken' && !unavailable) {
+      unavailable = selected;
+      state = 'conflict';
+    } else if (state === 'ready' && scenario === 'lost') {
+      state = 'uncertain';
+    } else {
+      state = 'done';
+    }
+    render();
+  };
+  document.querySelector('#reset').onclick = reset;
+  document.querySelector('#cases').onchange = reset;
+  reset();
+</script>
+</html>
