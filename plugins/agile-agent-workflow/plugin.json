@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agile-agent-workflow",
-  "version": "2.0.0",
-  "description": "Give each coding task its own Git worktree, reserve files and verify changes before integration.",
+  "version": "2.2.0",
+  "description": "Turn a customer request into a tested increment with BA, SA, Dev and QC handoffs in a Git worktree.",
   "author": {
     "name": "nguyenduchoan",
     "url": "https://github.com/nguyenduchoan"
@@ -22,8 +22,8 @@
       "requires_local_executor": true,
       "interface": {
         "displayName": "Agile Agent Workflow",
-        "shortDescription": "Coordinate coding agents in isolated Git worktrees",
-        "longDescription": "Give each coding task its own Git worktree, reserve files and verify changes before integration. Keep one task record, scale testing to the risk and confirm that the target branch received the change.",
+        "shortDescription": "Plan, build and verify MVP, UAT and PROD work",
+        "longDescription": "Turn a customer request into a tested increment with BA, SA, Dev and QC handoffs in a Git worktree. Keep one task record, scale testing to the risk and confirm that the target branch received the change.",
         "developerName": "nguyenduchoan",
         "category": "Developer Tools",
         "capabilities": [
@@ -32,7 +32,7 @@
         ],
         "websiteURL": "https://github.com/nguyenduchoan/agile-agent-workflow",
         "defaultPrompt": [
-          "Use Agile Agent Workflow to plan and verify a change in this Git project."
+          "Use Agile Agent Workflow to clarify this request, select a milestone and review the design before implementation."
         ],
         "brandColor": "#0B1D31",
         "composerIcon": "./skills/agile-agent-workflow/assets/logo.png",
