@@ -52,12 +52,14 @@ def guide_text(skill, language):
         return ("# Agile Agent Workflow – Quy trình cho trợ lý lập trình\n\n"
                 f"Khi phân tích yêu cầu hoặc thay đổi mã qua nhiều bước, đọc và áp dụng [{NAME}]({skill}) trong dự án.\n"
                 "Với yêu cầu sản phẩm, bắt đầu từ BA, chọn MVP/UAT/PROD và bàn giao qua SA, Business Review, Dev, QC. "
+                "Với MVP mới, BA chạy domain-discovery trước khi đề xuất phạm vi. "
                 "Kiểm tra công việc hiện có trước khi tạo nhánh và thư mục Git riêng. "
                 "Giữ nguyên thay đổi ngoài phạm vi và kiểm chứng kết quả trước khi bàn giao.\n"
                 "Với câu hỏi hoặc chỉnh sửa đơn giản, xử lý trực tiếp.\n")
     return ("# Agile Agent Workflow\n\n"
             f"For product discovery or multi-step Git changes, read and follow the project skill [{NAME}]({skill}).\n"
             "For product requests, start with BA discovery, choose MVP/UAT/PROD and follow SA, Business Review, Dev and QC. "
+            "On new MVP tasks BA runs domain-discovery before proposing scope. "
             "Check existing assignments before creating a worktree. Preserve unrelated edits and "
             "verify the outcome before handoff.\n"
             "Handle questions and trivial edits directly.\n")

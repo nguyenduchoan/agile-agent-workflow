@@ -54,14 +54,16 @@ only relays the recorded outcome and saves snapshots. Agents initiate their own 
 
 ## Run one role at a time
 
-**BA** — Follow [discovery](discovery.md). Print a worksheet outside Git if the scope is still
-unclear. A brief or mock request can end with the proposal, mock, unresolved decisions and next
-experiment. Once implementation is authorized and scope is known, use [the lifecycle](lifecycle.md)
-and add `--milestone MVP`, `UAT` or `PROD` to `start` or `adopt`. Bring prior answers into the
-generated sections once. Keep the original project template and any earlier criteria.
+**BA** — Follow [discovery](discovery.md). For analysis only, print a worksheet outside Git
+and stop at the requested boundary. Once implementation is authorized, use [the lifecycle](lifecycle.md)
+and add `--milestone MVP`, `UAT` or `PROD` to `start` or `adopt`. Reserve file paths with `--scope`.
+For a new MVP, follow [Domain Discovery](domain-discovery.md). Fill BA.brief through BA.signals
+only, then run `domain-discovery` before editing the proposal or criteria. Keep earlier answers
+and project templates intact during discovery. After recording, justify the chosen outcome.
 Review the BA output with the customer whenever a material product decision needs their input.
 
-**SA** — Read the project architecture and follow a request through the actual entry point, domain
+**SA** — For new MVP work compare the brief, discovery and choice independently. Write SA.discovery
+and SA.evolution. Read the project architecture and follow a request through the actual entry point, domain
 logic, persistence, dependencies and tests. Cite paths or label a greenfield assumption. Start with a
 counterexample to the BA's most consequential promise. Look for a race, retry, privilege boundary,
 partial failure or contradictory rule. If the correct business response is unclear, return it to BA
@@ -124,7 +126,10 @@ handoffs. Resume with `"in_progress"` when the issue is resolved.
 # Outside Git, print a worksheet. No project files are created.
 python3 "$helper" brief --milestone mvp --lang vi
 
-# In the assigned worktree, run each command only after that role's work.
+# In the assigned worktree for a new MVP, record discovery BEFORE writing the proposal.
+python3 "$helper" domain-discovery --id slots --owner ba
+
+# After the BA proposal, run each transition only after that role's work.
 python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA
 python3 "$helper" business-review --id slots --owner sa --decision PASS \
   --reason "The operator can reopen and verify one appointment after a retry."

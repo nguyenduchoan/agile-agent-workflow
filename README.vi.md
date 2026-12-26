@@ -4,7 +4,7 @@
 
 [English guide](README.md) · [Hướng dẫn cho trợ lý](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [Giấy phép MIT](LICENSE)
 
-**Bản thử nghiệm công khai 2.2.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
+**Bản thử nghiệm công khai 2.3.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
 Mỗi công việc có một người phụ trách, một thư mục Git riêng và kết quả kiểm chứng trước khi gộp mã.
 Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ điều phối.
 
@@ -12,6 +12,25 @@ Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ đi�
 
 Bản [tiện ích thử nghiệm](plugins/agile-agent-workflow) dùng chung tên và biểu tượng cho Codex và Claude Code.
 Có thể [xem bộ nhận diện](brand/README.md) và thử trên máy trong thời gian thu thập phản hồi.
+
+## Domain Discovery trước khi chọn phạm vi MVP
+
+Với MVP mới, `--scope` chỉ giữ chỗ cho đường dẫn được sửa. BA ghi nguyên văn đề bài, tách dữ kiện,
+suy luận, giả định và điều phải hỏi khách. Khi đề bài mơ hồ, xét ít nhất hai mục tiêu, người hưởng lợi
+và kết quả quan sát được. Khảo sát từ lúc trống đến khi có giá trị và lần dùng sau, ai tạo, kiểm tra,
+sửa sai và phân xử. Mô tả khái niệm, nguồn dữ liệu, quyền và vòng đời. Thử hai trường hợp gần giống
+nhưng cần kết quả khác nhau. So sánh các phương án theo giá trị, rủi ro, chi phí, khả năng đảo ngược,
+phụ thuộc và nêu dữ kiện khiến mình đổi ý. [Hướng dẫn hai bước của BA](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/domain-discovery.md).
+
+Sau khi lưu bản khám phá mới đề xuất một chu trình, giải thích lựa chọn, nối quy tắc với mã AC,
+ghi bước thủ công, phần hoãn và cách kiểm chứng. SA đối chiếu đề bài với bản khám phá ở `SA.discovery`,
+nêu giả định có thể đổi phạm vi hoặc kiến trúc, cách thử và hậu quả nếu sai. Ở `SA.evolution`,
+SA chỉ ra lựa chọn thiết kế có thể cản trở nhu cầu đã hoãn và cách tháo gỡ.
+
+Xem từng bản ở `status --all` trong `tasks.<id>.domain_discovery` trên cùng bản sao Git. Khi đổi tiêu đề
+hoặc nội dung khám phá, trả về BA để ghi bản mới rồi xem lại đề xuất. CLI kiểm tra thứ tự và nội dung
+các mục đã ghi. Agent đánh giá chất lượng lập luận. Công việc đang chạy từ 2.1/2.2, UAT, PROD và bảo trì
+giữ điều kiện cũ. Nếu chỉ phân tích, dùng `brief` ngoài Git rồi dừng ở mức được yêu cầu.
 
 ## Business Review trước khi giao Dev
 
@@ -86,7 +105,9 @@ cd .local/worktrees/slots
 python3 "$helper" check --id slots --owner ba
 ```
 
-1. BA điền các mục `BA.*` trong hồ sơ `document`, gồm tiêu chí thành công và thất bại. Phân biệt
+1. Với MVP mới, BA chỉ điền từ `BA.brief` tới `BA.signals` rồi chạy
+   `python3 "$helper" domain-discovery --id slots --owner ba` trong worktree được giao.
+   Tiếp theo, BA điền các mục `BA.*` còn lại, gồm tiêu chí thành công và thất bại. Phân biệt
    dữ kiện, giả định, đề xuất và quyết định còn chờ. Ghi `BLOCKER` nếu có điểm chưa thể giao Dev.
    Sau đó chạy `python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA`.
 2. SA đối chiếu mã, phản biện quy tắc, chọn phương án và ánh xạ từng mã AC với phép kiểm tra.

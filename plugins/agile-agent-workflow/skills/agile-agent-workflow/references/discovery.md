@@ -4,7 +4,11 @@ Work from the user's words, trusted context and observable behavior. A customer 
 “we need online booking” has named an interaction. They may care about missed calls, conflicting
 schedules or idle capacity. Each leads to a different first release. Find out which matters.
 
-## First response to the customer
+For MVP, complete [Domain Discovery](domain-discovery.md) before recommending a slice.
+Use the service map and uncertainty probes below during discovery. Save the initial comparison,
+then draft the customer response. Keep open questions separate from customer statements.
+
+## First proposal to the customer
 
 Use business language. Present these points in a short conversation before showing a backlog.
 

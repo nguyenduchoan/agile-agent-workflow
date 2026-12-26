@@ -1,5 +1,11 @@
 # Changelog
 
+## Agile Agent Workflow 2.3.0 - Unreleased
+
+- Require a BA Domain Discovery snapshot before the proposal on new MVP reservations.
+- Check the current discovery and SA challenge through Business Review and QC. Retain revisions locally.
+- Keep active 2.1 and 2.2 reservations, UAT, PROD, maintenance and analysis-only workflows compatible.
+
 ## Agile Agent Workflow 2.2.0 - Unreleased
 
 - Add SA-owned Business Review with PASS, RETURN and BLOCK decisions before Dev.

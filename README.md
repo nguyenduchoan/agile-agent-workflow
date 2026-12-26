@@ -4,7 +4,7 @@
 
 [Tiếng Việt](README.vi.md) · [Agent instructions](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [MIT license](LICENSE)
 
-**Public preview 2.2.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
+**Public preview 2.3.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
 
 Use `$agile-agent-workflow` in Codex or `/agile-agent-workflow` as a project skill in Claude Code.
 Reserve files, assign Git worktrees and verify changes with one or more coding agents.
@@ -12,6 +12,19 @@ The tools also work from the command line with Git and the Python standard libra
 No hosted coordination service or global configuration is required.
 
 [Install](#install-in-a-project) · [Upgrade](#upgrading-an-existing-project) · [After pulling](#after-pulling-a-project) · [First task](#first-task) · [Plugin preview](brand/README.md)
+
+## Domain Discovery before choosing MVP scope
+
+On new MVP tasks, BA records the customer's own words, explores competing goals, maps the service
+and tests a rule with two similar cases. Compare possible MVPs before choosing one. Reserve write
+paths with `--scope`. Run `domain-discovery` before editing the product proposal or criteria.
+See the [two BA passes](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/domain-discovery.md).
+
+Use `status --all` to inspect local snapshots. If the brief, title or discovery changes, BA records
+a revision and reconsiders the proposal. SA independently tests a pivotal assumption and checks
+whether today's design obstructs deferred needs. The CLI checks sequence and worksheet evidence.
+People and agents judge the reasoning. Existing 2.1/2.2 reservations, UAT, PROD, maintenance
+and analysis-only requests retain their previous gates.
 
 ## Business Review before Dev
 
@@ -65,7 +78,9 @@ cd .local/worktrees/slots
 python3 "$helper" check --id slots --owner ba
 ```
 
-1. BA records the problem, scope, rules, open decisions and testable success and failure criteria.
+1. BA completes only `BA.brief` through `BA.signals`, then runs
+   `python3 "$helper" domain-discovery --id slots --owner ba` for a new MVP.
+   Next, record the problem, scope, rules, open decisions and testable success and failure criteria.
    Flag material unknowns with `BLOCKER`. Run `python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA`.
 2. SA challenges assumptions, traces the actual code, compares designs and maps each AC to a check.
    If the checks support it, run `python3 "$helper" business-review --id slots --owner sa --decision PASS --reason "The desk verifies one booking after a retry."`.

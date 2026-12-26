@@ -125,7 +125,10 @@ Vietnamese [delivery worksheet](delivery.md) after the project template. Keep th
 Hand off roles explicitly. A change of owner alone keeps the current role. The registry records
 the reviewed sections as digests and the history of handoffs. The review draft includes the worksheet.
 A fresh reservation always starts at BA, even for an adopted record with later-stage notes.
-New 2.2 milestone reservations also require [Business Review](business-review.md). The decision
+New MVP reservations since 2.3 also require [Domain Discovery](domain-discovery.md).
+The local registry stores revisions of the recognized discovery fields. Review and redact sensitive
+inputs before recording. Active 2.2 reservations retain their previous rules and digests.
+Since 2.2, new milestone reservations require [Business Review](business-review.md). The decision
 is held in the registry and checked when handing off and preparing closure. Do not paste an
 approval into task metadata. A 2.1 reservation without the new registry key keeps its original
 gates. Finish it with its original helper before upgrading all installed copies together.

@@ -7,6 +7,7 @@ references/business-review.md
 references/decisions.md
 references/delivery.md
 references/discovery.md
+references/domain-discovery.md
 references/example.vi.md
 references/integration.md
 references/lifecycle.md

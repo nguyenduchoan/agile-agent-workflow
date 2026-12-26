@@ -3,7 +3,7 @@ name: agile-agent-workflow
 description: Use Agile Agent Workflow for vague customer briefs, product discovery, quick UI mockups, solution architecture, and multi-step Git changes. Guide BA, SA, Dev and QC through MVP, UAT or PROD with verifiable handoffs and isolated worktrees. Use in projects that adopt this workflow or when asked to set it up. Skip unrelated questions and trivial edits.
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   homepage: "https://github.com/nguyenduchoan/agile-agent-workflow"
 ---
 
@@ -16,7 +16,10 @@ missing access or an irreversible action genuinely needs the user. Continue inde
 ## Start at the customer's problem
 
 For a feature, new product or ambiguous request, start as BA. Read [discovery](references/discovery.md)
-**before proposing scope or code**. Give the customer a short playback, an end-to-end recommendation,
+**before proposing scope or code**. For a new MVP, follow [Domain Discovery](references/domain-discovery.md).
+Record the original brief, explore the service and compare competing options first. On implementation
+tasks reserve paths, then run `domain-discovery` as BA before writing a proposal. Only then give
+the customer a short playback, an end-to-end recommendation,
 a concrete exception and the few decisions that could change the plan. Show a rough mock only if it
 settles a real interaction question. Use the customer's language. Never turn a suggestion into consent.
 

@@ -1,6 +1,6 @@
 {
   "name": "agile-agent-workflow",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Turn a customer request into a tested increment with BA, SA, Dev and QC handoffs in a Git worktree.",
   "author": {
     "name": "nguyenduchoan",

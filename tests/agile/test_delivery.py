@@ -26,9 +26,24 @@ class DeliveryTest(WorkflowCase):
         self.assertIn(old, self.body())
         self.set_body(self.work, self.body().replace(old, new))
 
+    def discover(self, ok=True, owner=None):
+        result = self.cli("domain-discovery", "--id", "t1", "--owner", owner or self.owner,
+                          cwd=self.work, ok=ok)
+        return json.loads(result.stdout) if ok else result.stderr
+
+    def fill_discovery(self):
+        sections = workflow.delivery_sections(self.body())
+        values = workflow.delivery_sections(example())
+        for key in workflow.DISCOVERY:
+            self.replace(sections[key], values[key])
+
     def fill(self, *roles):
         # Exercise the real worked example for all BA and SA fields shared by the milestones.
         sections = workflow.delivery_sections(self.body())
+        if "BA" in roles and "BA.brief" in sections and "domain_discovery" in self.registry()["tasks"]["t1"]:
+            self.fill_discovery()
+            self.discover()
+            sections = workflow.delivery_sections(self.body())
         values = workflow.delivery_sections(example())
         values.update({
             "BA.scenarios": "The desk verifies two clients, one slot and exactly one confirmation.",
@@ -44,7 +59,7 @@ class DeliveryTest(WorkflowCase):
                           "- AC-3 PASS same identifier\n- AC-4 PASS changed time rejected",
         })
         for key, old in sections.items():
-            if key.partition(".")[0] in roles:
+            if key.partition(".")[0] in roles and key not in workflow.DISCOVERY:
                 self.replace(old, values[key])
         if "DEV" in roles:
             self.write(self.work, "src/a.py", "A = 2\n")
@@ -85,6 +100,110 @@ class DeliveryTest(WorkflowCase):
         self.cli("brief", "--milestone", "other", cwd=self.base, ok=False)
         self.assertFalse((self.root / ".git/agent-workflow").exists())
 
+    def test_discovery_is_a_separate_ba_checkpoint_before_proposal(self):
+        self.begin()
+        self.assertIn("DD=0", self.cli("status", "--format", "text").stdout)
+        self.fill_discovery()
+        self.discover(owner="other", ok=False)
+        original = self.body()
+        self.set_body(self.work, example())
+        before = self.registry()
+        self.assertIn("Domain Discovery", self.route("SA", ok=False))
+        self.assertIn("as registered", self.discover(ok=False))
+        self.assertEqual(before, self.registry())
+        self.set_body(self.work, original)
+        self.assertEqual(self.discover()["domain_discovery"], 1)
+        self.assertEqual(self.discover()["domain_discovery"], 1)
+        self.assertIn("BA.scope", self.route("SA", ok=False))
+        self.set_body(self.work, example())
+        self.route("SA")
+        self.discover(ok=False)
+        self.assertIn("DD=1", self.cli("status", "--all", "--format", "text").stdout)
+        entry = json.loads(self.cli("status", "--all").stdout)["tasks"]["t1"]["domain_discovery"][0]
+        self.assertEqual(entry["owner"], "agent-a")
+        self.assertEqual(entry["snapshot"]["fields"]["BA.brief"], "Tôi muốn làm web đặt lịch cho salon.")
+        self.assertNotIn("BA.scope", entry["snapshot"]["fields"])
+
+    def test_discovery_rejects_empty_copied_hidden_or_premature_answers(self):
+        self.begin()
+        self.assertIn("BA.brief", self.discover(ok=False))
+        self.fill_discovery()
+        good = self.body()
+        sections = workflow.delivery_sections(good)
+        before = self.registry()
+        for bad in ("", "TBD", "BA.optionB", "#### Tradeoffs and selection", "<!-- Hidden draft only -->",
+                    "~~~\nInvisible analysis here\n~~~", " ".join(sections["BA.optionA"].upper().split()) + "!",
+                    *workflow.DISCOVERY["BA.optionB"], workflow.DISCOVERY["BA.goals"][1]):
+            with self.subTest(bad=bad):
+                self.set_body(self.work, good.replace(sections["BA.optionB"], bad))
+                self.assertIn("BA.optionB", self.discover(ok=False))
+        self.set_body(self.work, good + "\n### BA.domain\n\nAnother model here.\n")
+        self.assertIn("BA.domain", self.discover(ok=False))
+        for key in ("BA.scope", "BA.criteria", "BA.experiment", "SA.design"):
+            self.set_body(self.work, good.replace(sections[key], "The choice is already made."))
+            self.assertIn("as registered", self.discover(ok=False))
+        self.assertEqual(before, self.registry())
+
+    def test_changed_discovery_requires_ba_and_fresh_review_but_preserves_history(self):
+        self.begin()
+        self.fill("BA", "SA")
+        self.task(self.work, title="New request")
+        self.assertIn("Domain Discovery", self.route("SA", ok=False))
+        self.task(self.work, title="Fixture task")
+        self.route("SA", owner="sa")
+        self.decision()
+        self.replace("Mai chọn", "Đào chọn")
+        self.assertIn("Domain Discovery", self.route("DEV", ok=False))
+        self.decision(ok=False)
+        self.discover(ok=False)
+        self.decision("RETURN", "--to-owner", "ba", reason="Revisit competing requests")
+        self.owner = "ba"
+        self.assertIn("Domain Discovery", self.route("SA", ok=False))
+        self.assertEqual(self.discover()["domain_discovery"], 2)
+        history = self.registry()["tasks"]["t1"]["domain_discovery"]
+        self.assertIn("Mai chọn", history[0]["snapshot"]["fields"]["BA.example"])
+        self.assertIn("Đào chọn", history[1]["snapshot"]["fields"]["BA.example"])
+        self.route("SA", owner="sa")
+        self.route("DEV", ok=False)
+        self.decision()
+        self.route("DEV")
+        self.fill("DEV")
+        self.route("QC")
+        self.fill("QC")
+        self.replace("Đào chọn", "An chọn")
+        self.assertIn("Domain Discovery", self.prepare(ok=False).stderr)
+        self.route("BA", "--reason", "Check competing requests again", owner="ba")
+        self.assertEqual(self.registry()["tasks"]["t1"]["reviewed"], {})
+
+    def test_sa_must_evaluate_discovery_and_deferred_needs(self):
+        self.begin()
+        self.fill("BA", "SA")
+        self.route("SA")
+        good = self.body()
+        sections = workflow.delivery_sections(good)
+        for key in workflow.DISCOVERY_REVIEW:
+            for bad in ("", sections["BA.domain"], workflow.DISCOVERY_REVIEW[key][0]):
+                self.set_body(self.work, good.replace(sections[key], bad))
+                self.assertIn(key, self.decision(ok=False))
+        self.set_body(self.work, good)
+        self.decision()
+        self.replace("Khóa theo mã ca", "Dùng mã ca")
+        self.assertIn("Business Review", self.route("DEV", ok=False))
+
+    def test_mvp_adoption_preserves_earlier_scope_but_requires_discovery(self):
+        previous = workflow.delivery_body("MVP", "en")
+        for key in {**workflow.DISCOVERY, **workflow.DISCOVERY_REVIEW}:
+            previous = previous.replace("### " + key + "\n\n" + workflow.delivery_sections(previous)[key], "")
+        previous = previous.replace(workflow.delivery_sections(previous)["BA.scope"], "Earlier proposal from backlog")
+        self.write(self.root, "docs/agile/architecture/worksheet.md", previous)
+        self.set_policy(task_template="docs/agile/architecture/worksheet.md")
+        self.git("switch", "-c", "feature/t1")
+        self.begin(command="adopt")
+        self.assertIn("Earlier proposal from backlog", self.body())
+        self.fill_discovery()
+        self.discover()
+        self.assertIn("Earlier proposal from backlog", self.body())
+
     def test_mvp_real_example_handoffs_review_and_integration(self):
         self.set_policy(language="vi")
         self.assertEqual(self.begin("MVP", "--mode", "light")["mode"], "STANDARD")
@@ -110,13 +229,16 @@ class DeliveryTest(WorkflowCase):
     def test_shallow_duplicate_fenced_blocked_or_skipped_work_stays_open(self):
         self.begin()
         before = self.registry(), self.doc(self.work).read_bytes()
-        self.assertIn("BA.problem", self.route("SA", ok=False))
+        self.assertIn("Domain Discovery", self.route("SA", ok=False))
         self.route("DEV", ok=False)
         self.route("QC", ok=False)
         self.assertEqual(before, (self.registry(), self.doc(self.work).read_bytes()))
         self.ready(self.work)
         self.prepare(ok=False)
+        self.doc(self.work).write_bytes(before[1])
         self.task(self.work, status="in_progress")
+        self.fill_discovery()
+        self.discover()
         self.set_body(self.work, example())
         good = self.body()
         for body in ("~~~\n" + good + "\n~~~\n", good + "\n### BA.rules\nAnother rule\n",
@@ -162,6 +284,8 @@ class DeliveryTest(WorkflowCase):
 
     def test_uat_rejects_missing_scenarios_untraced_criteria_and_false_passes(self):
         self.begin("uat")
+        self.discover(ok=False)
+        self.assertNotIn("BA.brief", self.body())
         self.fill("BA", "SA")
         self.replace("### BA.scenarios", "### Other")
         self.assertIn("BA.scenarios", self.route("SA", ok=False))
@@ -194,6 +318,8 @@ class DeliveryTest(WorkflowCase):
         self.set_policy(task_template=template)
         self.git("switch", "-c", "feature/prod")
         self.assertEqual(self.begin("prod", "--mode", "light", command="adopt")["mode"], "STRICT")
+        self.discover(ok=False)
+        self.assertNotIn("SA.discovery", self.body())
         self.assertIn("# Project t1\nPreserve this note.", self.body())
         self.fill("BA", "SA", "DEV")
         self.route("SA")
@@ -326,15 +452,41 @@ class DeliveryTest(WorkflowCase):
         self.task(self.work, validation="fixture PASS")
         self.route("QC")
 
+    def test_active_22_review_remains_valid_without_discovery(self):
+        self.begin()
+        self.fill("BA", "SA")
+        previous = self.registry()
+        entry = previous["tasks"]["t1"]
+        entry.pop("domain_discovery")
+        entry.pop("initial_proposal")
+        for field in {**workflow.DISCOVERY, **workflow.DISCOVERY_REVIEW}:
+            value = workflow.delivery_sections(self.body())[field]
+            self.replace("### " + field + "\n\n" + value, "")
+        metadata, body = workflow.parse_task(self.doc(self.work).read_text())
+        proof = workflow.delivery_proof(metadata, body, "SA", business=True, discovery=False)
+        entry.update(role="SA", reviewed={"BA": proof["BA"]},
+                     business_review=dict(decision="PASS", digest=workflow.business_digest(metadata, proof),
+                                          reason="Reviewed on 2.2", owner=self.owner, at=workflow.now()))
+        self.task(self.work, role="SA")
+        (self.root / ".git/agent-workflow/registry.json").write_text(json.dumps(previous))
+        self.discover(ok=False)
+        self.route("DEV")
+        self.fill("DEV")
+        self.route("QC")
+        self.fill("QC")
+        self.prepare()
+
     def test_older_active_worksheet_keeps_original_handoffs(self):
         self.begin()
         self.fill("BA", "SA", "DEV")
         # A 2.1 reservation has no business_review key and was signed without these sections.
         previous = self.registry()
         previous["tasks"]["t1"].pop("business_review")
+        previous["tasks"]["t1"].pop("domain_discovery")
+        previous["tasks"]["t1"].pop("initial_proposal")
         registry = self.root / ".git/agent-workflow/registry.json"
         registry.write_text(json.dumps(previous))
-        for field in workflow.BUSINESS_FIELDS:
+        for field in {**workflow.BUSINESS_FIELDS, **workflow.DISCOVERY, **workflow.DISCOVERY_REVIEW}:
             value = workflow.delivery_sections(self.body())[field]
             self.replace("### " + field + "\n\n" + value, "")
         self.route("SA")

@@ -26,7 +26,7 @@ except ImportError:  # pragma: no cover - native Windows
     fcntl = None
     import msvcrt
 
-__version__ = "2.2.0"
+__version__ = "2.3.0"
 
 SKILL_NAME = "agile-agent-workflow"
 LEGACY_SKILL_NAME = "agile-software-delivery"
@@ -89,6 +89,12 @@ BUILTIN_SECRET_PATTERNS = (
 CREDENTIALS = [(name, re.compile(pattern)) for name, pattern in BUILTIN_SECRET_PATTERNS]
 
 MESSAGES = {
+    "dd_owner": ("Domain Discovery requires the assigned BA on a new MVP task in progress.",
+                 "Domain Discovery cần BA phụ trách công việc MVP mới đang thực hiện."),
+    "dd_first": ("Keep proposal and delivery fields as registered until BA runs domain-discovery.",
+                 "Giữ nguyên các mục đề xuất và bàn giao như lúc đăng ký đến khi BA chạy domain-discovery."),
+    "dd_stale": ("Domain Discovery missing or changed. Return to BA to run domain-discovery before scope selection.",
+                 "Domain Discovery thiếu hoặc đã đổi. BA cần chạy domain-discovery trước khi chọn phạm vi."),
     "br_owner": ("Business Review requires the assigned SA on a new milestone task.",
                  "Business Review cần SA đang phụ trách một công việc có mốc tạo từ bản mới."),
     "br_pass": ("Business Review missing or stale. SA must run business-review --decision PASS for this scope.",
@@ -401,6 +407,51 @@ BUSINESS_FIELDS = {
         "Replay SA.counterexample. Cite its AC IDs, concrete inputs, actual outcome and the distinguishing observation.",
         "Thử lại SA.counterexample. Ghi các mã AC liên quan, đầu vào, kết quả thật và dấu hiệu phân biệt."),
 }
+# Domain Discovery is a BA checkpoint, never a fifth role. Only new MVP reservations opt in.
+DISCOVERY = {
+    "BA.brief": (
+        "Quote the original customer request verbatim.",
+        "Ghi nguyên văn yêu cầu ban đầu của khách."),
+    "BA.knowledge": (
+        "Separate sourced facts, inferences, working assumptions and decisions only the customer can confirm.",
+        "Tách dữ kiện có nguồn, suy luận, giả định tạm thời và quyết định cần khách xác nhận."),
+    "BA.goals": (
+        "For each plausible goal give the beneficiary, current pain and observable outcome. Explore two if unclear.",
+        "Với từng mục tiêu, nêu người hưởng lợi, vấn đề hiện tại và kết quả quan sát được. Nếu mơ hồ, nêu ít nhất hai."),
+    "BA.journey": (
+        "Trace empty start through value to return or completion. Who creates, verifies, uses, corrects and arbitrates?",
+        "Từ lúc trống đến khi có giá trị và quay lại hoặc hoàn tất, ai tạo, kiểm tra, dùng, sửa và phân xử?"),
+    "BA.domain": (
+        "Map concepts, relationships, lifecycle, sources, authority and domain rules across the service.",
+        "Mô tả khái niệm, quan hệ, vòng đời, nguồn dữ liệu, thẩm quyền và quy tắc đặc thù của toàn bộ dịch vụ."),
+    "BA.example": (
+        "Walk through one concrete case and the rule determining its outcome.",
+        "Minh họa một tình huống cụ thể và quy tắc quyết định kết quả."),
+    "BA.exception": (
+        "Change a single condition. Why must this similar case end differently? What damage would a wrong model cause?",
+        "Đổi một điều kiện. Vì sao trường hợp gần giống phải xử lý khác? Mô hình sai gây hậu quả gì?"),
+    "BA.capabilities": (
+        "Map the needs across the journey to capabilities, including dependencies and manual work.",
+        "Từ nhu cầu suốt hành trình, nêu năng lực cần có, các phụ thuộc và công việc thủ công."),
+    "BA.optionA": (
+        "Describe a possible MVP by value, risk to test, effort, reversibility and dependencies.",
+        "Mô tả một phương án MVP theo giá trị, rủi ro cần thử, chi phí, khả năng đảo ngược và phụ thuộc."),
+    "BA.optionB": (
+        "Compare a competing MVP on the same five dimensions. Leave the choice open.",
+        "So sánh một phương án MVP khác theo cùng năm yếu tố. Chưa chọn phương án."),
+    "BA.signals": (
+        "What observations would favor one option over the other? How could you obtain them?",
+        "Dữ kiện nào sẽ làm thay đổi lựa chọn giữa các phương án? Thu thập bằng cách nào?"),
+}
+DISCOVERY_REVIEW = {
+    "SA.discovery": (
+        "Compare the brief, discovery and chosen goal independently. Test a pivotal assumption and explain the impact if false.",
+        "Tự đối chiếu đề bài, bản khám phá và mục tiêu đã chọn. Nêu cách thử giả định then chốt và hệ quả nếu sai."),
+    "SA.evolution": (
+        "Which design choice could obstruct a deferred need? Explain the cost, escape route and trigger.",
+        "Lựa chọn thiết kế nào có thể cản trở nhu cầu đã hoãn? Nêu chi phí, hướng thay đổi và thời điểm xem lại."),
+}
+
 MILESTONE_FIELDS = {
     "MVP": {
         "BA.experiment": (
@@ -598,10 +649,12 @@ def strict_evidence(metadata):
     require(passing_validation(metadata["validation"]), t("strict_result"))
 
 
-def delivery_fields(milestone, business=True):
+def delivery_fields(milestone, business=True, discovery=True):
     fields = {**DELIVERY, **MILESTONE_FIELDS[milestone]}
     if business:
         fields.update(BUSINESS_FIELDS)
+    if milestone == "MVP" and discovery:
+        fields = {**DISCOVERY, **fields, **DISCOVERY_REVIEW}
     return fields
 
 
@@ -614,7 +667,12 @@ def delivery_body(milestone, language):
     lines = []
     for role in ROLES:
         lines.append("## " + role + " · " + milestone)
+        if role == "BA" and milestone == "MVP":
+            lines.append(("Phase 1 · Run domain-discovery after BA.signals, before editing the proposal.",
+                          "Bước 1 · Chạy domain-discovery sau BA.signals, trước khi viết đề xuất.")[index])
         for name, prompts in delivery_fields(milestone).items():
+            if milestone == "MVP" and role == "BA" and name == "BA.problem":
+                lines.append(("## BA · 2 · MVP proposal", "## BA · 2 · Đề xuất MVP")[index])
             if name.startswith(role + "."):
                 lines.extend(["### " + name, PLACEHOLDER + ": " + prompts[index]])
         if role == "BA":
@@ -659,11 +717,47 @@ def check_business_links(sections, roles, ids):
         links[key] = refs
 
 
-def delivery_proof(metadata, body, through, business=True):
+def proposal_digest(sections):
+    """Preserve pre-existing backlog answers, while detecting early edits outside discovery."""
+    entries = [(k, v) for k, v in sections.items()
+               if k not in DISCOVERY and k.partition(".")[0] in ROLES]
+    return hashlib.sha256(json.dumps(sorted(entries)).encode()).hexdigest()
+
+
+def discovery_evidence(sections, include_sa=False):
+    """Validate visible answers and reject headings, stock prompts and repeated text across fields."""
+    def words(value):
+        return " ".join(re.findall(r"[^\W_]+", value.casefold()))
+
+    prompts = delivery_fields("MVP")
+    seen = {words(prompt) for pair in prompts.values() for prompt in pair}
+    seen.update(words(key) for key in prompts)
+    required = {**DISCOVERY, **(DISCOVERY_REVIEW if include_sa else {})}
+    if include_sa:
+        seen.update(words(sections.get(key, "")) for key in prompts if key.startswith("BA.") and key not in DISCOVERY)
+    missing = []
+    for key in required:
+        answer = re.sub(r"<!--.*?(?:-->|\Z)", "", sections.get(key, ""), flags=re.S)
+        answer = re.sub(r"(?m)^\s*#{1,6}\s+.*$", "", answer).strip()
+        normalized = words(answer)
+        if (not substantive(answer) or normalized in seen
+                or (key != "BA.brief" and len(normalized.split()) < 3)):
+            missing.append(key)
+        seen.add(normalized)
+    require(not missing, t("delivery_fields", fields=", ".join(missing)))
+
+
+def discovery_snapshot(metadata, sections):
+    return {"title": metadata["title"], "fields": {key: sections.get(key, "") for key in DISCOVERY}}
+
+
+def delivery_proof(metadata, body, through, business=True, discovery=False):
     """Check cumulative evidence. Pin reviewed text, allowing QC to tick the criteria later."""
-    fields = delivery_fields(metadata["milestone"], business)
+    fields = delivery_fields(metadata["milestone"], business, discovery)
     sections = delivery_sections(body)
     roles = ROLES[:ROLES.index(through) + 1]
+    if discovery:
+        discovery_evidence(sections, "SA" in roles)
     required = [key for key in fields if key.partition(".")[0] in roles] + ["BA.criteria"]
     if through == "QC":
         required.append("QC.results")
@@ -724,7 +818,12 @@ def business_digest(metadata, proof):
 
 def reviewed_delivery(record, metadata, body, through, deciding=False):
     business = "business_review" in record
-    proof = delivery_proof(metadata, body, through, business)
+    discovery = "domain_discovery" in record
+    if discovery:
+        history = record["domain_discovery"]
+        require(history and history[-1]["snapshot"] == discovery_snapshot(metadata, delivery_sections(body)),
+                t("dd_stale"))
+    proof = delivery_proof(metadata, body, through, business, discovery)
     for role in ROLES[:ROLES.index(record["role"])]:
         require(record["reviewed"].get(role) == proof[role], t("delivery_changed", role=role))
     if business and "SA" in proof and not deciding:
@@ -796,6 +895,9 @@ def public(record):
     output = dict(record)
     output.pop("events", None)
     output.pop("reviewed", None)
+    output.pop("initial_proposal", None)
+    if "domain_discovery" in record:
+        output["domain_discovery"] = len(record["domain_discovery"])
     return output
 
 
@@ -1582,7 +1684,11 @@ class Workflow:
                 body = body.rstrip() + "\n\n" + delivery_body(milestone, policy.language)
             else:
                 # Upgrade an inherited worksheet without losing any of the original answers.
-                for key, prompts in BUSINESS_FIELDS.items():
+                additions = dict(BUSINESS_FIELDS)
+                if milestone == "MVP":
+                    additions.update(DISCOVERY)
+                    additions.update(DISCOVERY_REVIEW)
+                for key, prompts in additions.items():
                     if key not in sections:
                         prompt = prompts[int(policy.language == "vi")]
                         body = body.rstrip() + f"\n\n### {key}\n\n{PLACEHOLDER}: {prompt}\n"
@@ -1600,6 +1706,9 @@ class Workflow:
         if milestone:
             record["reviewed"] = {}
             record["business_review"] = {"decision": "PENDING"}
+            if milestone == "MVP":
+                record["domain_discovery"] = []
+                record["initial_proposal"] = proposal_digest(delivery_sections(body))
         add_event(record, args.command, owner=args.owner)
         data["tasks"][args.id] = record
         return dict(public(record), path=str(destination), document=document, risk_paths=triggers)
@@ -1637,6 +1746,26 @@ class Workflow:
                 record["business_review"] = {"decision": "PENDING"}
             add_event(record, "extend", owner=args.owner, added=added, mode=level)
         return dict(public(record), added=added, risk_paths=triggers, mode=level)
+
+    def domain_discovery(self, args, data):
+        record = self.owned(data, args.id, args.owner)
+        require("domain_discovery" in record and record["role"] == "BA" and record["status"] != "closing",
+                t("dd_owner"))
+        path = managed_path(self.root, self.document(args.id))
+        metadata, body = parse_task(read_text(path))
+        self.metadata_matches(record, metadata)
+        require(metadata["status"] == "in_progress", t("dd_owner"))
+        self.scope_check(record)
+        sections = delivery_sections(body)
+        discovery_evidence(sections)
+        history = record["domain_discovery"]
+        if not history:
+            require(proposal_digest(sections) == record["initial_proposal"], t("dd_first"))
+        snapshot = discovery_snapshot(metadata, sections)
+        if not history or history[-1]["snapshot"] != snapshot:
+            history.append(dict(owner=args.owner, at=now(), snapshot=snapshot))
+            add_event(record, "domain-discovery", owner=args.owner, revision=len(history))
+        return public(record)
 
     def business_review(self, args, data):
         record = self.owned(data, args.id, args.owner)
@@ -2111,6 +2240,9 @@ def render_text(result):
             status += " " + record["milestone"] + "/" + record["role"]
             if "business_review" in record:
                 status += " BR=" + record["business_review"]["decision"]
+            if "domain_discovery" in record:
+                history = record["domain_discovery"]
+                status += " DD=" + str(len(history) if isinstance(history, list) else history)
         rows.append((task_id, status, record.get("owner") or "-", record.get("branch", "-"),
                      short(record.get("target", "-")), age(record.get("created_at")), scope[0] + extra))
     widths = [max(len(row[index]) for row in rows) for index in range(len(rows[0]) - 1)]
@@ -2169,6 +2301,9 @@ def build_parser():
     extend.add_argument("--id", required=True)
     extend.add_argument("--owner", required=True)
     extend.add_argument("--scope", action="append", required=True, help="additional file or directory; repeatable")
+    discovery = commands.add_parser("domain-discovery", help="BA records MVP discovery before proposing scope")
+    discovery.add_argument("--id", required=True)
+    discovery.add_argument("--owner", required=True)
     review = commands.add_parser("business-review", help="SA reviews the business outcome before Dev")
     review.add_argument("--id", required=True)
     review.add_argument("--owner", required=True)
@@ -2228,7 +2363,8 @@ def main(argv=None):
         if args.command == "brief":
             print(delivery_body(args.milestone, args.lang or _language[0]), end="")
             return 0
-        needs_policy = args.command in ("adopt", "extend", "business-review", "handoff", "prepare-close", "close") or \
+        needs_policy = args.command in ("adopt", "extend", "domain-discovery", "business-review",
+                                        "handoff", "prepare-close", "close") or \
             (args.command == "check" and bool(args.id))
         workflow = Workflow(args.repo, policy_required=needs_policy)
         if workflow.policy and not os.environ.get("AGILE_LANG"):
@@ -2283,6 +2419,8 @@ def main(argv=None):
                 output = workflow.start(args, data)
             elif args.command == "extend":
                 output = workflow.extend(args, data)
+            elif args.command == "domain-discovery":
+                output = workflow.domain_discovery(args, data)
             elif args.command == "business-review":
                 output = workflow.business_review(args, data)
             elif args.command == "handoff":

@@ -6,7 +6,8 @@ Keep four roles. This is an internal scope decision, never a substitute for a cu
 
 ## BA prepares a product proposal
 
-Read [discovery](discovery.md). The customer may name a product without specifying a use case.
+Read [discovery](discovery.md). For a new MVP, record [Domain Discovery](domain-discovery.md)
+before writing the proposal. The customer may name a product without specifying a use case.
 Consider at least two plausible goals if the brief is ambiguous. Recommend one and explain what
 evidence would reverse that choice. Draft your first response as a proposal, with unanswered
 questions clearly separate. Never simulate customer confirmation. Describe the broader service,
@@ -32,7 +33,13 @@ Use only synthetic inputs for a trial. Scope product work to the user's actual a
 
 ## SA performs the review independently
 
-Read the original words and criteria first. Specify what you would observe if the proposed
+Read the original words first. For new MVP reservations, compare the discovery snapshot against
+the request and chosen goal. In **SA.discovery** describe an assumption capable of changing scope
+or architecture, how to test it and the consequences if wrong. In **SA.evolution** identify a
+design decision that might prevent a deferred need, its cost and a trigger to change it. Return
+the proposal to BA if the goal is unsupported or an essential rule is missing.
+
+Read the criteria. Specify what you would observe if the proposed
 solution were wrong. Then read the BA rationale, challenge its assumptions and inspect the
 technical design. A field filled out by BA is a claim to test. Record your own reasoning in
 the following sections, with concrete inputs and expected states.

@@ -5,7 +5,65 @@
 Đây là bài tập giả lập. Chỉ câu trên là đầu vào. Các câu trả lời, dữ liệu và thiết kế bên dưới
 đều để minh họa. Không dùng làm yêu cầu mặc định cho khách khác.
 
-## Phản hồi đầu tiên của BA
+## Domain Discovery trước khi đề xuất
+
+### BA.brief
+
+Tôi muốn làm web đặt lịch cho salon.
+
+### BA.knowledge
+
+Khách chỉ nêu web đặt lịch. Có thể tiệm muốn bớt chờ trả lời. Chưa biết cách phân ca.
+Tạm giả định lễ tân có thể cung cấp lịch. Chủ tiệm cần xác nhận nguồn, công suất và quyền chốt.
+
+### BA.goals
+
+Khách phải chờ tiệm trả lời có thể tự lấy được giờ trong một lần truy cập.
+Nếu tiệm mất doanh thu vì khách không đến, kết quả đáng đo lại là số ca được trả sớm và có khách khác đặt.
+
+### BA.journey
+
+Chưa có lịch, chủ tiệm phân ca, lễ tân kiểm tra với nhân viên rồi mở giờ. Khách hẹn,
+kiểm tra lại trước khi đến và nhận dịch vụ. Khi nhầm giờ, lễ tân đối chiếu xác nhận,
+chủ tiệm xử lý tranh chấp. Khách quay lại để đổi giờ hoặc đặt lần sau.
+
+### BA.domain
+
+Nhân viên có ca làm, mỗi dịch vụ chiếm một khoảng trong ca. Lịch phân công do tiệm quản lý.
+Yêu cầu có thể bị từ chối hoặc trở thành cuộc hẹn rồi được thực hiện, hủy hoặc ghi nhận vắng mặt.
+Chỉ người có thẩm quyền mới được giải phóng chỗ đã giữ.
+
+### BA.example
+
+Lan đã nhận mã hẹn 10 giờ. Mai chọn cùng nhân viên, cùng giờ thì phải chọn lại vì chỗ đã thuộc về Lan.
+
+### BA.exception
+
+Nếu chính yêu cầu cũ của Lan đến lại sau mất mạng, phải trả mã cũ. Báo hết chỗ có thể khiến Lan đặt thêm ca.
+
+### BA.capabilities
+
+Tiệm cần công bố sức phục vụ và đối soát. Khách cần biết giờ có thể đặt, bằng chứng giữ chỗ và cách báo thay đổi.
+Nhân viên cần lịch làm thực tế. Lễ tân có thể nhận thay đổi qua điện thoại nếu ghi được vào cùng lịch.
+
+### BA.optionA
+
+Tự chốt một dịch vụ giảm chờ ngay. Cần lịch chung và thử tranh chỗ, tốn công đồng bộ,
+có thể ngừng nhận mới nhưng vẫn phải giữ hẹn đã xác nhận.
+
+### BA.optionB
+
+Nhận yêu cầu rồi để lễ tân gọi xác nhận giúp thử nhu cầu trước khi đầu tư đồng bộ.
+Chi phí xây thấp, dễ quay về điện thoại nhưng phụ thuộc ca trực và có nguy cơ khách vẫn chờ lâu.
+
+### BA.signals
+
+Đo thời gian phản hồi và xem cách ghi lịch tại quầy. Nếu lịch rời rạc thì ưu tiên duyệt tay.
+Nếu khách bỏ đi khi phải đợi và tiệm quản lý được một nguồn duy nhất, tự chốt có lợi hơn.
+
+## Sau khi BA chạy domain-discovery
+
+Lúc này mới đề xuất và thảo luận. Phần dưới minh họa bước tiếp theo, không điền trước vào hồ sơ.
 
 “Em hiểu khách muốn tự chọn giờ trên web. Em đang giả định tiệm muốn giảm việc nhắn tin qua lại.
 Nếu mục tiêu chính là giảm khách đặt rồi không đến, mình sẽ ưu tiên một hướng khác.
@@ -103,6 +161,16 @@ Phản ví dụ cho cách “kiểm tra còn chỗ rồi lưu” là hai trình 
 trước khi một bên ghi. Tắt nút sau lần nhấn đầu chỉ xử lý được một trình duyệt. Nếu chỉ chặn
 trùng giờ, khách gửi lại sau mất mạng sẽ tưởng mình thất bại dù đã có lịch. R3 và R4 cần hai
 kịch bản riêng. Nếu BA chưa định nghĩa hai kết quả này, trả về BA trước khi giao Dev.
+
+### SA.discovery
+
+Đề bài không nói ai được xác nhận. Kiểm tra một ca nhận song song tại quầy và trên web.
+Nếu lễ tân còn dùng sổ độc lập thì không thể bảo đảm giữ chỗ ngay. Trả BA để xem xét duyệt tay.
+
+### SA.evolution
+
+Khóa theo mã ca cố định gây khó khi dịch vụ kéo dài qua hai ca. Trước khi thêm thời lượng mới,
+tách khoảng chiếm dụng theo nhân viên, chuyển dữ liệu hẹn cũ và kiểm tra giao nhau trước khi mở bán.
 
 ### SA.design
 
