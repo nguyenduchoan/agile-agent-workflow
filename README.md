@@ -4,7 +4,7 @@
 
 [Tiếng Việt](README.vi.md) · [Agent instructions](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [MIT license](LICENSE)
 
-**Public preview 2.0.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
+**Public preview 2.2.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
 
 Use `$agile-agent-workflow` in Codex or `/agile-agent-workflow` as a project skill in Claude Code.
 Reserve files, assign Git worktrees and verify changes with one or more coding agents.
@@ -13,11 +13,81 @@ No hosted coordination service or global configuration is required.
 
 [Install](#install-in-a-project) · [Upgrade](#upgrading-an-existing-project) · [After pulling](#after-pulling-a-project) · [First task](#first-task) · [Plugin preview](brand/README.md)
 
+## Business Review before Dev
+
+For new milestone tasks BA describes first use, a complete business cycle and what is deferred.
+SA tests those claims against a plausible false positive. Record a reasoned decision with
+`business-review`. PASS is required for Dev. RETURN transfers back to BA with `--to-owner`.
+BLOCK pauses the task. QC must replay the counterexample. See the
+[decision guide](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/business-review.md).
+The gate checks structure, traceability and reviewed content. Agents judge business value.
+The four roles remain BA, SA, Dev and QC. Existing 2.1 reservations and tasks without milestones
+keep their original rules. Install the complete new package on all worktrees together.
+
+## From a vague brief to a testable increment
+
+> $agile-agent-workflow A salon wants online booking. Start as BA, replay the customer journey,
+> identify the decisions that could change scope and sketch the key interaction if helpful.
+> Have SA challenge the MVP design. Stop before implementation.
+
+Read the [discovery guide](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/discovery.md),
+[role handoffs](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/delivery.md),
+[worked Vietnamese example](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/example.vi.md)
+and [interactive local mock](examples/salon.html). Two clients competing for a slot and one client
+retrying a lost response need different outcomes.
+
+| Milestone | What BA and SA resolve | What Dev and QC demonstrate |
+| --- | --- | --- |
+| MVP | A value hypothesis, end-to-end slice, critical exception, safe design limits | A working demo, failure recovery and learning signal |
+| UAT | Roles, scenarios, sample data, integration fidelity and exit criteria | Scenario outcomes, defects, retests and real business approval status |
+| PROD | Real-data impact, capacity, access, support, monitoring and stop conditions | Release checks, alerts, recovery rehearsal and residual risk |
+
+Choose one milestone per increment. Teams can start at UAT or PROD. If unclear, propose MVP for
+discovery. MVP and UAT require at least STANDARD verification. PROD requires STRICT. Omit
+`--milestone` for the existing maintenance flow. Preview a worksheet from this distribution without
+creating a Git task. Use `--lang vi` for Vietnamese.
+
+```sh
+python3 plugins/agile-agent-workflow/skills/agile-agent-workflow/scripts/workflow.py brief --milestone mvp --lang en
+```
+
+Once installed and committed on the base, work from the target project. This local-only example
+uses branch `main`. Substitute real paths. Run each handoff **after** finishing the corresponding
+role's work in the returned task document.
+
+```sh
+helper=.agents/skills/agile-agent-workflow/scripts/workflow.py
+python3 "$helper" sync --no-fetch
+python3 "$helper" status --format text
+python3 "$helper" start --id slots --owner ba --milestone mvp --title "Book a time slot" \
+  --base main --target main --scope src/slots.py --scope tests/test_slots.py
+cd .local/worktrees/slots
+python3 "$helper" check --id slots --owner ba
+```
+
+1. BA records the problem, scope, rules, open decisions and testable success and failure criteria.
+   Flag material unknowns with `BLOCKER`. Run `python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA`.
+2. SA challenges assumptions, traces the actual code, compares designs and maps each AC to a check.
+   If the checks support it, run `python3 "$helper" business-review --id slots --owner sa --decision PASS --reason "The desk verifies one booking after a retry."`.
+   Then run `python3 "$helper" handoff --id slots --from-owner sa --to-owner dev --to-role DEV`.
+3. Dev implements, maps ACs to files and tests, records `architecture` and a named `PASS` in `validation`.
+   Run `python3 "$helper" handoff --id slots --from-owner dev --to-owner qc --to-role QC`.
+4. QC tests each AC and an independent counterexample. Return a defect with
+   `python3 "$helper" handoff --id slots --from-owner qc --to-owner dev --to-role DEV --reason "AC-2 allowed duplicate bookings"`.
+   On success, tick the criteria, fill `QC.results`, mark `status` as `"review"`, then run
+   `python3 "$helper" check --id slots --owner qc` and `python3 "$helper" prepare-close --id slots --owner qc`.
+
+Run `check` as each incoming owner. To change reviewed evidence, return to that role, uncheck the ACs,
+retest and update the record. One agent may use the same owner for successive roles. Hosts that
+support multiple agents can assign the roles separately. The CLI manages records and structural
+checks. It does not launch agents, confer business acceptance or authorize deployment.
+
 ## Install in a project
 
 Use Python 3.10+ and Git supporting `git worktree list --porcelain -z` on Linux or macOS.
 If the project already contains the skill and policy, [check that installation](#after-pulling-a-project).
-For a new installation, start in the target project. Clone this distribution beside it once.
+For a new installation, start in the target project. If using a source ZIP, extract it as
+`../agile-agent-workflow` and skip the clone. Otherwise clone the distribution beside the project once.
 
 ```sh
 git clone https://github.com/nguyenduchoan/agile-agent-workflow.git ../agile-agent-workflow
