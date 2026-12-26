@@ -1,9 +1,9 @@
 ---
 name: agile-agent-workflow
-description: Use Agile Agent Workflow to deliver multi-step Git changes with one or more coding agents. Coordinate writers in isolated worktrees, verify risk and architecture decisions, hand off work and confirm integration. Use in projects that adopt this workflow or when asked to set it up. Skip standalone questions and trivial edits.
+description: Use Agile Agent Workflow for vague customer briefs, product discovery, quick UI mockups, solution architecture, and multi-step Git changes. Guide BA, SA, Dev and QC through MVP, UAT or PROD with verifiable handoffs and isolated worktrees. Use in projects that adopt this workflow or when asked to set it up. Skip unrelated questions and trivial edits.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.2.0"
   homepage: "https://github.com/nguyenduchoan/agile-agent-workflow"
 ---
 
@@ -12,6 +12,27 @@ metadata:
 Deliver the requested outcome within the user's authority and the project's rules. Choose the approach,
 tools and depth of investigation. Work through ordinary failures. Ask only when a material decision,
 missing access or an irreversible action genuinely needs the user. Continue independent work meanwhile.
+
+## Start at the customer's problem
+
+For a feature, new product or ambiguous request, start as BA. Read [discovery](references/discovery.md)
+**before proposing scope or code**. Give the customer a short playback, an end-to-end recommendation,
+a concrete exception and the few decisions that could change the plan. Show a rough mock only if it
+settles a real interaction question. Use the customer's language. Never turn a suggestion into consent.
+
+Choose MVP, UAT or PROD from the requested outcome. If unclear, propose MVP for discovery, state
+the assumption and resolve material ambiguity before building. Analysis or mock only? Deliver that
+without starting a Git task or implying implementation approval. For product implementation, use
+`start` or `adopt` with `--milestone`. Follow [role handoffs](references/delivery.md) on each slice.
+BA, SA and QC must read [Business Review](references/business-review.md). BA covers first use,
+a complete business cycle and the product boundary. SA checks the design independently and runs
+`business-review` before any Dev handoff. Return gaps to BA or block a decision only the customer
+can make. Dev builds the reviewed slice. QC replays the business counterexample and tries to break
+the promised behavior. Return work to the responsible role when evidence changes. Each role can be
+a separate authorized agent or a distinct pass by one agent. Never claim independent review without it.
+
+For maintenance with a clear technical outcome, use the existing risk-based flow below.
+The milestone governs product depth. Code risk can raise verification at any milestone.
 
 ## Understand the change
 
