@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" fill="none">
+ <defs>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".27" stop-color="white"/></linearGradient>
+  <mask id="soft"><path d="M0 0h700v220H0Z" fill="url(#fade)"/></mask>
+  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6d69e"/><stop offset="1" stop-color="#d3ac6c"/></linearGradient>
+  <linearGradient id="mount" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#90ad83"/><stop offset="1" stop-color="#638b71"/></linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#9bb28e"/><stop offset="1" stop-color="#3a7462"/></linearGradient>
+  <pattern id="leaves" width="19" height="15" patternUnits="userSpaceOnUse">
+   <path d="m1 3 4 2m1 5 4-1m6-7-3 2m-1 9 3-1" stroke="#e3c388" stroke-opacity=".43" stroke-width="1.2" stroke-linecap="round"/>
+  </pattern>
+  <path id="crown" d="M0 10Q8-3 19 1q3-9 15-7 9-9 21-3 9-5 17 4 9-2 13 6 14-1 15 10-3 7-13 7-3 8-19 4-12 7-23 1-10 7-21-1-10 4-16-3-9 0-8-9Z"/>
+  <g id="canopy">
+   <use href="#crown" fill="#215948" stroke="#b6af70" stroke-width=".8"/>
+   <use href="#crown" fill="url(#leaves)"/>
+   <path d="M5 7q6-6 15-3 7-8 16-6m22-3q7-3 11 4M23 18l8-1m44 1 5-1" stroke="#dfc385" stroke-linecap="round"/>
+  </g>
+  <path id="bird" d="M0 0q7-2 10 4 1-5 9-7" stroke="#f0d499" stroke-width="1.4" stroke-linecap="round"/>
+ </defs>
+ <g mask="url(#soft)">
+  <circle cx="306" cy="98" r="62" fill="url(#sun)"/>
+  <g stroke="#d5c489" stroke-width=".7" stroke-opacity=".36">
+   <circle cx="306" cy="98" r="69"/><circle cx="306" cy="98" r="80"/><circle cx="306" cy="98" r="100"/>
+   <path d="M7 68h103q20-1 7-6h44m-96-9h41q30 0 33-10t33-9h40m-60 6h48M255 61h-63m107 16h-75q-17 0-20 5t-27 5H80M332 51h112m164-28h98"/>
+  </g>
+  <use href="#bird" transform="translate(178 69) rotate(-8) scale(1.15)"/>
+  <use href="#bird" transform="translate(209 52) rotate(-4) scale(.85)"/>
+  <use href="#bird" transform="translate(187 43) scale(.62)"/>
+  <path d="M0 134Q60 97 99 106T158 97 230 117q26 4 54-16t51-11q20-2 55 24l90 22v33H0Z" fill="url(#mount)"/>
+  <path d="M95 152q66-13 136-41l23-6 28 1 25 10q35 2 56-19l36-21q21-8 47 3l74 65v30H0Z" fill="#477c63"/>
+  <path d="M0 102q58-6 114 17t116 6q14 6 63 17t107-13l66-21v63H0Z" fill="#346b56"/>
+  <path d="M0 145q57-24 102-15l102 21h115q41-3 93-26l78 35v40H0Z" fill="#255949"/>
+  <path d="M0 158H470v64H0Z" fill="url(#water)"/>
+  <g stroke="#ecd89d" stroke-opacity=".8" stroke-linecap="round">
+   <path d="M157 158h226m-128 5h63m-40 4h86m-75 4h35m-13 5h35m-90 5h68m-14 6h32m-62 7h38m-201-30h88m-133 7h83m15 6h53m-82 16h97m-50 7h91"/>
+   <path d="M277 159h46m-25 5h37m-36 8h12m-17 8h22m-13 8h14" stroke-width="2.2"/>
+  </g>
+  <path d="M0 167q66-19 125 0t100 36q82 12 174 19H0Z" fill="#194a3e"/>
+  <path d="M105 162q51 5 75 21t80 24m-166-38q27-1 79 24t105 23" stroke="#72936b" stroke-width=".7"/>
+  <path d="M700 103q-99 58-189 52t-104 11l-91 34-95 22h479Z" fill="#153f35"/>
+  <g stroke="#a6ac79" stroke-width=".9">
+   <path d="M286 216q48-15 86-19t81-15q13-3 35-2t55-4m-126 21q24-10 93-10t96-9m-254 44q66-17 120-21t118 0q56 2 124-23m-228 33q65-7 116-3t106-10" opacity=".6"/>
+  </g>
+  <!-- A broad old tree on the near bank -->
+  <g stroke="#c1ae76" stroke-linejoin="round">
+   <path d="M457 180q41-7 48-26 9-16 1-24-14-18-55-20-36-2-50-24 24 18 52 16l-24-31 35 31q35 5 54 17-6-17-30-44l-42-15 43 8 2-22 5 21 29 31q15-21 18-51l-32-15 36 9 22-19-14 26q-8 47-17 62l37-18 24-32-15 29q36-3 70-32-22 28-67 41l-29 18q19-1 42-8l24-17-12 16 54-5q-19 8-46 10-27 13-62 16-18 12-4 32 7 12 53 14-19 4-44 0l27 10q-26-2-47-9l-32 8 9-10q-25 7-53 5Z" fill="#133c32" stroke-width="1.7"/>
+   <path d="M481 176q45-6 34-44l-16-14m8 56q14-14 14-31t-5-30m6 61-1-7q10-22-2-49m38 58q-39-10-20-47t29-24m9 69q-31-4-37-19t4-28m-11-13q9-11 15-49m25 50q23-3 45-4m-198-12q10 11 34 6" stroke-width="1"/>
+  </g>
+  <use href="#canopy" transform="translate(558 37) scale(1.18 1.1)"/>
+  <use href="#canopy" transform="translate(472 23) scale(1.36 1.2)"/>
+  <use href="#canopy" transform="translate(419 42) scale(1.17 1.05)"/>
+  <use href="#canopy" transform="translate(589 71) scale(1.25 .98)"/>
+  <use href="#canopy" transform="translate(380 73) scale(1.08 .8)"/>
+  <use href="#canopy" transform="translate(514 55) scale(.95 .82)"/>
+  <use href="#canopy" transform="translate(441 80) scale(.7 .67)"/>
+  <use href="#canopy" transform="translate(620 100) scale(.83 .63)"/>
+  <path d="M438 91q-3 28 4 41m5-42q-2 18 2 28m172-32q-2 34-7 44m18-25q0 21-5 35m-39-71q5 14 2 23" stroke="#b4ac72" stroke-width=".8"/>
+  <g fill="#749266">
+   <path d="M386 196q-25-4-33-20 18 3 31 17-4-21 1-31 6 18 3 27 13-17 33-17-8 10-31 23Z"/>
+   <path d="M670 194q-29-22-55-23 18 14 44 22-35-6-55 3 28 8 64 2l32-17v-30q-25 8-29 34-4-25-19-38 2 27 18 47Z"/>
+  </g>
+ </g>
+</svg>

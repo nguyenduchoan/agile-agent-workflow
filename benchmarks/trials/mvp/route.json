@@ -1,0 +1,14 @@
+{
+  "intent": "product",
+  "route": "DISCOVERY",
+  "mode": "STANDARD",
+  "discovery": "full",
+  "roles": [
+    "BA",
+    "SA",
+    "DEV",
+    "QC"
+  ],
+  "milestone": "MVP",
+  "reasons": []
+}

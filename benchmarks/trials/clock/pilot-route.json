@@ -1,0 +1,12 @@
+{
+  "intent": "fix",
+  "route": "STANDARD",
+  "mode": "STANDARD",
+  "discovery": "none",
+  "roles": [
+    "DEV",
+    "QC"
+  ],
+  "milestone": null,
+  "reasons": []
+}

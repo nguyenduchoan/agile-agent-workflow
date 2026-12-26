@@ -1,0 +1,26 @@
+{
+  "BRIEF": {
+    "status": "CONFIRMED",
+    "statement": "Tôi muốn làm một trang web gia phả",
+    "source": "Yêu cầu nguyên văn, BA.brief trong discovery.md",
+    "revisit": "Khi khách hàng bổ sung mục tiêu hoặc điều kiện sử dụng."
+  },
+  "IDENTITY": {
+    "status": "INFERRED",
+    "statement": "Tên hiển thị có thể trùng. Mã hồ sơ trong bản thử phải giữ nguyên sau khi sửa tên.",
+    "source": "BA.domain, BA.rules và AC-7 trong hồ sơ thử. Chưa có xác nhận của khách.",
+    "revisit": "Khi nhập tư liệu từ sổ khác hoặc cần hợp nhất hồ sơ."
+  },
+  "LOOKUP": {
+    "status": "ASSUMED",
+    "statement": "Giá trị tra một đường đi lên nhiều lần có thể bù công tạo và sửa sổ.",
+    "source": "BA.experiment trong proposal.md và SA.challenge trong review.md",
+    "revisit": "Khi có quan sát đối chứng với cách thực hiện trên giấy."
+  },
+  "READER": {
+    "status": "UNKNOWN",
+    "statement": "Chưa rõ người dùng chính là ai và có quyền xem những tư liệu nào.",
+    "source": "BA.knowledge và hai bản đọc đầu của BA, SA",
+    "revisit": "Trước khi dùng dữ liệu thật, chia sẻ hoặc công bố."
+  }
+}

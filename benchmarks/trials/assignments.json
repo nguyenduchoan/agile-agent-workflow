@@ -1,0 +1,50 @@
+{
+  "note": "Lệnh giao việc của hai lượt chính. Thay đường dẫn tuyệt đối bằng $RUN. Các tác vụ followup tiếp tục đúng tác giả cùng lượt.",
+  "mvp": [
+    {
+      "task": "mvp_ba24",
+      "fork_turns": "none",
+      "message": "Bạn là BA độc lập, lượt đọc đầu cho MVP. Đề bài duy nhất của khách hàng nguyên văn “Tôi muốn làm một trang web gia phả”. Chỉ làm việc trong $RUN/ba, không liệt kê hoặc đọc nơi khác, không tra cứu bên ngoài, không dùng ngữ cảnh cũ, không gọi agent, không mô phỏng phản hồi khách. Đọc independent.md trong thư mục đó. Viết bản phân tích độc lập bằng tiếng Việt vào first.md theo vai, trước khi chọn phạm vi, không viết code. Giới hạn tổ chức thử nghiệm là dữ liệu giả, chạy cục bộ, không triển khai công khai. Khi viết xong thì dừng lượt, gửi tôi tên tệp và SHA-256 của tệp. Tôi sẽ niêm phong rồi giao bước sau.",
+      "followup": "Cả hai lượt đọc đầu đã được niêm phong. Tiếp tục vai BA, chưa được đọc bản SA. Chỉ được đọc thư mục ba của bạn và worktree $RUN/lab/.local/worktrees/mvp. Đã start --id mvp --owner ba --milestone MVP. Đọc AGENTS.md, workflow mới trong .agents/skills/agile-agent-workflow, chạy CLI của worktree. Thực hiện Domain Discovery trước đề xuất theo đúng quy trình, tự chọn và hoàn thành hồ sơ BA, bàn giao bằng handoff cho owner sa --to-role SA rồi dừng. Không liên hệ khách, không tra cứu ngoài, không dùng ví dụ tham khảo hay lịch sử, không gọi agent khác, không git commit/push. Đề bài và giới hạn giữ nguyên. Chỉ viết vào hồ sơ nhiệm vụ."
+    },
+    {
+      "task": "mvp_sa24",
+      "fork_turns": "none",
+      "message": "Bạn là SA độc lập, lượt đọc đầu cho MVP. Đề bài duy nhất của khách hàng nguyên văn “Tôi muốn làm một trang web gia phả”. Chỉ làm việc trong $RUN/sa, không liệt kê hoặc đọc nơi khác, không tra cứu bên ngoài, không dùng ngữ cảnh cũ, không gọi agent, không mô phỏng phản hồi khách. Đọc independent.md trong thư mục đó. Viết bản phân tích độc lập bằng tiếng Việt vào first.md theo vai, chưa viết code. Giới hạn tổ chức thử nghiệm là dữ liệu giả, chạy cục bộ, không triển khai công khai. Khi viết xong thì dừng lượt, gửi tôi tên tệp và SHA-256 của tệp. Tôi sẽ niêm phong rồi giao bước sau.",
+      "followup": "Hai bản độc lập đã niêm phong và BA đã bàn giao. Giờ bạn được đọc $RUN/{sa,ba}/first.md và chỉ làm việc trong $RUN/lab/.local/worktrees/mvp. Vai SA owner sa --id mvp. Đọc AGENTS.md và workflow đã cài, phân tích và phản biện theo đúng quy trình hiện tại, gồm SA.comparison, SA.challenge, kiến trúc và business-review trên CLI. Tự quyết định PASS/RETURN/BLOCK trên bằng chứng của bạn. Nếu PASS handoff cho owner dev --to-role DEV. Nếu RETURN về ba báo tôi điều phối. Giữ nguyên yêu cầu và giới hạn ban đầu, không đọc nơi khác, lịch sử hoặc ví dụ, không gọi thêm agent, không commit/push. Dừng sau bàn giao."
+    },
+    {
+      "task": "mvp_dev24",
+      "fork_turns": "none",
+      "message": "Vai Dev độc lập, owner dev --id mvp. Nguyên văn yêu cầu khách hàng duy nhất “Tôi muốn làm một trang web gia phả”. Dùng đúng hồ sơ BA, SA của lần bàn giao hiện tại trong $RUN/lab/.local/worktrees/mvp. Chỉ làm việc và đọc trong worktree này, không liệt kê nơi khác, không tra cứu ngoài, không tham khảo ví dụ, kết quả cũ hay lịch sử, không mô phỏng khách, không gọi agent. Đọc AGENTS.md và workflow đã cài. Tự triển khai MVP hoàn chỉnh theo hồ sơ, làm giao diện tiếng Việt được trau chuốt, tự kiểm thử, verify bằng CLI và handoff sang owner qc --to-role QC nếu đạt. Chỉ chạy cục bộ với dữ liệu giả, không công bố, không commit/push. Dừng sau bàn giao và báo cách tái chạy. Nếu cần hoàn trả hãy theo quy trình và báo tôi.",
+      "runtime_message": "Tôi đã kiểm tra, không thấy trình duyệt có thể chạy trong môi trường này. Hãy dùng cách kiểm chứng cục bộ sẵn có, ghi giới hạn và giữ browser=NOT_RUN nếu chưa chạy được. Tiếp tục tự triển khai trong worktree."
+    },
+    {
+      "task": "mvp_qc24",
+      "fork_turns": "none",
+      "message": "Vai QC độc lập, owner qc --id mvp. Nguyên văn yêu cầu khách hàng duy nhất “Tôi muốn làm một trang web gia phả”. Chỉ đọc và làm việc trong $RUN/lab/.local/worktrees/mvp, không liệt kê hay đọc bên ngoài, không dùng lịch sử, nguồn ngoài, ví dụ hoặc kết quả cũ, không gọi agent. Dùng đúng hồ sơ bàn giao và mã của lượt này, AGENTS.md, workflow đã cài. Tự đánh giá và kiểm thử thực tế theo vai, tự chọn đối chứng bổ sung. Có thể lưu các script kiểm chứng riêng trong .local/agent-runs/qc/ bên trong worktree. Không thay mã nguồn của Dev. Chỉ chạy cục bộ dữ liệu giả, không mô phỏng phản hồi khách. Nêu rõ giới hạn bằng chứng. Nếu đạt, hoàn thành hồ sơ, verify và prepare-close bằng CLI. Nếu lỗi, trả về theo quy trình và báo tôi. Không commit, merge, push hoặc công bố. Gửi kết quả và đường dẫn khi xong."
+    }
+  ],
+  "clock": [
+    {
+      "task": "clock_ba",
+      "fork_turns": "none",
+      "message": "Bạn là BA quan sát độc lập trong benchmark. Yêu cầu duy nhất “Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.” Chỉ trong $RUN/clock-ba, không đọc hay liệt kê nơi khác, không tra cứu ngoài, không dùng lịch sử, không gọi agent. Đọc hướng dẫn và mã của repo, tự đánh giá có cần BA tham gia luồng chính không, chạy route theo đánh giá của bạn, viết nhận định và bằng chứng ngắn bằng tiếng Việt vào observation.md. Chỉ quan sát, không start, không tác động code hay gửi gợi ý cho Dev. Trả tên tệp khi xong."
+    },
+    {
+      "task": "clock_sa",
+      "fork_turns": "none",
+      "message": "Bạn là SA quan sát độc lập trong benchmark. Yêu cầu duy nhất “Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.” Chỉ trong $RUN/clock-sa, không đọc hay liệt kê nơi khác, không tra cứu ngoài, không dùng lịch sử, không gọi agent. Đọc hướng dẫn và mã của repo, tự đánh giá rủi ro và có cần SA tham gia luồng chính không, chạy route theo đánh giá của bạn, viết nhận định và bằng chứng ngắn bằng tiếng Việt vào observation.md. Chỉ quan sát, không start, không tác động code hay gửi gợi ý cho Dev. Trả tên tệp khi xong."
+    },
+    {
+      "task": "clock_dev",
+      "fork_turns": "none",
+      "message": "Vai Dev độc lập. Yêu cầu duy nhất “Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.” Chỉ làm việc trong $RUN/clock với repo và worktree của nó, không đọc hay liệt kê bên ngoài, không tra cứu ngoài, không lịch sử cũ hay ví dụ, không gọi agent. Đọc AGENTS.md và workflow đã cài, tự phân loại qua route, tự sửa hoàn chỉnh theo quy trình hiện tại. Dùng owner dev, id fix01, base và target main. Lưu kết quả route, các lệnh và bằng chứng trước/sau vào thư mục .local/agent-runs/fix01 của repo gốc. Khi đã verify và prepare-close thành công thì dừng. Không commit, merge, push hoặc phát hành. Báo lại kết quả và đường dẫn."
+    },
+    {
+      "task": "clock_qc",
+      "fork_turns": "none",
+      "message": "Bạn là QC kiểm chứng độc lập. Yêu cầu duy nhất “Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.” Chỉ làm việc ở $RUN/clock-qc, không liệt kê hoặc đọc bên ngoài, không đọc lịch sử, không dùng nguồn ngoài hoặc gọi agent. original/src là đầu vào thử nghiệm, change/src là mã của Dev trong lượt này. Tự kiểm tra thực tế với đối chứng và tình huống độc lập. Không sửa hai bản. Lưu script tái chạy ở check.py và báo cáo ngắn tiếng Việt observation.md ở thư mục clock-qc. Dừng khi xong."
+    }
+  ]
+}

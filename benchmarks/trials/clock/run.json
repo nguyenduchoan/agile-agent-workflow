@@ -1,0 +1,81 @@
+{
+  "id": "fix01",
+  "title": "Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.",
+  "owner": "dev",
+  "status": "done",
+  "scope": [
+    "src/countdown.py",
+    "src/test_countdown.py"
+  ],
+  "mode": "LIGHT",
+  "base_oid": "35499bf825edfa34f255f09dd41a6ec6ff4a5ec3",
+  "checks": {
+    "DEV": {
+      "result": "PASS",
+      "source": "9b3166146d909217250afb5e3eabc2e1f1c9479dfe4ffc04eeb42a038736fb38",
+      "owner": "dev",
+      "scope": [
+        "src/countdown.py",
+        "src/test_countdown.py"
+      ],
+      "validation": "Hồi quy hiển thị và mốc 59, 60, 61 giây PASS",
+      "at": "2026-12-26T14:09:47Z",
+      "outcomes": {
+        "browser": "NOT_RUN",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      }
+    }
+  },
+  "plan": {
+    "intent": "fix",
+    "route": "LIGHT",
+    "mode": "LIGHT",
+    "discovery": "none",
+    "roles": [
+      "DEV"
+    ],
+    "milestone": null,
+    "reasons": []
+  },
+  "events": [
+    {
+      "at": "2026-12-26T14:09:06Z",
+      "event": "start",
+      "owner": "dev"
+    },
+    {
+      "at": "2026-12-26T14:09:47Z",
+      "event": "verify",
+      "role": "DEV",
+      "owner": "dev",
+      "result": "PASS",
+      "source": "9b3166146d909217250afb5e3eabc2e1f1c9479dfe4ffc04eeb42a038736fb38"
+    },
+    {
+      "at": "2026-12-26T14:09:52Z",
+      "event": "prepare-close",
+      "owner": "dev"
+    },
+    {
+      "at": "2026-12-26T14:13:22Z",
+      "event": "close",
+      "owner": "dev",
+      "integration": "ancestry"
+    }
+  ],
+  "prepared_source": "9b3166146d909217250afb5e3eabc2e1f1c9479dfe4ffc04eeb42a038736fb38",
+  "outcomes": {
+    "technical": "PASS",
+    "browser": "NOT_RUN",
+    "usability": "NOT_RUN",
+    "value": "NOT_VALIDATED",
+    "approval": "PENDING"
+  },
+  "prepared_mode": "LIGHT",
+  "head": "343606f260da8d3a384b1b047e4412ca47a0c13a",
+  "integrated_at": "343606f260da8d3a384b1b047e4412ca47a0c13a",
+  "integration": "ancestry",
+  "closed_at": "2026-12-26T14:13:22Z"
+}

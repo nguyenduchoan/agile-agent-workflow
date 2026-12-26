@@ -3,7 +3,7 @@ name: agile-agent-workflow
 description: Use Agile Agent Workflow for vague customer briefs, product discovery, quick UI mockups, solution architecture, and multi-step Git changes. Guide BA, SA, Dev and QC through MVP, UAT or PROD with verifiable handoffs and isolated worktrees. Use in projects that adopt this workflow or when asked to set it up. Skip unrelated questions and trivial edits.
 license: MIT
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   homepage: "https://github.com/nguyenduchoan/agile-agent-workflow"
 ---
 
@@ -13,9 +13,18 @@ Deliver the requested outcome within the user's authority and the project's rule
 tools and depth of investigation. Work through ordinary failures. Ask only when a material decision,
 missing access or an irreversible action genuinely needs the user. Continue independent work meanwhile.
 
+## Route first
+
+Read [adaptive routing and evidence](references/adaptive.md) before assigning work. Classify
+intent, technical risk and need for independent review separately. Use `route`, check `knowledge`
+for existing decisions and reuse matching assignments. A trivial edit may go directly. A narrow
+bug with known behavior normally needs one Dev and no milestone. For a changed rule use
+`--intent delta`. Use the full process below for a new product or an unclear objective.
+When benchmarking, follow [independent review](references/independent.md) before disclosure.
+
 ## Start at the customer's problem
 
-For a feature, new product or ambiguous request, start as BA. Read [discovery](references/discovery.md)
+For a new product or ambiguous objective, start as BA. Read [discovery](references/discovery.md)
 **before proposing scope or code**. For a new MVP, follow [Domain Discovery](references/domain-discovery.md).
 Record the original brief, explore the service and compare competing options first. On implementation
 tasks reserve paths, then run `domain-discovery` as BA before writing a proposal. Only then give
@@ -79,7 +88,9 @@ consequential claim, try a counterexample outside the cases that prompted the fi
 claim that exceeds the evidence. Resolve failures or record what remains blocked. Keep credentials and raw logs
 out of records. Preserve enduring decisions in the architecture overview.
 
-When ready for integration, run `prepare-close` with the ID and owner. Review its draft and the diff.
+Run `verify` on the final sources before Dev hands off and again as QC. For maintenance verify
+as the writer. Use the actual result and report untested dimensions separately. Follow
+[verification](references/adaptive.md). When ready for integration, run `prepare-close` with the ID and owner. Review its draft and the diff.
 Commit, publish, request review, merge or clean up only as authorized. After a web merge, `sync` verifies
 integration. For local merges, squash and CI see [integration](references/integration.md). For lost
 worktrees or abandoned tasks see [recovery](references/troubleshooting.md). Report what changed, verified

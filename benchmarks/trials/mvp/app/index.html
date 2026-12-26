@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164c40">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Sổ gia phả · Lần về cội nguồn</title>
+  <link rel="icon" type="image/svg+xml" href="tree.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6v15M2 4c3-1 7-1 10 2 3-3 7-3 10-2v15c-3-1-7-1-10 2-3-3-7-3-10-2Z"/></symbol>
+    <symbol id="device" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20M9 11l2 2 4-5"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 5 0 0 1 14 0v1M16 4a4 4 0 0 1 0 8m2 4q4 1 4 5"/></symbol>
+    <symbol id="branches" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="6" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7q1-1-1-3t-3-1L4 16Zm11-15 4 4M13 21h8"/></symbol>
+    <symbol id="way" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h9.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5m0-3v-.2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <h1><img alt="" src="tree.svg" width="43" height="43">Sổ gia phả</h1>
+      <div class="warning"><svg class="icon"><use href="#info"/></svg>Bản thử · Chỉ dùng dữ liệu giả</div>
+      <button id="guide-button" class="text-button"><svg class="icon"><use href="#book"/></svg>Hướng dẫn</button>
+    </div>
+  </header>
+  <noscript>Hãy bật JavaScript để dùng sổ gia phả.</noscript>
+  <main class="wrap">
+    <section class="hero">
+      <h2>Lần về cội nguồn</h2>
+      <p><svg class="icon"><use href="#device"/></svg>Sổ chỉ lưu cục bộ trên trình duyệt này</p>
+      <div id="stats" class="stats" hidden>
+        <span><svg class="icon"><use href="#people"/></svg><b id="person-count">0</b> thành viên</span>
+        <span><svg class="icon"><use href="#branches"/></svg><b id="pair-count">0</b> quan hệ</span>
+      </div>
+    </section>
+
+    <section id="blocked" hidden>
+      <h2>Cần đọc lại sổ</h2>
+      <p id="problem" role="alert"></p>
+      <button id="reload" class="primary">Đọc lại sổ</button>
+    </section>
+
+    <div id="workspace" class="workspace" hidden>
+      <section class="card register" aria-label="Sổ gia đình">
+        <div class="bar">
+          <nav aria-label="Danh sách">
+            <button id="people-view" aria-pressed="true"><svg class="icon"><use href="#people"/></svg>Thành viên</button>
+            <button id="pairs-view" aria-pressed="false"><svg class="icon"><use href="#branches"/></svg>Quan hệ</button>
+          </nav>
+          <button id="add" class="primary" hidden><svg class="icon"><use href="#plus"/></svg><span id="add-label"></span></button>
+        </div>
+        <div id="empty" class="empty">
+          <img alt="" src="journal.svg" width="186" height="108">
+          <h2 id="empty-title"></h2>
+          <p id="empty-note"></p>
+          <button id="start" class="primary"><svg class="icon"><use href="#plus"/></svg><span id="start-label"></span></button>
+        </div>
+        <div id="pair-head" class="pair-grid" hidden><span>Cha/mẹ ruột</span><span>Con</span></div>
+        <ul id="rows" aria-label="Thành viên"></ul>
+      </section>
+
+      <section class="card lookup">
+        <h2><span class="seal"><svg class="icon"><use href="#way"/></svg></span>Tra cứu tổ tiên</h2>
+        <p>Tìm một đường từ con lên cha mẹ ruột qua từng đời.</p>
+        <form id="trace" autocomplete="off">
+          <label for="from">Người bắt đầu</label>
+          <div class="picker"><select id="from" required></select><span id="from-display" aria-hidden="true"></span></div>
+          <label for="to">Người muốn lần tới</label>
+          <div class="picker"><select id="to" required></select><span id="to-display" aria-hidden="true"></span></div>
+          <button id="find" class="primary"><svg class="icon"><use href="#search"/></svg>Lần lên các đời</button>
+        </form>
+        <div id="result" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer><svg class="icon"><use href="#info"/></svg>Chỉ mở một thẻ để ghi sổ. Khi quay lại, hãy dùng cùng trình duyệt và địa chỉ này.</footer>
+  </main>
+  <div role="status" id="notice"></div>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="change" autocomplete="off">
+      <div class="dialog-head">
+        <h2 id="editor-title"></h2>
+        <button class="square" type="button" id="close" aria-label="Đóng"><svg class="icon"><use href="#x"/></svg></button>
+      </div>
+      <div id="profile">
+        <p id="profile-info"></p>
+        <label for="name">Tên thành viên</label>
+        <input type="text" id="name" placeholder="Ví dụ, Nguyễn An" required>
+        <label for="note">Dấu phân biệt <small>(không bắt buộc)</small></label>
+        <input type="text" id="note" placeholder="Ví dụ, chi Tây">
+      </div>
+      <div id="connect">
+        <p>Chỉ ghi quan hệ cha mẹ ruột. Đối chiếu dấu phân biệt và mã với phiếu giả. Nếu chưa rõ người, hãy dừng lại.</p>
+        <label for="parent">Cha/mẹ ruột</label>
+        <div class="picker"><select id="parent" required></select><span id="parent-display" aria-hidden="true"></span></div>
+        <label for="child">Là cha/mẹ của</label>
+        <div class="picker"><select id="child" required></select><span id="child-display" aria-hidden="true"></span></div>
+      </div>
+      <div id="disconnect">
+        <p id="pair-confirm"></p>
+        <p>Hai người vẫn còn trong sổ. Sau khi gỡ, đường tra cứu qua cặp này sẽ mất hiệu lực.</p>
+      </div>
+      <p id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="secondary" id="cancel">Hủy</button>
+        <button class="primary" id="save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title">Cách dùng sổ</h2>
+      <button class="square" id="close-guide" aria-label="Đóng hướng dẫn"><svg class="icon"><use href="#x"/></svg></button>
+    </div>
+    <ol>
+      <li><strong>Thêm từng người.</strong> Dùng tên giả. Ghi thêm chi hoặc ký hiệu để phân biệt người trùng tên. Chép mã của mỗi người lên phiếu.</li>
+      <li><strong>Ghi quan hệ.</strong> Mở mục Quan hệ. Chọn cha/mẹ ruột trước rồi chọn con. Chỉ nối khi đã đối chiếu cả hai mã.</li>
+      <li><strong>Tra cứu tổ tiên.</strong> Chọn người con rồi chọn người muốn lần tới. Nếu chưa thấy đường, hãy kiểm tra mã, chiều tra và các cặp đã ghi.</li>
+      <li><strong>Đính chính.</strong> Sửa tên trong Thành viên để giữ mã. Nếu nối nhầm, gỡ riêng cặp sai trong Quan hệ rồi thêm cặp đúng và tra lại.</li>
+    </ol>
+    <p>Đây là sổ thử cho một người trên một máy. Không nhập thông tin thật. Xóa dữ liệu trình duyệt hoặc kết thúc phiên riêng tư có thể làm mất sổ.</p>
+    <button class="primary" id="understood">Đã hiểu</button>
+  </dialog>
+</body>
+</html>

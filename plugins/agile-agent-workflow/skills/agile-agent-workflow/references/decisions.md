@@ -53,8 +53,8 @@ architecture: "updated: both payload formats are accepted during the transition"
 ```
 
 `prepare-close` requires complete criteria, a validation summary and architecture impact at every
-level. Strict evidence also requires a named passing check with the literal result `PASS`, the three
-risk fields and no unresolved `FAIL` result. Explain skipped checks and residual risk. Keep the task
+level. Every level requires a named passing check, current [verification](adaptive.md) and
+no unresolved failed or skipped required checks. STRICT adds three risk fields. Explain skipped checks and residual risk. Keep the task
 open if essential evidence is missing. A passing string cannot establish correctness by itself.
 The helper carries the effective level and strict evidence into the local registry and review draft.
 Only publish a reviewed draft with the required authorization.

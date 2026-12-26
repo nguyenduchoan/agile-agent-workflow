@@ -73,6 +73,10 @@ and its cost. Map every AC to a component and check. Order the work by risk and 
 smallest experiment that could invalidate the design. Record any durable change in the architecture
 overview. Confirm the agreed scope, known risk and the absence of material blockers before Dev.
 
+New reservations require SA.challenge. Challenge the objective itself, a simpler test
+of the same objective and what evidence would change the decision. For sealed benchmarks
+also complete SA.comparison following [independent review](independent.md).
+
 **DEV** — Check owner and scope. Pick a failing example from the agreed criteria, implement one
 working path including its failure behavior and verify the affected contracts. Use `extend` before
 writing additional paths. Send changed rules to BA and changed boundaries to SA. Map ACs to actual
@@ -85,6 +89,7 @@ Independently try a nearby case missed by Dev and recheck unaffected behavior. F
 record steps, expected/actual, severity, impact and retest. Route to Dev for an implementation defect,
 SA for a design flaw, BA for ambiguous intent. When the evidence holds, tick only verified criteria,
 record the milestone-specific outcome and remaining uncertainty, then set `status` to `"review"`.
+Run [verify](adaptive.md) as QC against the same sources as Dev before preparation.
 Run `check` and `prepare-close`. Preserve durable decisions in the project's accepted location. The
 open record is removed at preparation, and its body is included in the local review draft.
 
@@ -134,6 +139,8 @@ python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA
 python3 "$helper" business-review --id slots --owner sa --decision PASS \
   --reason "The operator can reopen and verify one appointment after a retry."
 python3 "$helper" handoff --id slots --from-owner sa --to-owner dev --to-role DEV
+# After testing final sources and filling validation
+python3 "$helper" verify --id slots --owner dev --result PASS
 python3 "$helper" handoff --id slots --from-owner dev --to-owner qc --to-role QC
 # Example of a return instead of preparing closure
 python3 "$helper" handoff --id slots --from-owner qc --to-owner dev --to-role DEV \

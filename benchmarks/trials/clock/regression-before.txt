@@ -1,0 +1,19 @@
+test_duration (test_countdown.StopwatchTest.test_duration) ... ok
+test_first_minute_boundary (test_countdown.StopwatchTest.test_first_minute_boundary) ... FAIL
+test_start (test_countdown.StopwatchTest.test_start) ... ok
+
+======================================================================
+FAIL: test_first_minute_boundary (test_countdown.StopwatchTest.test_first_minute_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "src/test_countdown.py", line 14, in test_first_minute_boundary
+    self.assertEqual(display(60), "01:00")
+AssertionError: '00:60' != '01:00'
+- 00:60
++ 01:00
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=1)

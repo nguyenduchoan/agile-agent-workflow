@@ -1,0 +1,184 @@
+{
+  "id": "mvp",
+  "title": "Tôi muốn làm một trang web gia phả",
+  "owner": "qc",
+  "status": "done",
+  "scope": [
+    "app",
+    "docs/agile/architecture"
+  ],
+  "mode": "STANDARD",
+  "milestone": "MVP",
+  "role": "QC",
+  "base_oid": "62d1cc60860a3f6dd409b6d05cf1d70bfd58895d",
+  "checks": {
+    "DEV": {
+      "result": "PASS",
+      "source": "582187fe040df4b84cb08ff39de4a62e4d48107c6cdaa327740b1db6186a8e72",
+      "owner": "dev",
+      "scope": [
+        "app",
+        "docs/agile/architecture"
+      ],
+      "validation": "python3 -B app/tests/verify.py · AC-1 đến AC-9, 13 ca Node và HTTP loopback PASS",
+      "at": "2026-12-26T14:23:41Z",
+      "outcomes": {
+        "browser": "NOT_RUN",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      }
+    },
+    "QC": {
+      "result": "PASS",
+      "source": "582187fe040df4b84cb08ff39de4a62e4d48107c6cdaa327740b1db6186a8e72",
+      "owner": "qc",
+      "scope": [
+        "app",
+        "docs/agile/architecture"
+      ],
+      "validation": "python3 -B .local/agent-runs/qc/check.py · AC-1 đến AC-9, HTTP, 1.024 đồ thị và Web Storage Node trên đĩa PASS",
+      "at": "2026-12-26T14:28:37Z",
+      "outcomes": {
+        "browser": "NOT_RUN Thiếu tệp chạy trình duyệt, kiểm tra giao diện bằng mô phỏng DOM.",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      }
+    }
+  },
+  "plan": {
+    "intent": "product",
+    "route": "DISCOVERY",
+    "mode": "STANDARD",
+    "discovery": "full",
+    "roles": [
+      "BA",
+      "SA",
+      "DEV",
+      "QC"
+    ],
+    "milestone": "MVP",
+    "reasons": []
+  },
+  "independent": {
+    "BA": {
+      "role": "BA",
+      "owner": "ba",
+      "brief": "Tôi muốn làm một trang web gia phả",
+      "sha256": "839cb4d3c100bdc5c72ea4c778cdf459bd7c6f1f0ccb61daabc89bb68d15217a"
+    },
+    "SA": {
+      "role": "SA",
+      "owner": "sa",
+      "brief": "Tôi muốn làm một trang web gia phả",
+      "sha256": "b8bf0e144978d1d57b901d9af86f7fee031d7bd72387846cbe01a0d82f9a30ec"
+    }
+  },
+  "challenge": [
+    "SA.challenge",
+    "SA.comparison"
+  ],
+  "business_review": {
+    "decision": "PASS",
+    "owner": "sa",
+    "reason": "Có thể lập sổ từ phiếu giả, đối chiếu mã hai An sau đính chính và giữ cặp cũ khi ghi lỗi. Chỉ thử cục bộ một người ghi, giá trị còn chờ so với giấy.",
+    "at": "2026-12-26T14:12:39Z",
+    "digest": "ca3b737e33d98b998c4aab81a0a2cc626bd8c6fe9f2e21939729b1d2b7baeaf2"
+  },
+  "events": [
+    {
+      "at": "2026-12-26T14:04:35Z",
+      "event": "start",
+      "owner": "ba"
+    },
+    {
+      "at": "2026-12-26T14:06:32Z",
+      "event": "domain-discovery",
+      "owner": "ba",
+      "revision": 1
+    },
+    {
+      "at": "2026-12-26T14:09:28Z",
+      "event": "handoff",
+      "owner": "ba",
+      "to": "sa",
+      "from_role": "BA",
+      "to_role": "SA"
+    },
+    {
+      "at": "2026-12-26T14:12:39Z",
+      "event": "business-review",
+      "decision": "PASS",
+      "owner": "sa",
+      "reason": "Có thể lập sổ từ phiếu giả, đối chiếu mã hai An sau đính chính và giữ cặp cũ khi ghi lỗi. Chỉ thử cục bộ một người ghi, giá trị còn chờ so với giấy."
+    },
+    {
+      "at": "2026-12-26T14:12:42Z",
+      "event": "handoff",
+      "owner": "sa",
+      "to": "dev",
+      "from_role": "SA",
+      "to_role": "DEV"
+    },
+    {
+      "at": "2026-12-26T14:23:41Z",
+      "event": "verify",
+      "role": "DEV",
+      "owner": "dev",
+      "result": "PASS",
+      "source": "582187fe040df4b84cb08ff39de4a62e4d48107c6cdaa327740b1db6186a8e72"
+    },
+    {
+      "at": "2026-12-26T14:23:45Z",
+      "event": "handoff",
+      "owner": "dev",
+      "to": "qc",
+      "from_role": "DEV",
+      "to_role": "QC"
+    },
+    {
+      "at": "2026-12-26T14:28:37Z",
+      "event": "verify",
+      "role": "QC",
+      "owner": "qc",
+      "result": "PASS",
+      "source": "582187fe040df4b84cb08ff39de4a62e4d48107c6cdaa327740b1db6186a8e72"
+    },
+    {
+      "at": "2026-12-26T14:28:44Z",
+      "event": "prepare-close",
+      "owner": "qc"
+    },
+    {
+      "at": "2026-12-26T14:29:14Z",
+      "event": "close",
+      "owner": "qc",
+      "integration": "ancestry"
+    }
+  ],
+  "prepared_source": "582187fe040df4b84cb08ff39de4a62e4d48107c6cdaa327740b1db6186a8e72",
+  "outcomes": {
+    "technical": "PASS",
+    "browser": "NOT_RUN Thiếu tệp chạy trình duyệt, kiểm tra giao diện bằng mô phỏng DOM.",
+    "usability": "NOT_RUN",
+    "value": "NOT_VALIDATED",
+    "approval": "PENDING"
+  },
+  "prepared_mode": "STANDARD",
+  "head": "2e841fa77679620cf470d392ffa90adf5639f589",
+  "integrated_at": "2e841fa77679620cf470d392ffa90adf5639f589",
+  "integration": "ancestry",
+  "closed_at": "2026-12-26T14:29:14Z",
+  "reviewed": {
+    "BA": "e6c7f9cc9d409b9577f0e1f3a86dad3626e943088b557f701ac0fe06d46a0107",
+    "SA": "2ce458d0710bb27c2eecccaae178c6bff3cd2164f59583491caa40abefb99b30",
+    "DEV": "8923a3b8bf6b05c2598215f2c84d19914bba0b9531fd98d6c6b1510d7114855d"
+  },
+  "discovery": [
+    {
+      "owner": "ba",
+      "at": "2026-12-26T14:06:32Z"
+    }
+  ]
+}

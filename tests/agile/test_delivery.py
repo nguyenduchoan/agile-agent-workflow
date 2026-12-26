@@ -67,12 +67,15 @@ class DeliveryTest(WorkflowCase):
         if "QC" in roles:
             self.replace("- [ ] AC-", "- [x] AC-")
             self.task(self.work, status="review")
+            self.attest(self.work)
 
     def route(self, role, *extra, owner=None, ok=True):
         recipient = owner or self.owner
         args = ["handoff", "--id", "t1", "--from-owner", self.owner, "--to-owner", recipient]
         if role:
             args.extend(("--to-role", role))
+        if ok and role and role.upper() == "QC":
+            self.attest(self.work)
         result = self.cli(*args, *extra, cwd=self.work, ok=ok)
         if ok:
             self.owner = recipient
@@ -280,6 +283,7 @@ class DeliveryTest(WorkflowCase):
         self.replace("- [ ] AC-", "- [x] AC-")
         self.task(self.work, status="review")
         self.replace("same identifier", "same identifier after retest")
+        self.attest(self.work)
         self.prepare()
 
     def test_uat_rejects_missing_scenarios_untraced_criteria_and_false_passes(self):
@@ -457,6 +461,7 @@ class DeliveryTest(WorkflowCase):
         self.fill("BA", "SA")
         previous = self.registry()
         entry = previous["tasks"]["t1"]
+        entry.pop("challenge")
         entry.pop("domain_discovery")
         entry.pop("initial_proposal")
         for field in {**workflow.DISCOVERY, **workflow.DISCOVERY_REVIEW}:
@@ -481,6 +486,7 @@ class DeliveryTest(WorkflowCase):
         self.fill("BA", "SA", "DEV")
         # A 2.1 reservation has no business_review key and was signed without these sections.
         previous = self.registry()
+        previous["tasks"]["t1"].pop("challenge")
         previous["tasks"]["t1"].pop("business_review")
         previous["tasks"]["t1"].pop("domain_discovery")
         previous["tasks"]["t1"].pop("initial_proposal")
@@ -493,4 +499,22 @@ class DeliveryTest(WorkflowCase):
         self.route("DEV")
         self.route("QC")
         self.fill("QC")
+        self.prepare()
+
+    def test_stale_dev_sources_and_ambiguous_qc_results_are_rejected(self):
+        self.begin()
+        self.fill("BA", "SA")
+        self.route("SA", owner="sa")
+        self.decision()
+        self.route("DEV", owner="dev")
+        self.fill("DEV")
+        self.route("QC", owner="qc")
+        self.fill("QC")
+        self.replace("AC-3 PASS same identifier", "AC-3 PASS SKIP browser unavailable")
+        self.prepare(ok=False)
+        self.replace("AC-3 PASS SKIP browser unavailable", "AC-3 PASS same identifier")
+        self.write(self.work, "src/a.py", "A = 999\n")
+        self.prepare(ok=False)
+        self.cli("verify", "--id", "t1", "--owner", "qc", "--result", "PASS", cwd=self.work, ok=False)
+        self.write(self.work, "src/a.py", "A = 2\n")
         self.prepare()

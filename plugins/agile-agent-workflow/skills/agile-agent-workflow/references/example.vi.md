@@ -155,6 +155,12 @@ Giả định này của bài tập phải được kiểm tra. Hủy qua điệ
 - [ ] AC-3 Khi đã lưu nhưng mất phản hồi, gửi lại cùng yêu cầu trả đúng mã cũ và vẫn chỉ có một lịch.
 - [ ] AC-4 Khi đổi giờ nhưng dùng lại mã yêu cầu cũ, hệ thống từ chối và giữ nguyên lịch ban đầu.
 
+### SA.challenge
+
+Nếu khách chỉ muốn biết lịch trống, quy trình giữ chỗ có thể thừa. Thử cho lễ tân công bố
+các giờ trống trên một bảng và ghi nhận số lượt vẫn phải gọi lại để xác nhận. Nếu khách
+luôn muốn gọi trước, so công cập nhật bảng với thời gian tiết kiệm trước khi làm đặt lịch.
+
 ### SA.review
 
 Phản ví dụ cho cách “kiểm tra còn chỗ rồi lưu” là hai trình duyệt cùng đọc được trạng thái trống

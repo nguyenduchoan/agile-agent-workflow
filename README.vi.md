@@ -4,7 +4,7 @@
 
 [English guide](README.md) · [Hướng dẫn cho trợ lý](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [Giấy phép MIT](LICENSE)
 
-**Bản thử nghiệm công khai 2.3.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
+**Bản thử nghiệm công khai 2.4.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
 Mỗi công việc có một người phụ trách, một thư mục Git riêng và kết quả kiểm chứng trước khi gộp mã.
 Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ điều phối.
 
@@ -12,6 +12,23 @@ Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ đi�
 
 Bản [tiện ích thử nghiệm](plugins/agile-agent-workflow) dùng chung tên và biểu tượng cho Codex và Claude Code.
 Có thể [xem bộ nhận diện](brand/README.md) và thử trên máy trong thời gian thu thập phản hồi.
+
+## Chọn quy trình theo yêu cầu từ bản 2.4
+
+Chạy `route --title TEXT --scope PATH` để phân loại trước khi giao việc. Với lỗi hẹp đã rõ
+hành vi, dùng `start --kind fix`, bỏ `--milestone` kể cả trong dự án MVP. Dev tái hiện lỗi,
+sửa và thử thêm tình huống lân cận. Thêm tệp kiểm thử đi kèm vẫn có thể dùng LIGHT.
+Dùng `knowledge` để đọc quy tắc và `--intent delta --rule ID` khi chỉ thay đổi một phần nghiệp vụ.
+Rủi ro cao có thể nâng mức kiểm tra ở mọi luồng. Xem [hướng dẫn chọn luồng](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/adaptive.md).
+
+Mọi nhiệm vụ có đăng ký, kể cả nhiệm vụ đang mở khi nâng cấp, cần chạy `verify` trên mã hiện tại.
+Dùng `--label NAME --run COMMAND ...` để thực thi bộ kiểm tra bắt buộc hoặc ghi kết quả quan sát
+có tên rồi xác nhận bằng `--result PASS`. Kiểm thử lại nếu mã thay đổi. Sau khi chuẩn bị đóng,
+dùng `reopen --id ID --owner OWNER` để tiếp tục chỉnh sửa. Báo cáo riêng trạng thái nghiệm thu,
+khả năng sử dụng và giá trị sản phẩm.
+
+Với bài toán mơ hồ có thể [tách lượt đọc đầu của BA và SA](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/independent.md).
+Xem [các phép đo và bằng chứng thử nghiệm](benchmarks/README.md).
 
 ## Domain Discovery trước khi chọn phạm vi MVP
 
@@ -29,8 +46,8 @@ SA chỉ ra lựa chọn thiết kế có thể cản trở nhu cầu đã hoãn
 
 Xem từng bản ở `status --all` trong `tasks.<id>.domain_discovery` trên cùng bản sao Git. Khi đổi tiêu đề
 hoặc nội dung khám phá, trả về BA để ghi bản mới rồi xem lại đề xuất. CLI kiểm tra thứ tự và nội dung
-các mục đã ghi. Agent đánh giá chất lượng lập luận. Công việc đang chạy từ 2.1/2.2, UAT, PROD và bảo trì
-giữ điều kiện cũ. Nếu chỉ phân tích, dùng `brief` ngoài Git rồi dừng ở mức được yêu cầu.
+các mục đã ghi. Agent đánh giá chất lượng lập luận. Chỉ MVP mới cần bước khám phá đầy đủ.
+Sau khi nâng cấp, kiểm chứng lại mọi nhiệm vụ đang mở. Nếu chỉ phân tích, dùng `brief` ngoài Git rồi dừng ở mức được yêu cầu.
 
 Xem [lượt thử MVP với bốn agent](examples/gia-pha/README.md) để đối chiếu bản khám phá,
 quyết định của SA, mã nguồn và kết quả QC. Các tệp này nằm ngoài gói cài đặt.
@@ -51,7 +68,7 @@ Ví dụ khi thiếu cách bắt đầu, SA chạy `python3 "$helper" business-r
 Nếu thay đổi phần đã xét, kể cả mở rộng phạm vi tệp, phải quay lại vai trò liên quan và duyệt lại.
 Công cụ kiểm tra nội dung đã duyệt có đổi hay thiếu bằng chứng. Agent chịu trách nhiệm đánh giá nghiệp vụ.
 Xem [cách đánh giá và lệnh](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/business-review.md).
-Công việc đang giữ chỗ từ 2.1 và công việc không chọn mốc vẫn theo quy tắc cũ.
+Nhiệm vụ từ bản 2.1 hoặc không chọn mốc không phải bổ sung Business Review.
 Khi nâng cấp hãy đồng bộ cả gói trên các thư mục làm việc.
 
 ## Từ yêu cầu chung chung tới bản có thể nghiệm thu
@@ -114,14 +131,15 @@ python3 "$helper" check --id slots --owner ba
    dữ kiện, giả định, đề xuất và quyết định còn chờ. Ghi `BLOCKER` nếu có điểm chưa thể giao Dev.
    Sau đó chạy `python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA`.
 2. SA đối chiếu mã, phản biện quy tắc, chọn phương án và ánh xạ từng mã AC với phép kiểm tra.
+   Điền `SA.challenge` và khi có hai bản độc lập, điền `SA.comparison`.
    Khi đủ căn cứ, chạy `python3 "$helper" business-review --id slots --owner sa --decision PASS --reason "Lễ tân đối chiếu được một lịch duy nhất sau khi khách gửi lại."`.
    Sau đó dùng `python3 "$helper" handoff --id slots --from-owner sa --to-owner dev --to-role DEV`.
 3. Dev triển khai, ghi tệp và kiểm thử theo từng AC, điền `architecture` và kết quả đạt có tên
-   kèm `PASS` vào `validation`. Chạy `python3 "$helper" handoff --id slots --from-owner dev --to-owner qc --to-role QC`.
+   kèm `PASS` vào `validation`. Chạy `python3 "$helper" verify --id slots --owner dev --result PASS` rồi `python3 "$helper" handoff --id slots --from-owner dev --to-owner qc --to-role QC`.
 4. QC kiểm thử từng AC và phản ví dụ độc lập. Nếu có lỗi, ví dụ dùng
    `python3 "$helper" handoff --id slots --from-owner qc --to-owner dev --to-role DEV --reason "AC-2 cho phép đặt trùng"`.
    Nếu đúng, đánh dấu tiêu chí, điền `QC.results`, chuyển `status` sang `"review"`, chạy
-   `python3 "$helper" check --id slots --owner qc` và `python3 "$helper" prepare-close --id slots --owner qc`.
+   `python3 "$helper" verify --id slots --owner qc --result PASS`, `python3 "$helper" check --id slots --owner qc` và `python3 "$helper" prepare-close --id slots --owner qc`.
 
 Mỗi người nhận chạy `check` với tên của mình. Khi trả việc, giữ ghi chú, bỏ đánh dấu các AC,
 kiểm thử lại và cập nhật bằng chứng. Đổi nội dung đã bàn giao phải quay về đúng vai trò.
@@ -221,6 +239,7 @@ python3 "$helper" start --id api-timeout --owner dev-a --title "Giới hạn th�
 2. Chạy `python3 "$helper" check --id api-timeout --owner dev-a` ở thư mục đó. Chỉ thay đổi các đường dẫn
    đã đăng ký. Chạy kiểm thử của chính dự án, ghi lệnh và kết quả vào `validation`, ghi ảnh hưởng kiến trúc
    vào `architecture`, đánh dấu tiêu chí đã đạt và chuyển `status` sang `"review"` (chờ đánh giá).
+   Chạy `python3 "$helper" verify --id api-timeout --owner dev-a --result PASS` sau khi kiểm thử đạt.
 3. Chạy `python3 "$helper" prepare-close --id api-timeout --owner dev-a`. Công cụ kiểm tra bằng chứng,
    tạo nội dung đề xuất gộp mã và xóa hồ sơ đang mở. Kiểm tra thay đổi trước khi lưu, gồm cả phần xóa nếu
    hồ sơ từng được Git theo dõi. Nhóm tự quyết định khi nào đẩy và gộp mã.

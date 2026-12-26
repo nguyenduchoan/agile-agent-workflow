@@ -4,7 +4,7 @@
 
 [Tiếng Việt](README.vi.md) · [Agent instructions](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [MIT license](LICENSE)
 
-**Public preview 2.3.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
+**Public preview 2.4.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
 
 Use `$agile-agent-workflow` in Codex or `/agile-agent-workflow` as a project skill in Claude Code.
 Reserve files, assign Git worktrees and verify changes with one or more coding agents.
@@ -12,6 +12,24 @@ The tools also work from the command line with Git and the Python standard libra
 No hosted coordination service or global configuration is required.
 
 [Install](#install-in-a-project) · [Upgrade](#upgrading-an-existing-project) · [After pulling](#after-pulling-a-project) · [First task](#first-task) · [Plugin preview](brand/README.md)
+
+## Adaptive delivery in 2.4
+
+Run `route --title TEXT --scope PATH` before assigning roles. For a narrow known defect
+use `start --kind fix` without a milestone, even on an MVP project. Dev reproduces the issue,
+fixes it and tests a neighboring case. An accompanying test file does not by itself require QC.
+Use `knowledge` and `--intent delta --rule ID` when only one existing rule is affected.
+Sensitive paths and consequences independently raise the risk floor. See the
+[routing guide](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/adaptive.md).
+
+All managed tasks, including open assignments being upgraded, now require `verify` on current
+sources. Use a named required suite with `--label NAME --run COMMAND ...`, or record named
+actual results then attest them with `--result PASS`. Repeat on code changes. A prior pass
+cannot cover a different source tree. Use `reopen --id ID --owner OWNER` after preparation if
+further changes are needed. Approval and product value are reported separately.
+
+[Independent BA/SA first reads](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/independent.md)
+are optional for ambiguous products. [Run the benchmarks](benchmarks/README.md).
 
 ## Domain Discovery before choosing MVP scope
 
@@ -23,8 +41,8 @@ See the [two BA passes](plugins/agile-agent-workflow/skills/agile-agent-workflow
 Use `status --all` to inspect local snapshots. If the brief, title or discovery changes, BA records
 a revision and reconsiders the proposal. SA independently tests a pivotal assumption and checks
 whether today's design obstructs deferred needs. The CLI checks sequence and worksheet evidence.
-People and agents judge the reasoning. Existing 2.1/2.2 reservations, UAT, PROD, maintenance
-and analysis-only requests retain their previous gates.
+People and agents judge the reasoning. Domain Discovery applies only to new MVP reservations.
+Use fresh verification for every open assignment after upgrading.
 
 See the [four-agent MVP trial](examples/gia-pha/README.md) for the original discovery,
 scope decision, working application and QC evidence. Trial files stay outside the installed plugin.
@@ -38,7 +56,7 @@ BLOCK pauses the task. QC must replay the counterexample. See the
 [decision guide](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/business-review.md).
 The gate checks structure, traceability and reviewed content. Agents judge business value.
 The four roles remain BA, SA, Dev and QC. Existing 2.1 reservations and tasks without milestones
-keep their original rules. Install the complete new package on all worktrees together.
+do not gain a Business Review gate. Install the complete new package on all worktrees together.
 
 ## From a vague brief to a testable increment
 
@@ -86,14 +104,15 @@ python3 "$helper" check --id slots --owner ba
    Next, record the problem, scope, rules, open decisions and testable success and failure criteria.
    Flag material unknowns with `BLOCKER`. Run `python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA`.
 2. SA challenges assumptions, traces the actual code, compares designs and maps each AC to a check.
+   Complete `SA.challenge` and, for sealed reads, `SA.comparison`.
    If the checks support it, run `python3 "$helper" business-review --id slots --owner sa --decision PASS --reason "The desk verifies one booking after a retry."`.
    Then run `python3 "$helper" handoff --id slots --from-owner sa --to-owner dev --to-role DEV`.
 3. Dev implements, maps ACs to files and tests, records `architecture` and a named `PASS` in `validation`.
-   Run `python3 "$helper" handoff --id slots --from-owner dev --to-owner qc --to-role QC`.
+   Run `python3 "$helper" verify --id slots --owner dev --result PASS` then `python3 "$helper" handoff --id slots --from-owner dev --to-owner qc --to-role QC`.
 4. QC tests each AC and an independent counterexample. Return a defect with
    `python3 "$helper" handoff --id slots --from-owner qc --to-owner dev --to-role DEV --reason "AC-2 allowed duplicate bookings"`.
    On success, tick the criteria, fill `QC.results`, mark `status` as `"review"`, then run
-   `python3 "$helper" check --id slots --owner qc` and `python3 "$helper" prepare-close --id slots --owner qc`.
+   `python3 "$helper" verify --id slots --owner qc --result PASS`, `python3 "$helper" check --id slots --owner qc` and `python3 "$helper" prepare-close --id slots --owner qc`.
 
 Run `check` as each incoming owner. To change reviewed evidence, return to that role, uncheck the ACs,
 retest and update the record. One agent may use the same owner for successive roles. Hosts that
@@ -188,7 +207,7 @@ python3 "$helper" start --id api-timeout --owner dev-a --title "Limit request ti
 
 Work in the returned `path`. Fill in the returned `document`, run project checks and record the
 results. Use `check --id api-timeout --owner dev-a` to verify the assignment. When acceptance criteria
-are met, set the record to `review`. `prepare-close` checks evidence, removes the open record and
+are met, set the record to `review`. After successful checks, run `verify --id api-timeout --owner dev-a --result PASS`. `prepare-close` checks evidence, removes the open record and
 produces a proposed review description. Review and commit the changes, including any tracked record
 deletion. After a web merge run `sync` to check integration. For the full sequence see the
 [skill](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md).

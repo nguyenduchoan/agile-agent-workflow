@@ -43,10 +43,18 @@ class WorkflowCase(GitCase):
         metadata, _ = workflow.parse_task(path.read_text(encoding="utf-8"))
         path.write_text(workflow.task_text(metadata, body), encoding="utf-8")
 
+    def attest(self, root, task_id="t1", *extra):
+        metadata, _ = workflow.parse_task(self.doc(root, task_id).read_text())
+        return self.cli("verify", "--id", task_id, "--owner", metadata["owner"], "--result", "PASS",
+                        *extra, cwd=root)
+
     def ready(self, root, task_id="t1"):
         self.task(root, task_id, status="review", validation="fixture-check: PASS (simulated acceptance in test)",
                   architecture="unchanged: fixture changes no contract")
         self.set_body(root, "\n# Fixture acceptance\n\n- [x] Verified fixture result.\n", task_id)
+
+        if "milestone" not in workflow.parse_task(self.doc(root, task_id).read_text())[0]:
+            self.attest(root, task_id)
 
     def registry(self):
         return json.loads((self.root / ".git/agent-workflow/registry.json").read_text(encoding="utf-8"))
@@ -594,6 +602,7 @@ class LifecycleExtensionsTest(WorkflowCase):
         result = self.cli("prepare-close", "--id", "t1", "--owner", "agent-a", cwd=root, ok=False)
         self.assertIn("TODO(agile)", result.stderr)
         path.write_text(text.replace("TODO(agile): expected outcome", "Outcome: A becomes 2"))
+        self.attest(root)
         self.cli("prepare-close", "--id", "t1", "--owner", "agent-a", cwd=root)
 
     def test_prepare_close_writes_pr_description_as_local_evidence(self):

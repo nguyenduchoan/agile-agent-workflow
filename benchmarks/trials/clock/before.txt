@@ -1,0 +1,17 @@
+test_duration (test_countdown.StopwatchTest.test_duration) ... ok
+test_start (test_countdown.StopwatchTest.test_start) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+0s => 00:00 (expected 00:00)
+59s => 00:59 (expected 00:59)
+60s => 00:60 (expected 01:00)
+61s => 01:01 (expected 01:01)
+120s => 02:00 (expected 02:00)
+6001s => 100:01 (expected 100:01)
+-1s => ValueError: negative duration
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+AssertionError

@@ -1,0 +1,38 @@
+{
+  "LIGHT": {
+    "failure": {
+      "result": "FAIL",
+      "diagnostic": "Error: Record a named passing check with PASS in validation."
+    },
+    "skip": {
+      "result": "SKIP",
+      "diagnostic": "Error: Record a named passing check with PASS in validation."
+    },
+    "modified_before_close": "Error: Missing or stale verification. Run verify for DEV",
+    "after_retest": "closing"
+  },
+  "STANDARD": {
+    "failure": {
+      "result": "FAIL",
+      "diagnostic": "Error: Record a named passing check with PASS in validation."
+    },
+    "skip": {
+      "result": "SKIP",
+      "diagnostic": "Error: Record a named passing check with PASS in validation."
+    },
+    "modified_before_close": "Error: Missing or stale verification. Run verify for DEV",
+    "after_retest": "closing"
+  },
+  "STRICT": {
+    "failure": {
+      "result": "FAIL",
+      "diagnostic": "Error: STRICT needs a named check with a PASS result. Resolve failures before closing."
+    },
+    "skip": {
+      "result": "SKIP",
+      "diagnostic": "Error: STRICT needs a named check with a PASS result. Resolve failures before closing."
+    },
+    "modified_before_close": "Error: Missing or stale verification. Run verify for DEV",
+    "after_retest": "closing"
+  }
+}

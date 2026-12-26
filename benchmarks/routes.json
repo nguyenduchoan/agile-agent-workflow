@@ -1,0 +1,14 @@
+[
+  ["documentation", "Sửa lỗi chính tả trang hỗ trợ", ["docs/help.md"], "DIRECT", "LIGHT", "none"],
+  ["clock", "Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.", ["src/countdown.py", "src/test_countdown.py"], "LIGHT", "LIGHT", "none"],
+  ["catalog", "Fix label after rename", ["lib/name.js", "tests/name.test.js"], "LIGHT", "LIGHT", "none"],
+  ["commerce", "Fix order integration", ["src/checkout.py"], "STANDARD", "STANDARD", "none"],
+  ["library", "Sửa lỗi hiển thị và đồng bộ", ["api/loans.py", "ui/book.js"], "STANDARD", "STANDARD", "none"],
+  ["identity", "Fix typo", ["src/auth/login.py"], "STRICT", "STRICT", "none"],
+  ["payments", "Sửa lỗi mất dữ liệu", ["src/account.py"], "STRICT", "STRICT", "none"],
+  ["inventory", "Thay đổi quy tắc nhận hàng", ["stock/incoming.py"], "DELTA", "STANDARD", "delta"],
+  ["booking", "Change rule for authorization", ["src/slots.py"], "DELTA", "STRICT", "delta"],
+  ["genealogy", "Tôi muốn làm một trang web gia phả", ["app"], "DISCOVERY", "STANDARD", "full"],
+  ["education", "Build an app for school attendance", ["web"], "DISCOVERY", "STANDARD", "full"],
+  ["health", "Build a website for security training", ["app"], "DISCOVERY", "STRICT", "full"]
+]

@@ -1,5 +1,12 @@
 # Changelog
 
+## Agile Agent Workflow 2.4.0 - Unreleased
+
+- Route by intent and risk, reuse domain decisions and support focused rule changes.
+- Bind both independent readings to an MVP and require SA to challenge the chosen goal.
+- Require fresh named passing checks for every managed task, including open pre-upgrade work.
+- Report browser, usability, value and approval separately from technical results.
+
 ## Agile Agent Workflow 2.3.0 - Unreleased
 
 - Require a BA Domain Discovery snapshot before the proposal on new MVP reservations.

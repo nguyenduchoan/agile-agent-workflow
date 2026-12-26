@@ -26,7 +26,7 @@ except ImportError:  # pragma: no cover - native Windows
     fcntl = None
     import msvcrt
 
-__version__ = "2.3.0"
+__version__ = "2.4.0"
 
 SKILL_NAME = "agile-agent-workflow"
 LEGACY_SKILL_NAME = "agile-software-delivery"
@@ -116,8 +116,8 @@ MESSAGES = {
                     "BA.criteria cần các dòng '- [ ] AC-1 ...' có mã riêng cho luồng thành công và lỗi."),
     "delivery_early": ("Leave BA criteria unchecked until QC verifies the current delivery.",
                        "Để trống ô tiêu chí của BA cho tới khi QC kiểm tra phiên bản hiện tại."),
-    "delivery_validation": ("Provide a named check with PASS in validation before QC.",
-                            "Ghi tên phép kiểm tra và kết quả PASS vào validation trước khi giao QC."),
+    "delivery_validation": ("Record a named passing check with PASS in validation.",
+                            "Ghi tên phép kiểm tra và kết quả PASS vào validation."),
     "delivery_trace": ("{field} must cover exactly the BA criteria: {ids}.",
                        "{field} phải bao phủ đúng các tiêu chí của BA: {ids}."),
     "delivery_qc": ("QC.results needs one '- AC-1 PASS observed result' per criterion.",
@@ -633,13 +633,22 @@ def highest_mode(*modes):
     return max(modes, key=MODES.index)
 
 
-FAILED_RESULT = re.compile(r"\b(?:FAIL(?:ED)?|NOT\s+PASS(?:ED)?)\b", re.I)
+FAILED_RESULT = re.compile(
+    r"\b(?:FAIL(?:ED|URE)?|SKIP(?:PED)?|NOT[ _-]*(?:RUN|PASS(?:ED)?|TESTED|VALIDATED)|PENDING|BLOCKED|ERROR)\b",
+    re.I)
+# A successful process can still report required tests as skipped (unittest, pytest, node:test).
+INCOMPLETE_RUN = re.compile(
+    r"(?im)^(?:\s*(?:SKIP(?:PED)?|NOT_RUN)\b|OK \(.*skipped=[1-9]|"
+    r"[#ℹ] (?:skipped|cancelled|todo) [1-9]|.*\b[1-9]\d* skipped\b|Ran 0 tests?\b|[#ℹ] tests 0\b|"
+    r".*\bPASS\s+(?:SKIP(?:PED)?|NOT[ _-]RUN)\b)")
+FAILED_RUN = re.compile(r"(?im)^(?:\s*FAIL(?:ED)?\b|[#ℹ] fail [1-9]|.*\b[1-9]\d* failed\b|.*\bPASS\s+FAIL\b)")
 
 
 def passing_validation(result):
-    named_pass = any(re.search(r"\bPASS\b", line) and re.search(r"\w", re.sub(r"\bPASS\b", "", line))
-                     for line in result.splitlines())
-    return named_pass and not FAILED_RESULT.search(result) and PLACEHOLDER not in result
+    lines = [line for line in result.splitlines() if line.strip()]
+    return (bool(lines) and PLACEHOLDER not in result and not FAILED_RESULT.search(result)
+            and all(re.search(r"\bPASS\b", line) and re.search(r"[^\W_]", re.sub(r"\bPASS\b", "", line))
+                    for line in lines))
 
 
 def strict_evidence(metadata):
@@ -824,6 +833,13 @@ def reviewed_delivery(record, metadata, body, through, deciding=False):
         require(history and history[-1]["snapshot"] == discovery_snapshot(metadata, delivery_sections(body)),
                 t("dd_stale"))
     proof = delivery_proof(metadata, body, through, business, discovery)
+    if "SA" in proof and record.get("challenge"):
+        answers = require_answers(body, {key: CHALLENGE[key] for key in record["challenge"]})
+        other = delivery_sections(body)
+        for key, answer in answers.items():
+            require(all(value != answer for field, value in other.items() if field != key),
+                    t("delivery_fields", fields=key))
+        proof["SA"] = digest([proof["SA"], answers])
     for role in ROLES[:ROLES.index(record["role"])]:
         require(record["reviewed"].get(role) == proof[role], t("delivery_changed", role=role))
     if business and "SA" in proof and not deciding:
@@ -894,6 +910,7 @@ def add_event(record, event, **fields):
 def public(record):
     output = dict(record)
     output.pop("events", None)
+    output.pop("prepared_sheet", None)
     output.pop("reviewed", None)
     output.pop("initial_proposal", None)
     if "domain_discovery" in record:
@@ -1149,6 +1166,191 @@ def read_blobs(root, prefix, names):
     return blobs
 
 
+# Routing describes the work, independently of the risk floor and staffing.
+INTENTS = ("auto", "trivial", "fix", "change", "delta", "product")
+OUTCOMES = {"browser": "NOT_RUN", "usability": "NOT_RUN",
+            "value": "NOT_VALIDATED", "approval": "PENDING"}
+RESULTS = ("PASS", "FAIL", "SKIP", "NOT_RUN")
+TAGS = ("CONFIRMED", "INFERRED", "ASSUMED", "UNKNOWN")
+CHALLENGE = {
+    "SA.challenge": (
+        "Challenge the product goal, a cheaper test of that goal, and evidence that would reverse the choice.",
+        "Phản biện mục tiêu sản phẩm, cách thử cùng mục tiêu với chi phí thấp hơn và dấu hiệu khiến đổi hướng."),
+    "SA.comparison": (
+        "Compare sealed first reads. Record overlap, differences, gaps and what changed after disclosure.",
+        "Đối chiếu hai bản độc lập. Ghi điểm chung, khác biệt, bỏ sót và điều thay đổi sau đối chiếu."),
+}
+DELTA = {
+    "BA.delta": ("Cite current rules, sources and uncertainty. What changes and what stays true?",
+                 "Dẫn quy tắc, nguồn và điều chưa rõ. Điều gì thay đổi và điều gì phải giữ nguyên?"),
+    "SA.challenge": CHALLENGE["SA.challenge"],
+    "DEV.regression": ("Show the changed case and a retained behavior with observed evidence.",
+                       "Ghi bằng chứng cho tình huống mới và một hành vi cũ cần bảo toàn."),
+}
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def classify(title, scopes, policy, intent="auto", mode=None, milestone=None, kind=None):
+    def matches(pattern):
+        return re.search(r"\b(?:" + pattern + r")\b", title.casefold())
+
+    if intent == "auto":
+        if milestone or matches(r"new product|greenfield|build (?:a |an )?(?:website|app)|"
+                                r"(?:làm|xây dựng|tạo) (?:một )?(?:trang web|website|ứng dụng)"):
+            intent = "product"
+        elif matches(r"change (?:the )?rule|thay đổi quy tắc|đổi quy định"):
+            intent = "delta"
+        elif matches(r"typo|spelling|chính tả"):
+            intent = "trivial"
+        elif kind == "fix" or matches(r"fix|bug|sửa lỗi|hiển thị sai|khắc phục lỗi"):
+            intent = "fix"
+        else:
+            intent = "change"
+    require(not milestone or intent == "product", "Use --milestone only for a product increment")
+    if intent == "product":
+        milestone = milestone or "MVP"
+    reasons = []
+    # Companion tests do not on their own turn a local fix into an integration.
+    implementation = [p for p in scopes if not re.search(
+        r"(?:^|/)(?:tests?|__tests__)(?:/|$)|(?:^|/)test_[^/]+$|[._](?:test|spec)\.[^/]+$", p, re.I)]
+    local = len(implementation or scopes) == 1
+    level = "LIGHT" if (intent in ("trivial", "fix") and local or
+                        mode == "LIGHT" and intent == "change") else "STANDARD"
+    if milestone == "PROD" or matches(r"data loss|mất dữ liệu|migration|di chuyển dữ liệu|security|authorization|"
+                                      r"phân quyền|authentication|xác thực|public api|bảo mật|rollback"):
+        level = "STRICT"
+        reasons.append("high consequence")
+    elif matches(r"integration|tích hợp|nhiều thành phần|cross.component|chưa rõ|uncertain"):
+        level = highest_mode(level, "STANDARD")
+        reasons.append("integration or uncertainty")
+    for path in scopes:
+        floor = policy.path_mode(path)
+        level = highest_mode(level, floor)
+        if floor != "LIGHT":
+            reasons.append(path)
+    level = highest_mode(level, mode or level)
+    depth = {"product": "full", "delta": "delta"}.get(intent, "none")
+    route = {"product": "DISCOVERY", "delta": "DELTA"}.get(intent, level)
+    if intent == "trivial" and level == "LIGHT":
+        route = "DIRECT"
+    roles = (list(ROLES) if depth != "none" else
+             ["SA", "DEV", "QC"] if level == "STRICT" else
+             ["DEV", "QC"] if level == "STANDARD" else ["DEV"])
+    return dict(intent=intent, route=route, mode=level, discovery=depth, roles=roles,
+                milestone=milestone, reasons=reasons)
+
+
+def knowledge(root, policy):
+    path = managed_path(root, policy.architecture + "/domain.json")
+    if not path.exists():
+        return {}
+    return parse_knowledge(read_text(path))
+
+
+def parse_knowledge(raw):
+    check_credentials(raw, "domain.json")
+    entries = json.loads(raw)
+    require(isinstance(entries, dict), "Expected a rule ID map in domain.json")
+    check_credentials(json.dumps(entries, ensure_ascii=False), "domain.json")
+    for name, entry in entries.items():
+        identifier(name)
+        require(isinstance(entry, dict) and entry.get("status") in TAGS
+                and all(isinstance(entry.get(k), str) and substantive(entry[k])
+                        for k in ("statement", "source", "revisit")), "Invalid domain rule " + name)
+    return entries
+
+
+def seal(role, owner, brief, filename):
+    require(isinstance(brief, str) and isinstance(owner, str), "Invalid first read")
+    identifier(owner)
+    note = Path(filename).read_bytes()
+    text = note.decode("utf-8")
+    check_credentials(text + "\n" + brief, "first read")
+    require(substantive(text) and substantive(brief), "Empty independent read")
+    return dict(role=role, owner=owner, brief=brief, sha256=hashlib.sha256(note).hexdigest())
+
+
+def receipts(args, milestone):
+    if not (args.ba_note or args.sa_note):
+        return {}
+    require(milestone == "MVP" and args.ba_note and args.sa_note, "Both MVP receipts required")
+    notes = {}
+    for role, filename in (("BA", args.ba_note), ("SA", args.sa_note)):
+        path = Path(filename)
+        item = json.loads(read_text(path))
+        require(isinstance(item, dict) and item == seal(role, item["owner"], item["brief"],
+                                                       path.with_name("first.md")), "Invalid receipt " + role)
+        notes[role] = item
+    ba, sa = notes["BA"], notes["SA"]
+    require(ba["brief"] == sa["brief"] and ba["owner"] == args.owner and
+            ba["owner"] != sa["owner"] and ba["sha256"] != sa["sha256"], "Inconsistent first reads")
+    return notes
+
+
+def extra_fields(body, fields, language):
+    existing = delivery_sections(body)
+    for key, pair in fields.items():
+        if key not in existing:
+            body = body.rstrip() + "\n\n### " + key + "\n\n" + PLACEHOLDER + ": " + pair[language == "vi"] + "\n"
+    return body
+
+
+def require_answers(body, fields):
+    sections = delivery_sections(body)
+    answers = {}
+    for name in fields:
+        value = re.sub(r"<!--.*?(?:-->|\Z)", "", sections.get(name, ""), flags=re.S).strip()
+        require(substantive(value) and value not in answers.values() and value not in fields[name],
+                t("delivery_fields", fields=name))
+        answers[name] = value
+    return answers
+
+
+def source_digest(root, document, ref=None):
+    """Canonical Git content and modes. Exclude only the mutable task sheet.
+    Do not stage anything or write local files into the Git object store."""
+    entries = {}
+    if ref:
+        for row in split0(git(root, "ls-tree", "-r", "-z", ref)):
+            info, name = row.split("\t", 1)
+            mode, _, oid = info.split()
+            entries[name] = [mode, oid]
+    else:
+        for row in split0(git(root, "ls-files", "--stage", "-z")):
+            info, name = row.split("\t", 1)
+            mode, oid, stage = info.split()
+            require(stage == "0", "Resolve conflicts before verification")
+            entries[name] = [mode, oid]
+        dirty = set(split0(git(root, "diff", "--no-renames", "--name-only", "-z")))
+        dirty.update(split0(git(root, "ls-files", "--others", "--exclude-standard", "-z")))
+        for name in sorted(dirty - {document}):
+            path = root / name
+            if path.is_symlink():
+                oid = subprocess.check_output(["git", "hash-object", "--stdin"], cwd=root,
+                                              input=os.fsencode(os.readlink(path))).decode().strip()
+                entries[name] = ["120000", oid]
+            elif not path.exists():
+                entries.pop(name, None)
+            else:
+                require(path.is_file(), "Resolve dirty submodule or special file: " + name)
+                mode = "100755" if path.stat().st_mode & 0o100 else "100644"
+                entries[name] = [mode, git(root, "hash-object", "--path=" + name, "--", name)]
+    entries.pop(document, None)
+    return digest(entries)
+
+
+def require_verified(record, revision, metadata, role):
+    proof = record.get("checks", {}).get(role)
+    require(proof and proof["result"] == "PASS" and proof["source"] == revision
+            and proof["validation"] == metadata["validation"] and proof["owner"] == record["owner"]
+            and proof["scope"] == record["scope"], "Missing or stale verification. Run verify for " + role)
+    if role == "QC" and record.get("developer_source"):
+        require(revision == record["developer_source"], "Source changed after Dev checks. Return to DEV")
+
+
 class Workflow:
     def __init__(self, directory, policy_required=True):
         self.root = Path(git(directory, "rev-parse", "--show-toplevel"))
@@ -1272,6 +1474,10 @@ class Workflow:
         original = self.policy_at(record["base_oid"])
         policies = [rule for rule in (original, policy) if rule]
         level = highest_mode(record.get("mode", "STANDARD"))
+        if record.get("plan"):
+            plan = classify(record["title"], sorted(set(changed) or set(record["scope"])), policy,
+                            record["plan"]["intent"], level, record.get("milestone"))
+            level = plan["mode"]
         triggered = []
         for path in sorted(set(record["scope"]) | set(changed)):
             floor = highest_mode(*(rule.path_mode(path) for rule in policies))
@@ -1284,7 +1490,8 @@ class Workflow:
         if not decision.startswith("updated:"):
             return
         for name in changed:
-            if not under(name, policy.architecture) or not name.lower().endswith(".md"):
+            if not under(name, policy.architecture) or not (
+                    name.lower().endswith(".md") or name == policy.architecture + "/domain.json"):
                 continue
             if ref:
                 entry = git(self.root, "--literal-pathspecs", "ls-tree", "-z", ref, "--", name)
@@ -1300,6 +1507,9 @@ class Workflow:
         level, _ = self.assessment(record, changed, policy)
         require(highest_mode(level, record["prepared_mode"]) == record["prepared_mode"],
                 t("late_risk", mode=level))
+        if "prepared_source" in record:
+            require(source_digest(self.root, self.document(record["id"], policy), ref) == record["prepared_source"],
+                    "Stale verification after prepare-close. Restore the verified snapshot or reopen")
         self.check_architecture(record["architecture"], changed, policy, ref)
 
     def scope_check(self, record):
@@ -1660,9 +1870,20 @@ class Workflow:
                     require(previous[key] == metadata[key], t("base_task_differs", key=key))
                 require(declared_shared_paths(previous) == shared, t("base_task_differs", key="shared_paths"))
                 metadata = dict(previous, owner=args.owner, status="in_progress")
-        declared = metadata.get("mode", args.mode or "STANDARD")
-        requested = highest_mode(declared, args.mode or declared)
-        milestone = metadata.get("milestone", args.milestone)
+        plan = classify(metadata["title"], scopes, policy, args.intent, args.mode,
+                        metadata.get("milestone", args.milestone), getattr(args, "kind", None))
+        notes = receipts(args, plan["milestone"])
+        # Start from the chosen baseline even if main has unrelated local edits.
+        if args.rule and not adopt:
+            name = policy.architecture + "/domain.json"
+            entry = git(self.root, "show", base_oid + ":" + name, check=False)
+            rules = parse_knowledge(entry.stdout) if entry.returncode == 0 else {}
+        else:
+            rules = knowledge(self.root, policy) if args.rule else {}
+        require(all(key in rules for key in args.rule), "Unknown domain rule. Run knowledge")
+        declared = metadata.get("mode", plan["mode"])
+        requested = highest_mode(declared, plan["mode"])
+        milestone = plan["milestone"]
         if milestone:
             require(args.milestone in (None, milestone), t("metadata_differs", key="milestone"))
             requested = highest_mode(requested, "STRICT" if milestone == "PROD" else "STANDARD")
@@ -1692,6 +1913,11 @@ class Workflow:
                     if key not in sections:
                         prompt = prompts[int(policy.language == "vi")]
                         body = body.rstrip() + f"\n\n### {key}\n\n{PLACEHOLDER}: {prompt}\n"
+        challenge = list(CHALLENGE) if notes else ["SA.challenge"]
+        if milestone:
+            body = extra_fields(body, {k: CHALLENGE[k] for k in challenge}, policy.language)
+        if plan["discovery"] == "delta":
+            body = extra_fields(body, DELTA, policy.language)
         text = task_text(metadata, body)
         check_credentials(text, "task")
         if not adopt:
@@ -1703,7 +1929,15 @@ class Workflow:
             path.parent.mkdir(parents=True, exist_ok=True)
             write_text(path, text, mode="x")
         record = dict(metadata, worktree=relative, base=args.base, base_oid=base_oid, created_at=now())
+        record["checks"] = {}
+        record["plan"] = classify(metadata["title"], scopes, policy, plan["intent"], level, milestone)
+        record["required_outcomes"] = args.require_outcome
+        if args.rule:
+            record["rules"] = {key: digest(rules[key]) for key in args.rule}
+        if notes:
+            record["independent"] = notes
         if milestone:
+            record["challenge"] = challenge
             record["reviewed"] = {}
             record["business_review"] = {"decision": "PENDING"}
             if milestone == "MVP":
@@ -1742,10 +1976,73 @@ class Workflow:
             check_credentials(text, "task")
             write_text(path, text)
             record.update(scope=scopes, mode=level, status=metadata["status"])
+            if record.get("plan"):
+                record["plan"] = classify(metadata["title"], scopes, self.policy,
+                                          record["plan"]["intent"], level, record.get("milestone"))
             if record.get("business_review", {}).get("decision") == "PASS":
                 record["business_review"] = {"decision": "PENDING"}
             add_event(record, "extend", owner=args.owner, added=added, mode=level)
         return dict(public(record), added=added, risk_paths=triggers, mode=level)
+
+    def reopen(self, args, data):
+        record = self.owned(data, args.id, args.owner)
+        require(record["status"] == "closing" and record.get("prepared_sheet"), "No prepared task to reopen")
+        path = managed_path(self.root, self.document(args.id))
+        require(not path.exists(), "Task sheet already exists")
+        metadata, body = parse_task(record["prepared_sheet"])
+        self.metadata_matches(record, metadata)
+        metadata.update(status="in_progress", validation="")
+        if "milestone" in record:
+            body = re.sub(r"(?m)^- \[[xX]\] (AC-\d+ )", r"- [ ] \1", body)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_text(path, task_text(metadata, body), mode="x")
+        for key in ("prepared_sheet", "prepared_at", "prepared_mode", "prepared_source", "outcomes"):
+            record.pop(key, None)
+        record.update(status="in_progress", validation="", checks={})
+        add_event(record, "reopen", owner=args.owner)
+        return public(record)
+
+    def verify(self, args, data):
+        record = self.owned(data, args.id, args.owner)
+        role = record.get("role", "DEV")
+        require(role in ("DEV", "QC") and record["status"] != "closing", "Verify from DEV or QC before closing")
+        self.scope_check(record)
+        document = self.document(args.id)
+        path = managed_path(self.root, document)
+        metadata, body = parse_task(read_text(path))
+        self.metadata_matches(record, metadata)
+        if args.result != "PASS" and not args.label:
+            args.label = "Required verification"
+        if args.label:
+            require(substantive(args.label) and not FAILED_RESULT.search(args.label)
+                    and len(args.label.splitlines()) == 1, "Use a concise test name")
+            check_credentials(args.label, "label")
+            metadata["validation"] = args.label + " " + args.result
+        summary = metadata["validation"]
+        if args.result == "PASS":
+            require(passing_validation(summary), t("delivery_validation"))
+        revision = source_digest(self.root, document)
+        if role == "QC" and args.result == "PASS" and record.get("developer_source"):
+            require(record["developer_source"] == revision, "Source changed after Dev checks. Return to DEV")
+        outcomes = dict(OUTCOMES)
+        claimed = set()
+        for claim in args.outcome:
+            key, _, value = claim.partition("=")
+            state, _, evidence = value.partition(" ")
+            require(key in outcomes and key not in claimed and state in RESULTS + (OUTCOMES[key],)
+                    and substantive(evidence) and (state != "PASS" or not FAILED_RESULT.search(evidence)),
+                    "Use --outcome 'dimension=STATUS evidence'")
+            claimed.add(key)
+            check_credentials(claim, "outcome")
+            outcomes[key] = value
+        proof = dict(result=args.result, source=revision, owner=args.owner, scope=list(record["scope"]),
+                     validation=summary, at=now(), outcomes=outcomes,
+                     method="command" if args.run else "attestation")
+        if args.label:
+            write_text(path, task_text(metadata, body))
+        record.setdefault("checks", {})[role] = proof
+        add_event(record, "verify", role=role, owner=args.owner, result=args.result, source=revision)
+        return proof
 
     def domain_discovery(self, args, data):
         record = self.owned(data, args.id, args.owner)
@@ -1758,6 +2055,9 @@ class Workflow:
         self.scope_check(record)
         sections = delivery_sections(body)
         discovery_evidence(sections)
+        if record.get("independent"):
+            require(record["owner"] == record["independent"]["BA"]["owner"], "Independent BA required")
+            require(sections["BA.brief"] == record["independent"]["BA"]["brief"], "Brief differs from first read")
         history = record["domain_discovery"]
         if not history:
             require(proposal_digest(sections) == record["initial_proposal"], t("dd_first"))
@@ -1779,6 +2079,8 @@ class Workflow:
         metadata, body = parse_task(read_text(path))
         self.metadata_matches(record, metadata)
         review = dict(decision=args.decision, owner=args.owner, reason=reason, at=now())
+        if record.get("independent"):
+            require(args.owner == record["independent"]["SA"]["owner"], "Independent SA required")
         if args.decision == "PASS":
             require(metadata["status"] == "in_progress", t("delivery_step"))
             require(not FAILED_RESULT.search(reason) and not re.search(r"\bBLOCKER\b", reason), t("br_args"))
@@ -1812,12 +2114,18 @@ class Workflow:
             require(record.get("milestone") and current in ROLES, t("delivery_step"))
             step = ROLES.index(args.to_role) - ROLES.index(current)
             require(step == 1 or step < 0, t("delivery_step"))
+            if record.get("independent"):
+                for role, owner in ((current, args.from_owner), (args.to_role, args.to_owner)):
+                    if role in record["independent"]:
+                        require(record["independent"][role]["owner"] == owner, "First read owner mismatch")
             details.update(from_role=current, to_role=args.to_role)
             if step < 0:
                 require(args.reason and args.reason.strip(), t("delivery_step"))
                 check_credentials(args.reason, "handoff")
                 details["reason"] = args.reason.strip()
                 # Preserve the notes for diagnosis. Require new verification before another QC pass.
+                record["checks"] = {}
+                record.pop("developer_source", None)
                 metadata["validation"] = ""
                 if args.to_role in ("BA", "SA") and "business_review" in record:
                     record["business_review"] = {"decision": "PENDING"}
@@ -1827,10 +2135,16 @@ class Workflow:
                 require(not args.reason and metadata["status"] == "in_progress", t("delivery_step"))
                 self.scope_check(record)
                 record["reviewed"] = reviewed_delivery(record, metadata, body, current)
+                if current == "DEV":
+                    revision = source_digest(self.root, self.document(args.id))
+                    require_verified(record, revision, metadata, "DEV")
+                    record["developer_source"] = revision
             metadata.update(role=args.to_role, status="in_progress")
             record.update(role=args.to_role, status="in_progress")
         else:
             require(not args.reason, t("delivery_step"))
+        if not args.to_role and record.get("role") in record.get("independent", {}):
+            require(args.to_owner == record["owner"], "First read owner mismatch")
         if (not args.to_role and record.get("role") == "SA" and args.to_owner != record["owner"]
                 and "business_review" in record):
             record["business_review"] = {"decision": "PENDING"}
@@ -1854,6 +2168,9 @@ class Workflow:
         if level == "STRICT":
             for key in STRICT_FIELDS:
                 section += "\n\n## " + t("pr_" + key) + "\n\n" + metadata[key].strip()
+        section += "\n\n## Evidence\n\n" + record["prepared_source"]
+        for key, value in record["outcomes"].items():
+            section += f"\n- {key} · {value}"
         target = record["target"].replace("refs/heads/", "").replace("refs/remotes/", "")
         return ("# " + metadata["title"].strip() + "\n\n" + "\n".join(lines).strip() + "\n\n## "
                 + t("pr_validation") + "\n\n" + metadata["validation"].strip() + "\n\n## " + t("pr_architecture")
@@ -1899,6 +2216,31 @@ class Workflow:
         if level == "STRICT":
             strict_evidence(metadata)
             record.update({key: metadata[key] for key in STRICT_FIELDS})
+        require(passing_validation(metadata["validation"]), t("delivery_validation"))
+        revision = source_digest(self.root, self.document(args.id))
+        role = record.get("role", "DEV")
+        require_verified(record, revision, metadata, role)
+        outcomes = record["checks"][role]["outcomes"]
+        for key in record.get("required_outcomes", []):
+            require(outcomes[key].startswith("PASS ") and not FAILED_RESULT.search(outcomes[key]),
+                    "Required outcome incomplete: " + key)
+        if record.get("plan", {}).get("discovery") == "delta":
+            answers = require_answers(body, DELTA)
+            for key in record.get("rules", {}):
+                require(re.search(r"(?<![\w.-])" + re.escape(key) + r"(?![\w.-])", answers["BA.delta"]),
+                        "Cite domain rule " + key)
+        if record.get("rules"):
+            rules = knowledge(self.root, self.policy)
+            for key, old in record["rules"].items():
+                require(key in rules and digest(rules[key]) == old, "Domain context changed. Reassess " + key)
+        if self.policy.architecture + "/domain.json" in changed:
+            knowledge(self.root, self.policy)
+        if record.get("plan"):
+            record["plan"] = classify(metadata["title"], record["scope"], self.policy,
+                                      record["plan"]["intent"], level, record.get("milestone"))
+        record["prepared_sheet"] = task_text(metadata, body)
+        record["prepared_source"] = revision
+        record["outcomes"] = dict(technical="PASS", **outcomes)
         record["prepared_mode"] = level
         description = self.pr_description(record, metadata, body, level)
         check_credentials(description, "review")
@@ -1937,6 +2279,7 @@ class Workflow:
         for ref in refs:
             require(not exists_at(self.root, ref, self.document(args.id)), t("document_on_ref", ref=ref))
         self.documents(ref=head)
+        record.pop("prepared_sheet", None)
         record.update(status="done", head=head, integrated_at=integrated, integration=method, closed_at=now())
         add_event(record, "close", owner=args.owner, integration=method)
         return public(record)
@@ -2050,6 +2393,7 @@ class Workflow:
         if dry_run:
             entry["dry_run"] = True
         else:
+            record.pop("prepared_sheet", None)
             record.update(status="done", head=head, integrated_at=integrated, integration="ancestry", closed_at=now())
             add_event(record, "close", owner=record["owner"], integration="ancestry", worktree_state="missing")
         report["closed"].append(entry)
@@ -2272,6 +2616,29 @@ def build_parser():
     brief = commands.add_parser("brief", help="print a discovery worksheet without creating a task or requiring Git")
     brief.add_argument("--milestone", type=str.upper, choices=MILESTONES, required=True)
     brief.add_argument("--lang", choices=LANGUAGES, help="worksheet language (default: AGILE_LANG or en)")
+    note = commands.add_parser("seal", help="bind a first.md to the verbatim brief before disclosure")
+    note.add_argument("--role", choices=("BA", "SA"), required=True)
+    note.add_argument("--owner", required=True)
+    note.add_argument("--brief", required=True)
+    note.add_argument("--directory", required=True)
+    route = commands.add_parser("route", help="recommend the smallest sufficient workflow")
+    route.add_argument("--title", required=True)
+    route.add_argument("--scope", action="append", required=True)
+    route.add_argument("--intent", choices=INTENTS, default="auto")
+    route.add_argument("--mode", type=str.upper, choices=MODES)
+    route.add_argument("--milestone", type=str.upper, choices=MILESTONES)
+    rules = commands.add_parser("knowledge", help="read versioned domain decisions")
+    rules.add_argument("--rule", action="append", default=[])
+    reopen = commands.add_parser("reopen", help="restore a prepared task for fresh verification")
+    reopen.add_argument("--id", required=True)
+    reopen.add_argument("--owner", required=True)
+    verify = commands.add_parser("verify", help="attest the actual validation result against current sources")
+    verify.add_argument("--id", required=True)
+    verify.add_argument("--owner", required=True)
+    verify.add_argument("--result", choices=RESULTS, help="attest an observed result manually")
+    verify.add_argument("--label", help="short safe name for the entire required suite")
+    verify.add_argument("--run", nargs=argparse.REMAINDER, help="execute the remaining argv without a shell")
+    verify.add_argument("--outcome", action="append", default=[])
     status = commands.add_parser("status", help="show open tasks and review worktrees")
     status.add_argument("--all", action="store_true", help="include done/cancelled/released tasks and event history")
     status.add_argument("--format", choices=("json", "text"), default="json")
@@ -2280,6 +2647,11 @@ def build_parser():
         command = commands.add_parser(name, help=text)
         for field in ("id", "owner", "title", "base"):
             command.add_argument("--" + field, required=True)
+        command.add_argument("--intent", choices=INTENTS, default="auto")
+        command.add_argument("--rule", action="append", default=[])
+        command.add_argument("--require-outcome", action="append", choices=OUTCOMES, default=[])
+        command.add_argument("--ba-note")
+        command.add_argument("--sa-note")
         command.add_argument("--milestone", type=str.upper, choices=MILESTONES,
                              help="run the BA → SA → DEV → QC workflow for this increment")
         command.add_argument("--mode", type=str.upper, choices=MODES,
@@ -2360,15 +2732,30 @@ def main(argv=None):
     set_language(os.environ.get("AGILE_LANG", ""))
     args = build_parser().parse_args(argv)
     try:
+        if args.command == "seal":
+            directory = Path(args.directory)
+            item = seal(args.role, args.owner, args.brief, directory / "first.md")
+            write_text(directory / "receipt.json", json.dumps(item, ensure_ascii=False, indent=2) + "\n", "x")
+            emit(item)
+            return 0
         if args.command == "brief":
             print(delivery_body(args.milestone, args.lang or _language[0]), end="")
             return 0
-        needs_policy = args.command in ("adopt", "extend", "domain-discovery", "business-review",
-                                        "handoff", "prepare-close", "close") or \
+        needs_policy = args.command in ("route", "knowledge", "verify", "reopen", "adopt", "extend",
+                                        "domain-discovery", "business-review", "handoff", "prepare-close", "close") or \
             (args.command == "check" and bool(args.id))
         workflow = Workflow(args.repo, policy_required=needs_policy)
         if workflow.policy and not os.environ.get("AGILE_LANG"):
             set_language(workflow.policy.language)
+        if args.command == "route":
+            require(args.title.strip(), t("title_required"))
+            emit(classify(args.title, sorted({scope_path(p) for p in args.scope}), workflow.policy,
+                          args.intent, args.mode, args.milestone))
+            return 0
+        if args.command == "knowledge":
+            rules = knowledge(workflow.root, workflow.policy)
+            emit({key: rules[key] for key in args.rule} if args.rule else rules)
+            return 0
         if args.command == "check":
             require(bool(args.id) == bool(args.owner), t("id_owner_pair"))
             warnings = workflow.documents(args.ref, args.staged)
@@ -2397,6 +2784,42 @@ def main(argv=None):
                 print(t("warning") + warning, file=sys.stderr)
             print(t("check_ok_task") if args.id else t("check_ok"))
             return 0
+        if args.command == "verify":
+            require(bool(args.run) != bool(args.result), "Specify exactly one of --result or --run")
+            if args.run:
+                require(args.label and substantive(args.label), "Supply a safe --label before --run")
+                # Release the registry lock during execution. An interrupted run invalidates the previous pass.
+                with workflow.registry() as data:
+                    record = workflow.owned(data, args.id, args.owner)
+                    require(record["status"] != "closing" and record.get("role", "DEV") in ("DEV", "QC"),
+                            "Verify from DEV or QC before closing")
+                    workflow.scope_check(record)
+                    role = record.get("role", "DEV")
+                    initial = source_digest(workflow.root, workflow.document(args.id))
+                    marker = dict(result="NOT_RUN", run=os.urandom(16).hex())
+                    record.setdefault("checks", {})[role] = marker
+                # Keep output local. Store the label and status only. Treat known skipped-test
+                # summaries as incomplete even if the runner exits successfully.
+                with tempfile.TemporaryFile() as stream:
+                    run = subprocess.run(args.run, cwd=workflow.root, stdout=stream, stderr=subprocess.STDOUT)
+                    stream.seek(0)
+                    failed = incomplete = False
+                    for line in stream:
+                        text = line.decode("utf-8", "replace")
+                        sys.stderr.write(text)
+                        failed |= bool(FAILED_RUN.search(text))
+                        incomplete |= bool(INCOMPLETE_RUN.search(text))
+                with workflow.registry() as data:
+                    record = workflow.owned(data, args.id, args.owner)
+                    require(record.get("role", "DEV") == role and record.get("checks", {}).get(role) == marker,
+                            "Assignment or verification changed during execution")
+                    args.result = "FAIL" if run.returncode or failed else ("SKIP" if incomplete else "PASS")
+                    require(initial == source_digest(workflow.root, workflow.document(args.id)),
+                            "Source changed while running checks. Rerun on stable inputs")
+                    proof = workflow.verify(args, data)
+                    require(proof["source"] == initial, "Source changed during verification")
+                emit(proof)
+                return int(args.result != "PASS")
         if args.command == "sync":
             report = {"closed": [], "missing": [], "pending": [], "fast_forwarded": [], "pruned": [], "warnings": []}
             if not args.no_fetch:
@@ -2417,6 +2840,10 @@ def main(argv=None):
                 return 0
             if args.command in ("start", "adopt"):
                 output = workflow.start(args, data)
+            elif args.command == "reopen":
+                output = workflow.reopen(args, data)
+            elif args.command == "verify":
+                output = workflow.verify(args, data)
             elif args.command == "extend":
                 output = workflow.extend(args, data)
             elif args.command == "domain-discovery":

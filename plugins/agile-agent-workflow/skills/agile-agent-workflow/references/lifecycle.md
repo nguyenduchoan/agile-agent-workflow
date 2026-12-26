@@ -86,6 +86,8 @@ For unfinished work keep the record open with remaining checks, decisions and th
 ## Prepare and integrate
 
 ```sh
+# After recording the observed passing validation in the task
+python3 "$helper" verify --id api-timeout --owner writer-a --result PASS
 python3 "$helper" prepare-close --id api-timeout --owner writer-a
 ```
 

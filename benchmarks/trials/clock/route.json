@@ -1,0 +1,11 @@
+{
+  "intent": "fix",
+  "route": "LIGHT",
+  "mode": "LIGHT",
+  "discovery": "none",
+  "roles": [
+    "DEV"
+  ],
+  "milestone": null,
+  "reasons": []
+}
