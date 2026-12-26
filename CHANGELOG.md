@@ -1,6 +1,21 @@
 # Changelog
 
-## Agile Agent Workflow 2.0.0 - Unreleased
+## Agile Agent Workflow 2.2.0 - Unreleased
+
+- Add SA-owned Business Review with PASS, RETURN and BLOCK decisions before Dev.
+- Link first use, a full cycle and a false-positive test to acceptance criteria and QC evidence.
+- Bind the decision to the reviewed worksheet and scope. Preserve existing 2.1 reservations.
+
+## Agile Agent Workflow 2.1.0 - Preview
+
+- Start product discovery outside Git with a bilingual `brief` worksheet and a worked salon example.
+- Opt into MVP, UAT or PROD with `start/adopt --milestone`. Product work requires at least STANDARD
+  evidence and PROD requires STRICT. Existing tasks without a milestone keep the original flow.
+- Route one task through BA, SA, DEV and QC with `handoff --to-role`. Check reviewed sections,
+  criterion coverage, feedback loops and per-criterion QC results before preparing closure.
+- Upgrade all tracked skill copies together, including new references. Preserve local policies and guides.
+
+## Agile Agent Workflow 2.0.0 - Initial preview
 
 First standalone public preview. Development started in
 [Project Agent Workflow](https://github.com/nguyenduchoan/project-agent-workflow/commit/2b9745d4bb035a2c314292b0a353dd81ffe86dd3).
