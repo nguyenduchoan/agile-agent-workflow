@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#226454">
+  <path d="M32 2Q20 14 32 25Q44 14 32 2" fill="#bb7e35"/>
+  <path id="leaf" d="M26 28Q27 14 10 11Q11 27 26 28M19 39Q18 27 2 29Q6 43 19 39M23 44Q11 40 6 51Q18 54 23 44"/>
+  <use href="#leaf" transform="translate(64) scale(-1 1)"/>
+  <path d="M32 26L34 38Q42 32 48 32Q36 39 36 48Q36 55 49 58Q38 58 32 54Q26 58 15 58Q28 55 28 48Q28 39 16 32Q22 32 30 38Z"/>
+  <path d="M22 62Q32 54 42 62Q32 60 22 62" fill="#bb7e35"/>
+</svg>

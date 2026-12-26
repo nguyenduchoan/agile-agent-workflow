@@ -1,0 +1,41 @@
+OK  01-start-BA.json
+OK  01-start-BA.md
+OK  02-domain-discovery-BA.json
+OK  02-domain-discovery-BA.md
+OK  03-handoff-SA.json
+OK  03-handoff-SA.md
+OK  04-business-review-SA.json
+OK  04-business-review-SA.md
+OK  05-handoff-DEV.json
+OK  05-handoff-DEV.md
+OK  06-handoff-QC.json
+OK  06-handoff-QC.md
+OK  before-prepare-1.md
+OK  07-prepare-close-QC.json
+OK  07-prepare-close-QC.md
+OK  event 1
+OK  event 2
+OK  discovery matches stored answers
+OK  later answers unchanged before selection
+OK  event 3
+OK  BA handoff matches discovery
+OK  BA reviewed fields at event 3
+OK  event 4
+OK  SA decision matches current proposal and reserved paths
+OK  BA reviewed fields at event 4
+OK  event 5
+OK  BA reviewed fields at event 5
+OK  SA reviewed fields at event 5
+OK  event 6
+OK  BA reviewed fields at event 6
+OK  SA reviewed fields at event 6
+OK  DEV reviewed fields at event 6
+OK  event 7
+OK  BA reviewed fields at event 7
+OK  SA reviewed fields at event 7
+OK  DEV reviewed fields at event 7
+OK  BA at close
+OK  SA at close
+OK  DEV at close
+OK  checked criteria match QC PASS records
+OK  QC replay references SA ACs

@@ -1,0 +1,36 @@
+$ node --version
+v24.24.0
+LINKEDOM_PATH=../../test-runtime/linkedom.mjs
+$ node --test tests/graphs.test.mjs tests/tree.test.mjs tests/ui.test.mjs
+✔ AC-4, AC-5, AC-7, AC-8 · So tất cả 4.096 đồ thị bốn mã với phép đóng bắc cầu (444.606337ms)
+✔ AC-7, AC-8, AC-9 · Gỡ đúng Hà → Chi sau lỗi ghi khi Chi có hai cha/mẹ (12.453358ms)
+✔ AC-1, AC-2, AC-3 · Cắt khoảng trắng, hai An khác mã, đọc lại đúng chiều (2.146718ms)
+✔ AC-4, AC-5 · Không tự nối, lặp cặp, ngược dòng hay nối mã lạ (2.044344ms)
+✔ AC-6 · Đổi tên vẫn giữ mã và các cặp (3.509194ms)
+✔ AC-8 · Đính chính giữa hai lần mở, giữ đủ người (1.853897ms)
+✔ AC-5, AC-7 · Hai đường hội tụ hợp lệ, vòng ẩn sau một nhánh vẫn bị chặn (0.622378ms)
+✔ Kho lưu · Từ chối ghi bản lỗi, từ chối đọc bản lỗi hoặc phiên bản lạ (20.261176ms)
+✔ AC-1, AC-2 · Cây trống, chặn tên trắng, mã ở cả hai ô chọn sau mở lại (146.110668ms)
+✔ AC-3, AC-4, AC-5, AC-8 · Vòng bị chặn, sửa nhánh rồi mở lại (216.865073ms)
+✔ AC-6 · Sửa tên giữ nguyên mã, liên kết và số người (47.266844ms)
+✔ AC-7, AC-8 · Chi có hai cha/mẹ, gỡ riêng Hà giữ đúng Bình (53.059228ms)
+✔ AC-9 · Gỡ Bình → Chi khi không ghi được, mở lại, thử lại thành công (67.3386ms)
+✔ Tên là văn bản, bản lỗi chặn chỉnh sửa và không bị ghi đè (79.417634ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7005.605299
+$ node --check src/app.mjs
+$ node --check src/diagram.mjs
+$ node --check src/tree.mjs
+HTTP 200 app.mjs text/javascript d2156a2d2ecdbe527f3704920e8734950bd31ac5087d75e2e6856081c6f28896
+HTTP 200 diagram.mjs text/javascript bb2a8e93417f4fdae3e6223c6b7cc9cb336e659c72e91f4d5ddc5da5bf509074
+HTTP 200 index.html text/html fe2d41c8a170e8caf1635f8436ad7b300bcf5a46febf29c94ac8eeee62faabf0
+HTTP 200 mark.svg image/svg+xml 56d6efadae4ba5b7b6a9f6ca94a6b87e2fc239bd3cb0aca97c26be022a286108
+HTTP 200 style.css text/css 9190ce67edbfd5f6140a0fa123ae350f0f49b8ab85470818715667e993b6d1b8
+HTTP 200 tree.mjs text/javascript 268a20b3e1a79114bd56ff8ada6b87c9a921b3145e9caf66d0e38377ee5d76b7
+HTTP 200 tree.svg image/svg+xml 4beaa2c22f61c106755b62d896ed6e6bb21b52b8e3b75a33da15b43cb6e88a1c

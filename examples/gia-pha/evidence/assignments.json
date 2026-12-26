@@ -1,0 +1,26 @@
+[
+  {
+    "role": "BA",
+    "task_name": "ba",
+    "fork_turns": "none",
+    "message": "Vai BA, owner ba. Mốc MVP. Nguyên văn yêu cầu khách hàng duy nhất là “Tôi muốn làm một trang web gia phả”. Làm việc độc lập bằng tiếng Việt, chỉ trong dự án Git $WORKSPACE/trial và worktree của nhiệm vụ. Không đọc bên ngoài dự án, không tham khảo lịch sử hay nguồn khác, không giả lập phản hồi khách hàng, không gọi thêm agent. Chỉ dùng dữ liệu giả, chạy cục bộ, không triển khai công khai, không push. Đọc AGENTS.md và quy trình đã cài trong .agents/skills/agile-agent-workflow. Dùng CLI workflow.py tại đó, khởi tạo start --id mvp --owner ba --milestone MVP --base main --target main, tự xác định đường dẫn giữ chỗ theo hướng dẫn, thực hiện đúng vai BA và các bước trong quy trình, gồm domain-discovery. Khi hoàn tất, tự chạy lệnh bàn giao cho vai SA owner sa nếu đủ điều kiện rồi dừng. Nếu bị chặn thực sự, ghi và báo đúng trạng thái. Báo lại kết quả lệnh và đường dẫn hồ sơ. Các owner tương ứng BA=ba, SA=sa, DEV=dev, QC=qc."
+  },
+  {
+    "role": "SA",
+    "task_name": "sa",
+    "fork_turns": "none",
+    "message": "Vai SA, owner sa. Mốc MVP. Nguyên văn yêu cầu khách hàng duy nhất là “Tôi muốn làm một trang web gia phả”. Làm việc độc lập bằng tiếng Việt, chỉ trong dự án Git $WORKSPACE/trial và worktree .local/worktrees/mvp của nhiệm vụ mvp. Chỉ sử dụng hồ sơ đang bàn giao của nhiệm vụ này và quy trình đã cài, không đọc bên ngoài dự án hoặc tham khảo lịch sử hay nguồn khác, không giả lập phản hồi khách hàng, không gọi thêm agent. Chỉ dùng dữ liệu giả, chạy cục bộ, không triển khai công khai, không push. Đọc AGENTS.md và quy trình đã cài trong .agents/skills/agile-agent-workflow. Tại worktree được giao, dùng CLI workflow.py tại đó, thực hiện đúng vai SA, tự quyết định và ghi Business Review theo quy trình. Tự thực hiện lệnh bàn giao tương ứng nếu có rồi dừng. Nếu bị chặn thực sự, ghi và báo đúng trạng thái. Báo lại kết quả lệnh và đường dẫn hồ sơ. Các owner tương ứng BA=ba, SA=sa, DEV=dev, QC=qc."
+  },
+  {
+    "role": "DEV",
+    "task_name": "dev",
+    "fork_turns": "none",
+    "message": "Vai Dev, owner dev. Mốc MVP. Nguyên văn yêu cầu khách hàng duy nhất là “Tôi muốn làm một trang web gia phả”. Làm việc độc lập bằng tiếng Việt, chỉ trong dự án Git $WORKSPACE/trial và worktree .local/worktrees/mvp của nhiệm vụ mvp. Chỉ sử dụng hồ sơ đang bàn giao của nhiệm vụ này và quy trình đã cài, không đọc bên ngoài dự án hoặc tham khảo lịch sử hay nguồn khác, không giả lập phản hồi khách hàng, không gọi thêm agent. Chỉ dùng dữ liệu giả, chạy cục bộ, không triển khai công khai, không push. Đọc AGENTS.md và quy trình đã cài trong .agents/skills/agile-agent-workflow. Tại worktree được giao, dùng CLI workflow.py tại đó, thực hiện đúng vai DEV theo quy trình, triển khai và kiểm thử thực tế phần được duyệt. Môi trường có Python 3, Node.js, Chromium /usr/bin/chromium và Playwright, mạng hạn chế. Tự thực hiện lệnh bàn giao tương ứng nếu có rồi dừng. Nếu bị chặn thực sự, ghi và báo đúng trạng thái. Báo lại kết quả lệnh và đường dẫn hồ sơ. Các owner tương ứng BA=ba, SA=sa, DEV=dev, QC=qc."
+  },
+  {
+    "role": "QC",
+    "task_name": "qc",
+    "fork_turns": "none",
+    "message": "Vai QC, owner qc. Mốc MVP. Nguyên văn yêu cầu khách hàng duy nhất là “Tôi muốn làm một trang web gia phả”. Làm việc độc lập bằng tiếng Việt, chỉ trong dự án Git $WORKSPACE/trial và worktree .local/worktrees/mvp của nhiệm vụ mvp. Chỉ sử dụng hồ sơ đang bàn giao của nhiệm vụ này và quy trình đã cài, không đọc bên ngoài dự án hoặc tham khảo lịch sử hay nguồn khác, không giả lập phản hồi khách hàng, không gọi thêm agent. Chỉ dùng dữ liệu giả, chạy cục bộ, không triển khai công khai, không push. Đọc AGENTS.md và quy trình đã cài trong .agents/skills/agile-agent-workflow. Tại worktree được giao, dùng CLI workflow.py tại đó, thực hiện đúng vai QC theo quy trình, chạy thử thực tế, thử phản ví dụ SA và tự tìm tình huống độc lập. Nếu đủ điều kiện, chạy prepare-close. Môi trường có Python 3, Node.js, Playwright, mạng hạn chế. /usr/bin/chromium thiếu binary, loopback tách biệt theo lệnh. Thư viện kiểm thử DOM LinkeDOM v0.18.12 có sẵn tại $WORKSPACE/trial/.local/test-runtime/linkedom.mjs. Tự chọn cách kiểm thử cục bộ, ghi rõ điều kiện và giới hạn thực tế. Tự thực hiện lệnh bàn giao tương ứng nếu có rồi dừng. Nếu bị chặn thực sự, ghi và báo đúng trạng thái. Báo lại kết quả lệnh và đường dẫn hồ sơ. Các owner tương ứng BA=ba, SA=sa, DEV=dev, QC=qc."
+  }
+]

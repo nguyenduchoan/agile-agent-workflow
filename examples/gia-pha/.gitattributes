@@ -1,0 +1,5 @@
+# Preserve the original bytes used by the evidence checks on every platform.
+* text=auto eol=lf
+*.pdf binary
+# Unmodified upstream test dependency. Keep generated code out of source diffs.
+test-runtime/linkedom.mjs -text -diff linguist-vendored

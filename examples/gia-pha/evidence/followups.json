@@ -1,0 +1,14 @@
+[
+  {
+    "to": "dev",
+    "message": "Thông tin môi trường sau khi kiểm tra: /usr/bin/chromium hiện thiếu tệp chạy phía sau. Có trình duyệt Chrome do môi trường quản lý qua công cụ mcp__cua_repl. Nếu dùng máy chủ cục bộ, chỉ bind loopback. Tôi đang kiểm tra thêm khả năng dùng binary cho bộ kiểm thử cục bộ."
+  },
+  {
+    "to": "dev",
+    "message": "Điều kiện môi trường: các lệnh shell có loopback tách biệt, trình duyệt từ xa không kết nối được với máy chủ thử của tôi. /usr/bin/chromium chưa hoạt động. Có thể chạy kiểm thử cục bộ trong một lệnh, ghi rõ môi trường và giới hạn thực tế. Tôi đang kiểm tra thư viện DOM cục bộ cho kiểm thử."
+  },
+  {
+    "to": "dev",
+    "message": "Đã chuẩn bị thư viện kiểm thử DOM chuẩn LinkeDOM v0.18.12 (worker.js, xuất parseHTML) có thể import trong Node tại $WORKSPACE/trial/.local/test-runtime/linkedom.mjs. Chỉ dùng cho kiểm thử nếu cần, không đưa vào sản phẩm. Đây là môi trường DOM mô phỏng, không phải trình duyệt thật."
+  }
+]

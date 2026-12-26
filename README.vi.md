@@ -32,6 +32,9 @@ hoặc nội dung khám phá, trả về BA để ghi bản mới rồi xem lạ
 các mục đã ghi. Agent đánh giá chất lượng lập luận. Công việc đang chạy từ 2.1/2.2, UAT, PROD và bảo trì
 giữ điều kiện cũ. Nếu chỉ phân tích, dùng `brief` ngoài Git rồi dừng ở mức được yêu cầu.
 
+Xem [lượt thử MVP với bốn agent](examples/gia-pha/README.md) để đối chiếu bản khám phá,
+quyết định của SA, mã nguồn và kết quả QC. Các tệp này nằm ngoài gói cài đặt.
+
 ## Business Review trước khi giao Dev
 
 Giữ bốn vai trò. Với công việc mới có mốc MVP, UAT hoặc PROD, BA phải mô tả lúc chưa có dữ liệu,

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sổ gia phả</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M19 6v7m-3.5-3.5h7"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1.3"/><rect x="2" y="16" width="6" height="6" rx="1.3"/><rect x="16" y="16" width="6" height="6" rx="1.3"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
+    <symbol id="device" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4.2 6-4.2 6 0 0 2.5-3 2-3 5m0 3v.1"/></symbol>
+    <symbol id="feather" viewBox="0 0 24 24"><path d="m3 21 4.5-1L21 6.5a2 2 0 0 0 0-3l-.5-.5a2 2 0 0 0-3 0L4 16.5zM15 5.5l3.5 3.5"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4M9 8l3-3a5 5 0 0 1 7 7l-3 3m-1 1-3 3a5 5 0 0 1-7-7l3-3"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap masthead">
+      <h1><img src="mark.svg" alt="" width="46" height="46">Sổ gia phả</h1>
+      <span class="local"><svg aria-hidden="true"><use href="#device"/></svg>Lưu tại máy</span>
+      <button class="quiet" id="guide"><svg aria-hidden="true"><use href="#help"/></svg>Hướng dẫn</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="notice">
+      <svg aria-hidden="true"><use href="#info"/></svg>
+      <span><strong>Chỉ nhập dữ liệu giả.</strong> Cây được lưu tại máy và có thể mất khi bạn xóa dữ liệu trình duyệt.</span>
+    </div>
+    <noscript>Hãy bật JavaScript và tải lại trang để mở sổ gia phả.</noscript>
+    <div class="card" id="blocked" role="alert" hidden>
+      <h2>Không đọc được bản lưu</h2>
+      <p>Hãy kiểm tra quyền lưu của trình duyệt và phiên bản ứng dụng. Trang đã dừng chỉnh sửa để tránh ghi đè dữ liệu.</p>
+      <button id="reload">Mở lại</button>
+    </div>
+    <div class="workspace" id="workspace" hidden>
+      <aside class="card" aria-label="Biên soạn">
+        <form id="add">
+          <h2><svg aria-hidden="true"><use href="#person"/></svg>Thêm người</h2>
+          <label for="name">Họ và tên</label>
+          <input id="name" autocomplete="off" placeholder="Ví dụ: Nguyễn An">
+          <button><svg aria-hidden="true"><use href="#plus"/></svg>Thêm người</button>
+          <p class="message" id="add-message" role="status"></p>
+        </form>
+        <form id="connect">
+          <h2><svg aria-hidden="true"><use href="#branch"/></svg>Nối quan hệ</h2>
+          <label for="parent">Cha/mẹ</label>
+          <select id="parent"></select>
+          <label for="child">Con</label>
+          <select id="child"></select>
+          <p class="note" id="preview"></p>
+          <button class="secondary"><svg aria-hidden="true"><use href="#link"/></svg>Lưu quan hệ</button>
+          <p class="message" id="link-message" role="status"></p>
+        </form>
+        <a href="#tree">Xem cây gia phả ↓</a>
+      </aside>
+      <section class="card tree" id="tree" aria-labelledby="tree-title">
+        <div class="tree-head">
+          <h2 id="tree-title">Cây gia phả</h2>
+          <span id="stats"></span>
+        </div>
+        <div class="canvas">
+          <div id="empty">
+            <img src="tree.svg" width="340" height="214" alt="">
+            <h3>Cây gia phả đang trống</h3>
+            <p>Nhập tên rồi chọn “Thêm người” để bắt đầu.</p>
+          </div>
+          <div id="diagram" aria-label="Sơ đồ từ cha mẹ xuống con" role="group"></div>
+          <div id="separate" hidden>
+            <h3>Chưa nối quan hệ</h3>
+            <div id="singles"></div>
+          </div>
+        </div>
+        <p class="legend"><span>Cha/mẹ <b>↓</b> Con</span><span><svg aria-hidden="true"><use href="#feather"/></svg>Chọn một người để sửa tên</span></p>
+        <div id="pairs" hidden>
+          <h3>Quan hệ đã lưu</h3>
+          <ul id="links"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <template id="person-card">
+    <button class="member">
+      <span class="initial" aria-hidden="true"></span>
+      <span><strong></strong><small></small></span>
+      <svg aria-hidden="true"><use href="#feather"/></svg>
+    </button>
+  </template>
+  <dialog id="instructions" aria-labelledby="instructions-title">
+    <h2 id="instructions-title">Cách lập gia phả</h2>
+    <ol>
+      <li>Đặt tên giả cho từng người. Ghi lại mã hồ sơ để phân biệt những người cùng tên.</li>
+      <li>Chọn cha/mẹ và con theo mã rồi lưu. Mũi tên đi từ cha/mẹ đến con. Có thể thêm nhiều cha/mẹ cho một người.</li>
+      <li>Chọn một người trên cây để sửa tên. Để nối lại, gỡ đúng cặp trong danh sách dưới cây rồi lưu cặp mới.</li>
+    </ol>
+    <p>Chỉ mở một thẻ. Dùng lại cùng địa chỉ và hồ sơ trình duyệt để xem cây. Nếu mất dữ liệu, bạn cần nhập lại từng người.</p>
+    <form method="dialog"><button>Đã hiểu</button></form>
+  </dialog>
+  <dialog id="edit" aria-labelledby="edit-title">
+    <form id="rename">
+      <h2 id="edit-title">Sửa tên</h2>
+      <label for="new-name">Họ và tên mới</label>
+      <input id="new-name" autocomplete="off">
+      <p class="message" id="edit-message" role="status"></p>
+      <div class="actions">
+        <button type="button" class="quiet" id="cancel">Hủy</button>
+        <button>Lưu tên</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="result" role="status"></div>
+</body>
+</html>

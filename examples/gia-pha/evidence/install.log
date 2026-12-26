@@ -1,0 +1,83 @@
+Workflow tree 43b174fe5e478317be0fabf66749e8aa035174a8
+No errors detected in compressed data of ../plugin.zip.
+Archive comparison PASS
+4967187245b72d2f6ca54ae86abcf50f1469eb2a
+01452bfa52919bb7d17c4871c3ec9bd85126e6caf668b0831c9ca112ca9ebb3f  ../evidence/package.sha256
+Agile Agent Workflow 2.3.0 · $agile-agent-workflow
+Project / Dự án: $WORKSPACE/smoke
+Preserved / Giữ nguyên: AGENTS.md · Review link / Kiểm tra liên kết: .agents/skills/agile-agent-workflow/SKILL.md
+Preserved / Giữ nguyên: CLAUDE.md · Review link / Kiểm tra liên kết: .claude/skills/agile-agent-workflow/SKILL.md
+OK: chính sách Markdown.
+Review / Kiểm tra: docs/agile/architecture/overview.md
+Commit the reviewed setup on the base before start. / Lưu phần thiết lập đã kiểm tra vào Git trên nhánh nền trước khi bắt đầu.
+python3 .agents/skills/agile-agent-workflow/scripts/workflow.py status
+Agile Agent Workflow 2.3.0 · $agile-agent-workflow
+Project / Dự án: $WORKSPACE/smoke
+Preserved / Giữ nguyên: AGENTS.md · Review link / Kiểm tra liên kết: .agents/skills/agile-agent-workflow/SKILL.md
+Preserved / Giữ nguyên: CLAUDE.md · Review link / Kiểm tra liên kết: .claude/skills/agile-agent-workflow/SKILL.md
+OK: chính sách Markdown.
+Local custom line
+Agile Agent Workflow 2.3.0 · $agile-agent-workflow
+Project / Dự án: $WORKSPACE/trial
++ .agents/skills/agile-agent-workflow/LICENSE
++ .agents/skills/agile-agent-workflow/SKILL.md
++ .agents/skills/agile-agent-workflow/agents/openai.yaml
++ .agents/skills/agile-agent-workflow/assets/logo.png
++ .agents/skills/agile-agent-workflow/assets/mark.svg
++ .agents/skills/agile-agent-workflow/references/business-review.md
++ .agents/skills/agile-agent-workflow/references/decisions.md
++ .agents/skills/agile-agent-workflow/references/delivery.md
++ .agents/skills/agile-agent-workflow/references/discovery.md
++ .agents/skills/agile-agent-workflow/references/domain-discovery.md
++ .agents/skills/agile-agent-workflow/references/example.vi.md
++ .agents/skills/agile-agent-workflow/references/integration.md
++ .agents/skills/agile-agent-workflow/references/lifecycle.md
++ .agents/skills/agile-agent-workflow/references/multi-agent.md
++ .agents/skills/agile-agent-workflow/references/policy.md
++ .agents/skills/agile-agent-workflow/references/troubleshooting.md
++ .agents/skills/agile-agent-workflow/scripts/init.py
++ .agents/skills/agile-agent-workflow/scripts/workflow.py
++ .agents/skills/agile-agent-workflow/skill-manifest.txt
++ .agents/workflow-policy.json
++ AGENTS.md
++ docs/agile/architecture/overview.md
++ .gitignore
+OK: chính sách Markdown.
+Review / Kiểm tra: docs/agile/architecture/overview.md
+Commit the reviewed setup on the base before start. / Lưu phần thiết lập đã kiểm tra vào Git trên nhánh nền trước khi bắt đầu.
+python3 .agents/skills/agile-agent-workflow/scripts/workflow.py status
+Agile Agent Workflow 2.3.0 · $agile-agent-workflow
+Project / Dự án: $WORKSPACE/trial
+Preserved / Giữ nguyên: AGENTS.md · Review link / Kiểm tra liên kết: .agents/skills/agile-agent-workflow/SKILL.md
+OK: chính sách Markdown.
+LICENSE: OK
+SKILL.md: OK
+agents/openai.yaml: OK
+assets/logo.png: OK
+assets/mark.svg: OK
+references/business-review.md: OK
+references/decisions.md: OK
+references/delivery.md: OK
+references/discovery.md: OK
+references/domain-discovery.md: OK
+references/example.vi.md: OK
+references/integration.md: OK
+references/lifecycle.md: OK
+references/multi-agent.md: OK
+references/policy.md: OK
+references/troubleshooting.md: OK
+scripts/init.py: OK
+scripts/workflow.py: OK
+skill-manifest.txt: OK
+71fe7779792eabf670851c175d0214ed423a380e
+4967187245b72d2f6ca54ae86abcf50f1469eb2a
+## main
+{
+  "closed": [],
+  "missing": [],
+  "pending": [],
+  "fast_forwarded": [],
+  "pruned": [],
+  "warnings": []
+}
+ID  STATUS  OWNER  BRANCH  TARGET  AGE  SCOPE

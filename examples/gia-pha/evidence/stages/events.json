@@ -1,0 +1,49 @@
+[
+  {
+    "at": "2026-12-26T05:13:55Z",
+    "event": "start",
+    "owner": "ba"
+  },
+  {
+    "at": "2026-12-26T05:15:00Z",
+    "event": "domain-discovery",
+    "owner": "ba",
+    "revision": 1
+  },
+  {
+    "at": "2026-12-26T05:16:36Z",
+    "event": "handoff",
+    "owner": "ba",
+    "to": "sa",
+    "from_role": "BA",
+    "to_role": "SA"
+  },
+  {
+    "at": "2026-12-26T05:18:36Z",
+    "event": "business-review",
+    "decision": "PASS",
+    "owner": "sa",
+    "reason": "Một người có thể lập cây giả từ thẻ, sửa đúng cặp theo mã và đối chiếu lại từng nhánh sau khi mở lại hoặc gặp lỗi ghi."
+  },
+  {
+    "at": "2026-12-26T05:18:36Z",
+    "event": "handoff",
+    "owner": "sa",
+    "to": "dev",
+    "from_role": "SA",
+    "to_role": "DEV"
+  },
+  {
+    "at": "2026-12-26T05:27:34Z",
+    "event": "handoff",
+    "owner": "dev",
+    "to": "qc",
+    "from_role": "DEV",
+    "to_role": "QC"
+  },
+  {
+    "at": "2026-12-26T05:30:18Z",
+    "event": "prepare-close",
+    "owner": "qc"
+  }
+]

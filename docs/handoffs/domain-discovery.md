@@ -57,7 +57,9 @@ Tạo đúng bốn agent mới, tên vai BA, SA, Dev, QC. Dùng ngữ cảnh ri�
 
 Đưa thay đổi workflow lên thẳng `main` bằng Git hoặc kết nối GitHub có quyền ghi. Kiểm tra lại HEAD từ xa ngay trước khi ghi, giữ công việc của người khác, không force-push. Với cập nhật thường dùng `[skip ci]` trong thông điệp commit. Chỉ chạy GitHub Actions đa môi trường cho cập nhật lớn hoặc khi chốt phiên bản theo yêu cầu của chủ repo. Không tự tạo release hay tag cho lần thử này. Đọc lại commit trên GitHub và cung cấp liên kết.
 
-Giữ ứng dụng thử nghiệm và nhật ký ở gói riêng gửi người dùng. Không đưa chúng vào repo workflow công khai. Báo cáo gồm bốn phần sau.
+Lưu [ứng dụng thử nghiệm, báo cáo và nhật ký](../../examples/gia-pha/README.md) trực tiếp trên `main`
+theo cập nhật của chủ repo sau lượt thử. Giữ các tệp này ngoài gói cài đặt và ngoài ngữ cảnh của
+các agent ở những lượt thử độc lập tiếp theo. Báo cáo gồm bốn phần sau.
 
 1. Đường dẫn commit, thay đổi chính, cách sử dụng và kết quả kiểm tra thực tế.
 2. Nguyên văn bản Domain Discovery trước khi chọn MVP, bản BA sau khi chọn, các phương án đã loại và lý do. Tách rõ điều đã biết với điều chưa được khách xác nhận.

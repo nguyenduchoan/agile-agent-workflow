@@ -1,0 +1,29 @@
+{
+  "sha": "e0046fd1268ecf6efd07b0b1b3d4aeba97ff2b38",
+  "parent": "116d388b304b1231a8e45f4631d257b7bd3671dd",
+  "tree": "43b174fe5e478317be0fabf66749e8aa035174a8",
+  "link": "https://github.com/nguyenduchoan/agile-agent-workflow/commit/e0046fd1268ecf6efd07b0b1b3d4aeba97ff2b38",
+  "message": "Record Domain Discovery before choosing MVP scope (2.3.0) [skip ci]\n\nPreserve local BA snapshots and validate the independent SA challenge through QC. Keep existing assignments and other milestones compatible. Update bilingual guides and cover the gates in disposable Git repositories.",
+  "skillTree": "4967187245b72d2f6ca54ae86abcf50f1469eb2a",
+  "verifiedChanges": 16,
+  "match": true,
+  "runs": 0,
+  "paths": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.vi.md",
+    "plugins/agile-agent-workflow/.claude-plugin/plugin.json",
+    "plugins/agile-agent-workflow/plugin.json",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/references/business-review.md",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/references/delivery.md",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/references/discovery.md",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/references/domain-discovery.md",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/references/example.vi.md",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/references/policy.md",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/scripts/init.py",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/scripts/workflow.py",
+    "plugins/agile-agent-workflow/skills/agile-agent-workflow/skill-manifest.txt",
+    "tests/agile/test_delivery.py"
+  ]
+}

@@ -26,6 +26,9 @@ whether today's design obstructs deferred needs. The CLI checks sequence and wor
 People and agents judge the reasoning. Existing 2.1/2.2 reservations, UAT, PROD, maintenance
 and analysis-only requests retain their previous gates.
 
+See the [four-agent MVP trial](examples/gia-pha/README.md) for the original discovery,
+scope decision, working application and QC evidence. Trial files stay outside the installed plugin.
+
 ## Business Review before Dev
 
 For new milestone tasks BA describes first use, a complete business cycle and what is deferred.

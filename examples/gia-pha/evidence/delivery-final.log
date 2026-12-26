@@ -1,0 +1,24 @@
+test_active_22_review_remains_valid_without_discovery (agile.test_delivery.DeliveryTest.test_active_22_review_remains_valid_without_discovery) ... ok
+test_brief_runs_without_git_and_matches_each_milestone (agile.test_delivery.DeliveryTest.test_brief_runs_without_git_and_matches_each_milestone) ... ok
+test_business_decision_is_bound_to_role_and_current_evidence (agile.test_delivery.DeliveryTest.test_business_decision_is_bound_to_role_and_current_evidence) ... ok
+test_business_links_and_qc_replay_are_required (agile.test_delivery.DeliveryTest.test_business_links_and_qc_replay_are_required) ... ok
+test_changed_discovery_requires_ba_and_fresh_review_but_preserves_history (agile.test_delivery.DeliveryTest.test_changed_discovery_requires_ba_and_fresh_review_but_preserves_history) ... ok
+test_discovery_is_a_separate_ba_checkpoint_before_proposal (agile.test_delivery.DeliveryTest.test_discovery_is_a_separate_ba_checkpoint_before_proposal) ... ok
+test_discovery_rejects_empty_copied_hidden_or_premature_answers (agile.test_delivery.DeliveryTest.test_discovery_rejects_empty_copied_hidden_or_premature_answers) ... ok
+test_feedback_reopens_affected_reviews_and_requires_revalidation (agile.test_delivery.DeliveryTest.test_feedback_reopens_affected_reviews_and_requires_revalidation) ... ok
+test_mvp_adoption_preserves_earlier_scope_but_requires_discovery (agile.test_delivery.DeliveryTest.test_mvp_adoption_preserves_earlier_scope_but_requires_discovery) ... ok
+test_mvp_real_example_handoffs_review_and_integration (agile.test_delivery.DeliveryTest.test_mvp_real_example_handoffs_review_and_integration) ... ok
+test_older_active_worksheet_keeps_original_handoffs (agile.test_delivery.DeliveryTest.test_older_active_worksheet_keeps_original_handoffs) ... ok
+test_prod_adoption_preserves_custom_template_and_cannot_lower_risk (agile.test_delivery.DeliveryTest.test_prod_adoption_preserves_custom_template_and_cannot_lower_risk) ... ok
+test_registered_milestone_and_role_cannot_be_rewritten (agile.test_delivery.DeliveryTest.test_registered_milestone_and_role_cannot_be_rewritten) ... ok
+test_repeated_boilerplate_and_copied_prompts_do_not_count_as_analysis (agile.test_delivery.DeliveryTest.test_repeated_boilerplate_and_copied_prompts_do_not_count_as_analysis) ... ok
+test_return_and_block_never_let_dev_start (agile.test_delivery.DeliveryTest.test_return_and_block_never_let_dev_start) ... ok
+test_sa_must_evaluate_discovery_and_deferred_needs (agile.test_delivery.DeliveryTest.test_sa_must_evaluate_discovery_and_deferred_needs) ... ok
+test_scope_extension_invalidates_business_pass (agile.test_delivery.DeliveryTest.test_scope_extension_invalidates_business_pass) ... ok
+test_shallow_duplicate_fenced_blocked_or_skipped_work_stays_open (agile.test_delivery.DeliveryTest.test_shallow_duplicate_fenced_blocked_or_skipped_work_stays_open) ... ok
+test_uat_rejects_missing_scenarios_untraced_criteria_and_false_passes (agile.test_delivery.DeliveryTest.test_uat_rejects_missing_scenarios_untraced_criteria_and_false_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 36.456s
+
+OK
