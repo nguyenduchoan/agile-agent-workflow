@@ -32,6 +32,10 @@ When setup is outside the request, use the repository's existing contribution pr
 
 ## Assign
 
+For a product slice, start with [BA discovery](discovery.md), then add `--milestone MVP`, `UAT` or
+`PROD` to the assignment. Use the [delivery handoffs](delivery.md) before preparing closure.
+The example below is a maintenance task without a milestone.
+
 From the target project root, substitute the actual paths, owner and branches. Use `sync --no-fetch`
 and `main` for both branch arguments in a local-only project. For an offline preview use
 `sync --dry-run --no-fetch`. If fetching fails, verify the target using fresh refs before relying on it.
