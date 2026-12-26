@@ -1,7 +1,7 @@
 {
   "name": "agile-agent-workflow",
-  "version": "2.0.0",
-  "description": "Give each coding task its own Git worktree, reserve files and verify changes before integration.",
+  "version": "2.2.0",
+  "description": "Turn a customer request into a tested increment with BA, SA, Dev and QC handoffs in a Git worktree.",
   "author": {
     "name": "nguyenduchoan",
     "url": "https://github.com/nguyenduchoan"
