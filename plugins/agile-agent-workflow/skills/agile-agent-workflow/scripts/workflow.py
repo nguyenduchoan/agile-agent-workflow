@@ -10,6 +10,7 @@ import argparse
 from contextlib import contextmanager
 from copy import deepcopy
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -25,7 +26,7 @@ except ImportError:  # pragma: no cover - native Windows
     fcntl = None
     import msvcrt
 
-__version__ = "2.0.0"
+__version__ = "2.2.0"
 
 SKILL_NAME = "agile-agent-workflow"
 LEGACY_SKILL_NAME = "agile-software-delivery"
@@ -88,6 +89,36 @@ BUILTIN_SECRET_PATTERNS = (
 CREDENTIALS = [(name, re.compile(pattern)) for name, pattern in BUILTIN_SECRET_PATTERNS]
 
 MESSAGES = {
+    "br_owner": ("Business Review requires the assigned SA on a new milestone task.",
+                 "Business Review cần SA đang phụ trách một công việc có mốc tạo từ bản mới."),
+    "br_pass": ("Business Review missing or stale. SA must run business-review --decision PASS for this scope.",
+                "Business Review thiếu hoặc hết hiệu lực. SA cần chạy business-review --decision PASS cho phạm vi này."),
+    "br_args": ("Provide a one-line reason. Only RETURN requires --to-owner for the receiving BA.",
+                "Ghi lý do trên một dòng. Chỉ RETURN cần --to-owner của BA nhận lại."),
+    "br_trace": ("{field} needs an explanation and valid AC IDs linked to {source}.",
+                 "{field} cần giải thích và mã AC hợp lệ đối chiếu với {source}."),
+    "br_status": ("Business Review: {decision}", "Business Review: {decision}"),
+    "delivery_bad": ("Invalid milestone or role. Use MVP/UAT/PROD and BA/SA/DEV/QC.",
+                     "Mốc hoặc vai trò không hợp lệ. Dùng MVP/UAT/PROD và BA/SA/DEV/QC."),
+    "delivery_step": ("Invalid role transition. Follow BA → SA → DEV → QC or return with --reason.",
+                      "Sai thứ tự. Theo BA → SA → DEV → QC hoặc trả về bước trước kèm --reason."),
+    "delivery_fields": ("Complete each section once with evidence: {fields}.",
+                        "Điền bằng chứng vào từng mục, mỗi mục đúng một lần: {fields}."),
+    "delivery_blocked": ("Resolve the BLOCKER or narrow the slice before proceeding.",
+                         "Giải quyết BLOCKER hoặc thu hẹp phạm vi trước khi làm tiếp."),
+    "delivery_ac": ("BA.criteria needs distinct '- [ ] AC-1 ...' lines for success and failure.",
+                    "BA.criteria cần các dòng '- [ ] AC-1 ...' có mã riêng cho luồng thành công và lỗi."),
+    "delivery_early": ("Leave BA criteria unchecked until QC verifies the current delivery.",
+                       "Để trống ô tiêu chí của BA cho tới khi QC kiểm tra phiên bản hiện tại."),
+    "delivery_validation": ("Provide a named check with PASS in validation before QC.",
+                            "Ghi tên phép kiểm tra và kết quả PASS vào validation trước khi giao QC."),
+    "delivery_trace": ("{field} must cover exactly the BA criteria: {ids}.",
+                       "{field} phải bao phủ đúng các tiêu chí của BA: {ids}."),
+    "delivery_qc": ("QC.results needs one '- AC-1 PASS observed result' per criterion.",
+                    "QC.results cần một dòng '- AC-1 PASS kết quả thực tế' cho mỗi tiêu chí."),
+    "delivery_changed": ("Earlier evidence changed. Return to {role} with handoff --to-role {role} --reason ...",
+                         "Bằng chứng đã thay đổi. Trả về {role} bằng handoff --to-role {role} --reason ..."),
+    "delivery_status": ("Milestone: {milestone} · Role: {role}", "Mốc: {milestone} · Vai trò: {role}"),
     "bad_mode": ("Use LIGHT, STANDARD or STRICT for mode.", "Mức kiểm tra phải là LIGHT, STANDARD hoặc STRICT."),
     "mode_info": ("Effective mode: {mode}", "Mức kiểm tra áp dụng: {mode}"),
     "mode_reason": ("Risk-sensitive paths: {paths}", "Đường dẫn cần kiểm tra kỹ: {paths}"),
@@ -307,6 +338,102 @@ MESSAGES = {
     "pr_footer": ("Task `{id}` · branch `{branch}` → `{target}`", "Task `{id}` · branch `{branch}` → `{target}`"),
 }
 
+# Product milestones describe the evidence needed for this increment. Risk remains a separate floor.
+MILESTONES = ("MVP", "UAT", "PROD")
+ROLES = ("BA", "SA", "DEV", "QC")
+# Stable headings double as field identifiers. Each prompt has an English and a Vietnamese version.
+DELIVERY = {
+    "BA.problem": (
+        "What did the customer actually say? Who struggles today, why, and what observable result matters?",
+        "Khách thực sự yêu cầu gì? Ai đang gặp khó ở bước nào, vì sao và kết quả nào cho thấy đã giải quyết?"),
+    "BA.scope": (
+        "Map the full journey. Pick one end-to-end slice, exclusions and the next backlog item with reasons.",
+        "Vẽ luồng tổng thể. Chọn phần làm được từ đầu đến cuối, ghi phần loại trừ và việc tiếp theo kèm lý do."),
+    "BA.decisions": (
+        "Separate facts and sources, assumptions, alternatives and open questions with impact, owner and recommendation.",
+        "Tách dữ kiện có nguồn, giả định, phương án và câu hỏi còn mở kèm tác động, người quyết định và đề xuất."),
+    "BA.flow": (
+        "Show the trigger, actors, state changes, handoffs, failure and how a user recovers.",
+        "Nêu sự kiện bắt đầu, vai trò, chuyển trạng thái, bàn giao, lỗi và cách người dùng xử lý tiếp."),
+    "BA.rules": (
+        "Give a concrete rule and counterexample. Who may do what to whose data? What must remain true?",
+        "Nêu quy tắc và phản ví dụ. Ai được làm gì trên dữ liệu của ai? Điều gì phải luôn đúng?"),
+    "BA.mock": (
+        "Link or sketch only the disputed interaction and its failure state, or explain why no mock is useful.",
+        "Phác nhanh thao tác cần làm rõ và trạng thái lỗi, dẫn tới bản phác hoặc giải thích vì sao không cần mock."),
+    "SA.review": (
+        "Challenge the BA's most consequential assumption with a concrete failure. Resolve or return it.",
+        "Dùng tình huống cụ thể để phản biện giả định quan trọng nhất của BA. Ghi cách xử lý hoặc trả lại BA."),
+    "SA.design": (
+        "Trace the existing system, boundary, contract, data owner and failure path. Compare a simpler alternative.",
+        "Đối chiếu hệ thống hiện tại, ranh giới, hợp đồng, nơi quản lý dữ liệu và nhánh lỗi. So sánh cách đơn giản hơn."),
+    "SA.checks": (
+        "Map each AC-ID to its enforcement point, measurable check, risks and implementation order.",
+        "Chỉ rõ từng mã AC được bảo đảm ở đâu, kiểm tra thế nào, rủi ro và thứ tự triển khai."),
+    "DEV.changes": (
+        "Map each AC-ID to changed paths, tests and actual observations. Flag deviations.",
+        "Đối chiếu từng mã AC với tệp đã sửa, kiểm thử và kết quả thực tế. Ghi mọi sai lệch."),
+    "QC.review": (
+        "Try an independent counterexample, check regression and report actual outcomes and residual risk.",
+        "Thử một phản ví dụ độc lập, kiểm tra hồi quy và ghi kết quả thực tế cùng rủi ro còn lại."),
+}
+# These fields are added only to new assignments. 2.1 reservations keep their original digests.
+BUSINESS_FIELDS = {
+    "BA.start": (
+        "Cite AC IDs. Start without prepared data. Who supplies and verifies the first usable input?",
+        "Dẫn mã AC. Khi chưa có dữ liệu chuẩn bị sẵn, ai tạo và kiểm chứng đầu vào đầu tiên?"),
+    "BA.cycle": (
+        "Cite AC IDs. Trace one useful outcome, its correction or recovery and what survives the next visit.",
+        "Dẫn mã AC. Theo một kết quả có ích đến lúc sửa sai hoặc phục hồi và khi người dùng quay lại."),
+    "BA.boundary": (
+        "Separate the product promise, experiment, manual steps, exclusions and decisions still owned by the customer.",
+        "Tách giá trị sản phẩm, phần thử nghiệm, bước thủ công, phần hoãn và việc cần khách quyết định."),
+    "SA.start": (
+        "Cite an AC from BA.start. Walk through first use independently and challenge any hidden prerequisite.",
+        "Dẫn AC từ BA.start. Tự thử trên lý thuyết lần dùng đầu và chỉ rõ tiền đề nào dễ bị bỏ sót."),
+    "SA.cycle": (
+        "Cite an AC from BA.cycle. Check the outcome after a return visit, interruption or correction.",
+        "Dẫn AC từ BA.cycle. Đối chiếu kết quả sau khi quay lại, gián đoạn hoặc sửa sai."),
+    "SA.counterexample": (
+        "Cite AC IDs. Describe a wrong outcome that could pass a weak check and the observation that exposes it.",
+        "Dẫn mã AC. Nêu kết quả sai vẫn có thể lọt qua kiểm tra yếu và cách quan sát để phát hiện."),
+    "QC.business": (
+        "Replay SA.counterexample. Cite its AC IDs, concrete inputs, actual outcome and the distinguishing observation.",
+        "Thử lại SA.counterexample. Ghi các mã AC liên quan, đầu vào, kết quả thật và dấu hiệu phân biệt."),
+}
+MILESTONE_FIELDS = {
+    "MVP": {
+        "BA.experiment": (
+            "State the riskiest value hypothesis, demo and signal that would change the next decision.",
+            "Giả thuyết nào dễ sai nhất về giá trị? Demo gì và dấu hiệu nào sẽ làm thay đổi quyết định tiếp theo?"),
+        "SA.limits": (
+            "Choose the smallest safe design. What shortcut expires under what conditions?",
+            "Chọn thiết kế tối thiểu an toàn. Giới hạn tạm thời nào phải xem lại và khi nào?"),
+    },
+    "UAT": {
+        "BA.scenarios": (
+            "Define business scenarios by role, sample data, expected results, acceptance owner and exit criteria.",
+            "Nêu kịch bản theo vai trò, dữ liệu mẫu, kết quả mong đợi, người nghiệm thu và điều kiện kết thúc."),
+        "SA.environment": (
+            "Specify environment parity, data reset, integrations, substitutes and limits of the test.",
+            "Nêu khác biệt môi trường, cách đặt lại dữ liệu, tích hợp thật hoặc mô phỏng và giới hạn kiểm thử."),
+        "QC.acceptance": (
+            "Record scenario runs, defects, retests and actual business sign-off state with evidence or pending owner.",
+            "Ghi kết quả chạy kịch bản, lỗi, kiểm tra lại và bằng chứng nghiệm thu hoặc người đang chờ xác nhận."),
+    },
+    "PROD": {
+        "BA.operations": (
+            "Identify acceptance evidence, affected users, exceptional operations, support owner and stop criteria.",
+            "Nêu bằng chứng nghiệm thu, nhóm chịu ảnh hưởng, ngoại lệ vận hành, đầu mối hỗ trợ và ngưỡng dừng."),
+        "SA.resilience": (
+            "Specify measurable service targets, privacy, capacity, data compatibility, monitoring and recovery drill.",
+            "Nêu chỉ tiêu đo được, bảo vệ dữ liệu, tải, tương thích dữ liệu, giám sát và cách diễn tập khôi phục."),
+        "QC.readiness": (
+            "Record release checks, rollback rehearsal, alert verification, outstanding risks and go/no-go advice.",
+            "Ghi kiểm tra phát hành, diễn tập hoàn tác, xác minh cảnh báo, rủi ro và đề xuất phát hành hay dừng."),
+    },
+}
+
 TEMPLATES = {
     "en": ("\n# {title}\n\n## Outcome and scope\n\n"
            "TODO(agile): expected outcome, what is in scope and what is explicitly out of scope.\n\n"
@@ -455,15 +582,156 @@ def highest_mode(*modes):
     return max(modes, key=MODES.index)
 
 
+FAILED_RESULT = re.compile(r"\b(?:FAIL(?:ED)?|NOT\s+PASS(?:ED)?)\b", re.I)
+
+
+def passing_validation(result):
+    named_pass = any(re.search(r"\bPASS\b", line) and re.search(r"\w", re.sub(r"\bPASS\b", "", line))
+                     for line in result.splitlines())
+    return named_pass and not FAILED_RESULT.search(result) and PLACEHOLDER not in result
+
+
 def strict_evidence(metadata):
     missing = [key for key in STRICT_FIELDS if not metadata.get(key, "").strip()
                or PLACEHOLDER in metadata[key]]
     require(not missing, t("strict_evidence", fields=", ".join(missing)))
-    result = metadata["validation"]
-    named_pass = any(re.search(r"\bPASS\b", line) and re.search(r"\w", re.sub(r"\bPASS\b", "", line))
-                     for line in result.splitlines())
-    negative = re.search(r"\b(?:FAIL(?:ED)?|NOT\s+PASS(?:ED)?)\b", result, re.I)
-    require(named_pass and not negative and PLACEHOLDER not in result, t("strict_result"))
+    require(passing_validation(metadata["validation"]), t("strict_result"))
+
+
+def delivery_fields(milestone, business=True):
+    fields = {**DELIVERY, **MILESTONE_FIELDS[milestone]}
+    if business:
+        fields.update(BUSINESS_FIELDS)
+    return fields
+
+
+def delivery_body(milestone, language):
+    """The same worksheet works before there is a checkout and in the assigned task."""
+    index = int(language == "vi")
+    criteria = (("Success with concrete inputs and outcome.", "Luồng đúng với dữ liệu và kết quả cụ thể."),
+                ("Failure or boundary and recovery.", "Lỗi hoặc tình huống biên và cách xử lý."))
+    observed = ("test and actual outcome", "phép thử và kết quả thực tế")[index]
+    lines = []
+    for role in ROLES:
+        lines.append("## " + role + " · " + milestone)
+        for name, prompts in delivery_fields(milestone).items():
+            if name.startswith(role + "."):
+                lines.extend(["### " + name, PLACEHOLDER + ": " + prompts[index]])
+        if role == "BA":
+            lines.extend(["### BA.criteria", "\n".join(
+                f"- [ ] AC-{i} {PLACEHOLDER}: {prompt[index]}" for i, prompt in enumerate(criteria, 1))])
+        if role == "QC":
+            lines.extend(["### QC.results", "\n".join(
+                f"- AC-{i} {PLACEHOLDER}: PASS/FAIL + {observed}" for i in (1, 2))])
+    return "\n\n".join(lines) + "\n"
+
+
+def delivery_sections(body):
+    """Recognise visible level-three fields only. A second occurrence is ambiguous."""
+    chunks = re.split(r"^(#{1,3} [^\n]*)$", strip_fences(body), flags=re.M)
+    sections = {}
+    for heading, value in zip(chunks[1::2], chunks[2::2]):
+        if heading.startswith("### "):
+            key = heading[4:].strip()
+            sections[key] = value.strip() if key not in sections else ""
+    return sections
+
+
+def substantive(value):
+    return (bool(re.search(r"[^\W_]", value)) and PLACEHOLDER not in value
+            and not re.fullmatch(r"(?i)(?:\w|todo|tbd|n/?a|none|unknown|ok|pass|chưa rõ|không)[.!]?", value.strip()))
+
+
+def check_business_links(sections, roles, ids):
+    # Each challenge must test the promise it refers to. Other ACs may be cited too.
+    links = {}
+    sources = {"SA.start": "BA.start", "SA.cycle": "BA.cycle", "QC.business": "SA.counterexample"}
+    for key in BUSINESS_FIELDS:
+        if key.split(".")[0] not in roles or key == "BA.boundary":
+            continue
+        value = sections[key]
+        refs = set(re.findall(r"\bAC-\d+\b", value))
+        source = sources.get(key, "BA.criteria")
+        related = links.get(source, ids)
+        covers = related <= refs if key == "QC.business" else bool(related & refs)
+        explanation = re.sub(r"\bAC-\d+\b", "", value).strip(" -,:.\n")
+        require(refs <= ids and covers and substantive(explanation), t("br_trace", field=key, source=source))
+        links[key] = refs
+
+
+def delivery_proof(metadata, body, through, business=True):
+    """Check cumulative evidence. Pin reviewed text, allowing QC to tick the criteria later."""
+    fields = delivery_fields(metadata["milestone"], business)
+    sections = delivery_sections(body)
+    roles = ROLES[:ROLES.index(through) + 1]
+    required = [key for key in fields if key.partition(".")[0] in roles] + ["BA.criteria"]
+    if through == "QC":
+        required.append("QC.results")
+    missing, seen = [], set()
+    for key in required:
+        value = sections.get(key, "")
+        normalized = " ".join(value.casefold().split())
+        if not substantive(value) or normalized in seen or value in fields.get(key, ()):
+            missing.append(key)
+        seen.add(normalized)
+    require(not missing, t("delivery_fields", fields=", ".join(missing)))
+    if "SA" in roles:
+        require(not re.search(r"\bBLOCKER\b", strip_fences(body)), t("delivery_blocked"))
+
+    ids, scenarios = set(), set()
+    for line in sections["BA.criteria"].splitlines():
+        if not line.strip():
+            continue
+        match = re.fullmatch(r"- \[([ xX])\] (AC-[1-9]\d*) +(.+)", line)
+        require(match and match[2] not in ids and substantive(match[3]), t("delivery_ac"))
+        require(through == "QC" or match[1] == " ", t("delivery_early"))
+        scenario = " ".join(match[3].casefold().split())
+        require(scenario not in scenarios, t("delivery_ac"))
+        scenarios.add(scenario)
+        ids.add(match[2])
+    require(len(ids) >= 2, t("delivery_ac"))
+    for role, key in (("SA", "SA.checks"), ("DEV", "DEV.changes")):
+        if role in roles:
+            refs = set(re.findall(r"\bAC-\d+\b", sections[key]))
+            require(refs == ids, t("delivery_trace", field=key, ids=", ".join(sorted(ids))))
+    if business:
+        check_business_links(sections, roles, ids)
+    if "DEV" in roles:
+        require(passing_validation(metadata["validation"]), t("delivery_validation"))
+    if through == "QC":
+        results = set()
+        for line in sections["QC.results"].splitlines():
+            if not line.strip():
+                continue
+            match = re.fullmatch(r"- (AC-[1-9]\d*) PASS +(.+)", line)
+            require(match and match[1] not in results and substantive(match[2])
+                    and not FAILED_RESULT.search(match[2]), t("delivery_qc"))
+            results.add(match[1])
+        require(results == ids, t("delivery_trace", field="QC.results", ids=", ".join(sorted(ids))))
+
+    sections["BA.criteria"] = re.sub(r"(?m)^- \[[xX]\]", "- [ ]", sections["BA.criteria"])
+    proof = {}
+    for role in roles:
+        entries = [(k, sections[k]) for k in required if k.startswith(role + ".")]
+        proof[role] = hashlib.sha256(json.dumps(sorted(entries)).encode()).hexdigest()
+    return proof
+
+
+def business_digest(metadata, proof):
+    payload = [metadata["milestone"], metadata["title"], metadata["scope"], proof["BA"], proof["SA"]]
+    return hashlib.sha256(json.dumps(payload).encode()).hexdigest()
+
+
+def reviewed_delivery(record, metadata, body, through, deciding=False):
+    business = "business_review" in record
+    proof = delivery_proof(metadata, body, through, business)
+    for role in ROLES[:ROLES.index(record["role"])]:
+        require(record["reviewed"].get(role) == proof[role], t("delivery_changed", role=role))
+    if business and "SA" in proof and not deciding:
+        review = record["business_review"]
+        require(review["decision"] == "PASS" and review["digest"] == business_digest(metadata, proof),
+                t("br_pass"))
+    return proof
 
 
 def parse_task(text):
@@ -492,6 +760,8 @@ def parse_task(text):
         require(isinstance(metadata[key], list) and all(isinstance(x, str) for x in metadata[key]),
                 t("metadata_list", key=key))
     highest_mode(metadata.get("mode", "STANDARD"))
+    if "milestone" in metadata:
+        require(metadata["milestone"] in MILESTONES and metadata.get("role") in ROLES, t("delivery_bad"))
     for key in STRICT_FIELDS:
         require(isinstance(metadata.get(key, ""), str), t("metadata_string", key=key))
     # Scan decoded JSON too, so escaped characters cannot hide a credential in exported text.
@@ -525,6 +795,7 @@ def add_event(record, event, **fields):
 def public(record):
     output = dict(record)
     output.pop("events", None)
+    output.pop("reviewed", None)
     return output
 
 
@@ -835,6 +1106,9 @@ class Workflow:
         for key in ("id", "owner", "branch", "target", "scope", "depends_on"):
             require(metadata[key] == record[key], t("metadata_differs", key=key))
 
+        require(metadata.get("milestone") == record.get("milestone"), t("metadata_differs", key="milestone"))
+        if "milestone" in record:
+            require(metadata.get("role") == record["role"], t("metadata_differs", key="role"))
         require(declared_shared_paths(metadata) == declared_shared_paths(record),
                 t("metadata_differs", key="shared_paths"))
 
@@ -1177,7 +1451,7 @@ class Workflow:
                 return remote
         return ""
 
-    def task_body(self, policy, ref, args, mode):
+    def task_body(self, policy, ref, args, mode, delivery=False):
         text = ""
         if policy.template:
             if ref:
@@ -1185,6 +1459,8 @@ class Workflow:
                 text = result.stdout if result.returncode == 0 else ""
             elif (self.root / policy.template).is_file():
                 text = read_text(managed_path(self.root, policy.template))
+        if delivery and not text:
+            return "\n# " + args.title.strip() + "\n"
         if not text and mode == "LIGHT":
             return "\n# " + args.title.strip() + "\n\n- [ ] " + PLACEHOLDER + "\n"
         if not text and mode == "STRICT":
@@ -1284,13 +1560,32 @@ class Workflow:
                 metadata = dict(previous, owner=args.owner, status="in_progress")
         declared = metadata.get("mode", args.mode or "STANDARD")
         requested = highest_mode(declared, args.mode or declared)
+        milestone = metadata.get("milestone", args.milestone)
+        if milestone:
+            require(args.milestone in (None, milestone), t("metadata_differs", key="milestone"))
+            requested = highest_mode(requested, "STRICT" if milestone == "PROD" else "STANDARD")
+            # A new reservation has no verified handoffs, even if the record came from another clone.
+            metadata.update(milestone=milestone, role="BA")
+            if metadata["status"] == "review":
+                metadata["status"] = "in_progress"
         inherited_paths = self.changed_paths(base_oid) if adopt else set()
         level, triggers = self.assessment(dict(metadata, mode=requested, base_oid=base_oid), inherited_paths, policy)
         metadata["mode"] = level
         if level == "STRICT":
             for key in STRICT_FIELDS:
                 metadata.setdefault(key, "")
-        body = inherited if inherited is not None else self.task_body(policy, None if adopt else base_oid, args, level)
+        body = inherited if inherited is not None else self.task_body(
+            policy, None if adopt else base_oid, args, level, delivery=bool(milestone))
+        if milestone:
+            sections = delivery_sections(body)
+            if "BA.problem" not in sections:
+                body = body.rstrip() + "\n\n" + delivery_body(milestone, policy.language)
+            else:
+                # Upgrade an inherited worksheet without losing any of the original answers.
+                for key, prompts in BUSINESS_FIELDS.items():
+                    if key not in sections:
+                        prompt = prompts[int(policy.language == "vi")]
+                        body = body.rstrip() + f"\n\n### {key}\n\n{PLACEHOLDER}: {prompt}\n"
         text = task_text(metadata, body)
         check_credentials(text, "task")
         if not adopt:
@@ -1302,6 +1597,9 @@ class Workflow:
             path.parent.mkdir(parents=True, exist_ok=True)
             write_text(path, text, mode="x")
         record = dict(metadata, worktree=relative, base=args.base, base_oid=base_oid, created_at=now())
+        if milestone:
+            record["reviewed"] = {}
+            record["business_review"] = {"decision": "PENDING"}
         add_event(record, args.command, owner=args.owner)
         data["tasks"][args.id] = record
         return dict(public(record), path=str(destination), document=document, risk_paths=triggers)
@@ -1335,8 +1633,39 @@ class Workflow:
             check_credentials(text, "task")
             write_text(path, text)
             record.update(scope=scopes, mode=level, status=metadata["status"])
+            if record.get("business_review", {}).get("decision") == "PASS":
+                record["business_review"] = {"decision": "PENDING"}
             add_event(record, "extend", owner=args.owner, added=added, mode=level)
         return dict(public(record), added=added, risk_paths=triggers, mode=level)
+
+    def business_review(self, args, data):
+        record = self.owned(data, args.id, args.owner)
+        require(record.get("milestone") and record.get("role") == "SA" and "business_review" in record
+                and record["status"] != "closing", t("br_owner"))
+        reason = args.reason.strip()
+        require(substantive(reason) and len(reason.splitlines()) == 1
+                and (args.to_owner is not None) == (args.decision == "RETURN"), t("br_args"))
+        check_credentials(reason, "business-review")
+        path = managed_path(self.root, self.document(args.id))
+        metadata, body = parse_task(read_text(path))
+        self.metadata_matches(record, metadata)
+        review = dict(decision=args.decision, owner=args.owner, reason=reason, at=now())
+        if args.decision == "PASS":
+            require(metadata["status"] == "in_progress", t("delivery_step"))
+            require(not FAILED_RESULT.search(reason) and not re.search(r"\bBLOCKER\b", reason), t("br_args"))
+            self.scope_check(record)
+            proof = reviewed_delivery(record, metadata, body, "SA", deciding=True)
+            review["digest"] = business_digest(metadata, proof)
+        elif args.decision == "BLOCK":
+            metadata["status"] = record["status"] = "blocked"
+            write_text(path, task_text(metadata, body))
+        record["business_review"] = review
+        add_event(record, "business-review", decision=args.decision, owner=args.owner, reason=reason)
+        if args.decision == "RETURN":
+            transfer = argparse.Namespace(id=args.id, from_owner=args.owner, to_owner=args.to_owner,
+                                          to_role="BA", reason=reason)
+            return self.handoff(transfer, data)
+        return public(record)
 
     def handoff(self, args, data):
         record = self.owned(data, args.id, args.from_owner)
@@ -1348,10 +1677,38 @@ class Workflow:
         path = managed_path(self.root, self.document(args.id))
         metadata, body = parse_task(read_text(path))
         self.metadata_matches(record, metadata)
+        details = {}
+        if args.to_role:
+            current = record.get("role")
+            require(record.get("milestone") and current in ROLES, t("delivery_step"))
+            step = ROLES.index(args.to_role) - ROLES.index(current)
+            require(step == 1 or step < 0, t("delivery_step"))
+            details.update(from_role=current, to_role=args.to_role)
+            if step < 0:
+                require(args.reason and args.reason.strip(), t("delivery_step"))
+                check_credentials(args.reason, "handoff")
+                details["reason"] = args.reason.strip()
+                # Preserve the notes for diagnosis. Require new verification before another QC pass.
+                metadata["validation"] = ""
+                if args.to_role in ("BA", "SA") and "business_review" in record:
+                    record["business_review"] = {"decision": "PENDING"}
+                for role in ROLES[ROLES.index(args.to_role):]:
+                    record["reviewed"].pop(role, None)
+            else:
+                require(not args.reason and metadata["status"] == "in_progress", t("delivery_step"))
+                self.scope_check(record)
+                record["reviewed"] = reviewed_delivery(record, metadata, body, current)
+            metadata.update(role=args.to_role, status="in_progress")
+            record.update(role=args.to_role, status="in_progress")
+        else:
+            require(not args.reason, t("delivery_step"))
+        if (not args.to_role and record.get("role") == "SA" and args.to_owner != record["owner"]
+                and "business_review" in record):
+            record["business_review"] = {"decision": "PENDING"}
         metadata["owner"] = args.to_owner
         write_text(path, task_text(metadata, body))
         record["owner"] = args.to_owner
-        add_event(record, "handoff", owner=args.from_owner, to=args.to_owner)
+        add_event(record, "handoff", owner=args.from_owner, to=args.to_owner, **details)
         return public(record)
 
     def pr_description(self, record, metadata, body, level):
@@ -1359,6 +1716,12 @@ class Workflow:
         if lines and lines[0].strip() == "# " + metadata["title"].strip():
             lines = lines[1:]
         section = "\n\n" + t("mode_info", mode=level)
+        if "milestone" in record:
+            section += "\n\n" + t("delivery_status", milestone=record["milestone"], role=record["role"])
+            if "business_review" in record:
+                decision = record["business_review"]
+                section += "\n\n## Business Review\n\n" + " · ".join(
+                    decision[key] for key in ("decision", "owner", "at", "reason"))
         if level == "STRICT":
             for key in STRICT_FIELDS:
                 section += "\n\n## " + t("pr_" + key) + "\n\n" + metadata[key].strip()
@@ -1392,6 +1755,9 @@ class Workflow:
         metadata, body = parse_task(read_text(path))
         self.metadata_matches(record, metadata)
         require(metadata["status"] == "review", t("needs_review"))
+        if "milestone" in record:
+            require(record["role"] == "QC", t("delivery_step"))
+            reviewed_delivery(record, metadata, body, "QC")
         visible = strip_fences(body)
         require(CHECKED.search(visible) and not UNCHECKED.search(visible), t("criteria_incomplete"))
         require(PLACEHOLDER not in visible, t("placeholders_left", marker=PLACEHOLDER))
@@ -1741,6 +2107,10 @@ def render_text(result):
         scope = record.get("scope") or ["-"]
         extra = " (+" + str(len(scope) - 1) + ")" if len(scope) > 1 else ""
         status = record["status"] + (" !" if record.get("problem") else "")
+        if record.get("milestone"):
+            status += " " + record["milestone"] + "/" + record["role"]
+            if "business_review" in record:
+                status += " BR=" + record["business_review"]["decision"]
         rows.append((task_id, status, record.get("owner") or "-", record.get("branch", "-"),
                      short(record.get("target", "-")), age(record.get("created_at")), scope[0] + extra))
     widths = [max(len(row[index]) for row in rows) for index in range(len(rows[0]) - 1)]
@@ -1767,6 +2137,9 @@ def build_parser():
     parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
     commands = parser.add_subparsers(dest="command", metavar="command")
     commands.required = True
+    brief = commands.add_parser("brief", help="print a discovery worksheet without creating a task or requiring Git")
+    brief.add_argument("--milestone", type=str.upper, choices=MILESTONES, required=True)
+    brief.add_argument("--lang", choices=LANGUAGES, help="worksheet language (default: AGILE_LANG or en)")
     status = commands.add_parser("status", help="show open tasks and review worktrees")
     status.add_argument("--all", action="store_true", help="include done/cancelled/released tasks and event history")
     status.add_argument("--format", choices=("json", "text"), default="json")
@@ -1775,6 +2148,8 @@ def build_parser():
         command = commands.add_parser(name, help=text)
         for field in ("id", "owner", "title", "base"):
             command.add_argument("--" + field, required=True)
+        command.add_argument("--milestone", type=str.upper, choices=MILESTONES,
+                             help="run the BA → SA → DEV → QC workflow for this increment")
         command.add_argument("--mode", type=str.upper, choices=MODES,
                              help="minimum review level for this change (default: STANDARD)")
         command.add_argument("--scope", action="append", required=True, help="file or directory; repeatable")
@@ -1794,10 +2169,18 @@ def build_parser():
     extend.add_argument("--id", required=True)
     extend.add_argument("--owner", required=True)
     extend.add_argument("--scope", action="append", required=True, help="additional file or directory; repeatable")
+    review = commands.add_parser("business-review", help="SA reviews the business outcome before Dev")
+    review.add_argument("--id", required=True)
+    review.add_argument("--owner", required=True)
+    review.add_argument("--decision", type=str.upper, choices=("PASS", "RETURN", "BLOCK"), required=True)
+    review.add_argument("--reason", required=True, help="one-line justification, no sensitive information")
+    review.add_argument("--to-owner", help="BA receiving a RETURN, required only for that decision")
     handoff = commands.add_parser("handoff", help="transfer a task to a new owner")
     handoff.add_argument("--id", required=True)
     handoff.add_argument("--from-owner", required=True)
     handoff.add_argument("--to-owner", required=True)
+    handoff.add_argument("--to-role", type=str.upper, choices=ROLES, help="advance one role or return for rework")
+    handoff.add_argument("--reason", help="required when returning to an earlier role")
     prepare = commands.add_parser("prepare-close", help="verify evidence and remove the task record")
     prepare.add_argument("--id", required=True)
     prepare.add_argument("--owner", required=True)
@@ -1842,7 +2225,10 @@ def main(argv=None):
     set_language(os.environ.get("AGILE_LANG", ""))
     args = build_parser().parse_args(argv)
     try:
-        needs_policy = args.command in ("adopt", "extend", "handoff", "prepare-close", "close") or \
+        if args.command == "brief":
+            print(delivery_body(args.milestone, args.lang or _language[0]), end="")
+            return 0
+        needs_policy = args.command in ("adopt", "extend", "business-review", "handoff", "prepare-close", "close") or \
             (args.command == "check" and bool(args.id))
         workflow = Workflow(args.repo, policy_required=needs_policy)
         if workflow.policy and not os.environ.get("AGILE_LANG"):
@@ -1865,6 +2251,10 @@ def main(argv=None):
                     else:
                         level = record.get("prepared_mode", level)
                     print(t("mode_info", mode=level))
+                    if record.get("milestone"):
+                        print(t("delivery_status", milestone=record["milestone"], role=record["role"]))
+                    if record.get("milestone") and "business_review" in record:
+                        print(t("br_status", decision=record["business_review"]["decision"]))
                     if triggers:
                         print(t("mode_reason", paths=", ".join(triggers[:10])))
             for warning in warnings:
@@ -1893,6 +2283,8 @@ def main(argv=None):
                 output = workflow.start(args, data)
             elif args.command == "extend":
                 output = workflow.extend(args, data)
+            elif args.command == "business-review":
+                output = workflow.business_review(args, data)
             elif args.command == "handoff":
                 output = workflow.handoff(args, data)
             elif args.command == "prepare-close":
