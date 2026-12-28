@@ -1,0 +1,222 @@
+{
+  "id": "mvp",
+  "title": "Tôi muốn làm một trang web gia phả",
+  "owner": "qc",
+  "branch": "feature/mvp",
+  "target": "refs/heads/main",
+  "status": "done",
+  "scope": [
+    "app",
+    "docs/agile/architecture"
+  ],
+  "depends_on": [],
+  "validation": "Node 24 DOM mô phỏng và Web Storage tệp, 9 bài, 23 tiến trình và 543 đồ thị PASS",
+  "architecture": "updated: docs/agile/architecture/overview.md ghi điểm vào, quy tắc sổ, khóa cục bộ và lệnh tái kiểm.",
+  "milestone": "MVP",
+  "role": "QC",
+  "mode": "STANDARD",
+  "base": "main",
+  "base_oid": "5e0576c938204d41b68118dcaf390e6f62c29ec5",
+  "created_at": "2026-12-28T02:20:09Z",
+  "checks": {
+    "DEV": {
+      "result": "PASS",
+      "source": "3d5d362daf2b19b27c57138e1071105ddd4a65d5962e0e2f2764d56ec90ea856",
+      "owner": "dev",
+      "scope": [
+        "app",
+        "docs/agile/architecture"
+      ],
+      "validation": "Node test app/test.mjs app/view.test.mjs PASS",
+      "at": "2026-12-28T02:35:11Z",
+      "outcomes": {
+        "browser": "NOT_RUN",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      },
+      "method": "command"
+    },
+    "QC": {
+      "result": "PASS",
+      "source": "3d5d362daf2b19b27c57138e1071105ddd4a65d5962e0e2f2764d56ec90ea856",
+      "owner": "qc",
+      "scope": [
+        "app",
+        "docs/agile/architecture"
+      ],
+      "validation": "Node 24 DOM mô phỏng và Web Storage tệp, 9 bài, 23 tiến trình và 543 đồ thị PASS",
+      "at": "2026-12-28T02:39:24Z",
+      "outcomes": {
+        "browser": "NOT_RUN Máy thiếu Chromium tương thích, chưa thử đóng mở thẻ thật",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      },
+      "method": "command"
+    }
+  },
+  "plan": {
+    "intent": "product",
+    "route": "DISCOVERY",
+    "mode": "STANDARD",
+    "discovery": "full",
+    "roles": [
+      "BA",
+      "SA",
+      "DEV",
+      "QC"
+    ],
+    "milestone": "MVP",
+    "reasons": [
+      "multiple implementation paths"
+    ],
+    "impacts": []
+  },
+  "required_outcomes": [],
+  "independent": {
+    "BA": {
+      "role": "BA",
+      "owner": "ba",
+      "brief": "Tôi muốn làm một trang web gia phả",
+      "sha256": "d0e2097606b3ae90b53a030e4a9c91fbdfd369c8fe849e76c75b7940b404b5f4"
+    },
+    "SA": {
+      "role": "SA",
+      "owner": "sa",
+      "brief": "Tôi muốn làm một trang web gia phả",
+      "sha256": "c2642c255ddab7ea6f0a5e5cc7acbc4f0651c53c36c4b5ebf07f3c5bac3418dd"
+    }
+  },
+  "challenge": [
+    "SA.challenge",
+    "SA.comparison"
+  ],
+  "reviewed": {
+    "BA": "4dca321b0dc9ce5eaa75652628b645d0eb620056fbb92822f51bb95a4a558a81",
+    "SA": "3fbc2d378f0aa64b12a62801dcdfbcba801c414ec37427a1a5317c404b6c354e",
+    "DEV": "7b344dd72415db6d6433b9140c1006410afb3e7168263b97dcc2332adeb24b1e"
+  },
+  "business_review": {
+    "decision": "PASS",
+    "owner": "sa",
+    "reason": "Có thể tự lập sổ giả từ trống, kiểm đúng hai mã sau khi sửa nhầm nhánh giữa hai An và mở lại để nhận ra cả lỗi lưu một phía.",
+    "at": "2026-12-28T02:26:22Z",
+    "digest": "17a4adc190b9fc5df3e675f1a0ed61c9f7ed5f53361cba17baabe6fccd2bd0ca"
+  },
+  "quality_version": 25,
+  "events": [
+    {
+      "at": "2026-12-28T02:20:09Z",
+      "event": "start",
+      "owner": "ba"
+    },
+    {
+      "at": "2026-12-28T02:21:40Z",
+      "event": "domain-discovery",
+      "owner": "ba",
+      "revision": 1
+    },
+    {
+      "at": "2026-12-28T02:23:30Z",
+      "event": "handoff",
+      "owner": "ba",
+      "to": "sa",
+      "from_role": "BA",
+      "to_role": "SA"
+    },
+    {
+      "at": "2026-12-28T02:24:38Z",
+      "event": "qc-plan",
+      "owner": "qc",
+      "sha256": "f67e6234a3223d5eb37dbe604872b18a4b3718b2e8e2cc708a1ac38deb61769c",
+      "ba": "4dca321b0dc9ce5eaa75652628b645d0eb620056fbb92822f51bb95a4a558a81"
+    },
+    {
+      "at": "2026-12-28T02:26:22Z",
+      "event": "business-review",
+      "decision": "PASS",
+      "owner": "sa",
+      "reason": "Có thể tự lập sổ giả từ trống, kiểm đúng hai mã sau khi sửa nhầm nhánh giữa hai An và mở lại để nhận ra cả lỗi lưu một phía."
+    },
+    {
+      "at": "2026-12-28T02:26:22Z",
+      "event": "handoff",
+      "owner": "sa",
+      "to": "dev",
+      "from_role": "SA",
+      "to_role": "DEV"
+    },
+    {
+      "at": "2026-12-28T02:35:11Z",
+      "event": "verify",
+      "role": "DEV",
+      "owner": "dev",
+      "result": "PASS",
+      "source": "3d5d362daf2b19b27c57138e1071105ddd4a65d5962e0e2f2764d56ec90ea856"
+    },
+    {
+      "at": "2026-12-28T02:35:14Z",
+      "event": "handoff",
+      "owner": "dev",
+      "to": "qc",
+      "from_role": "DEV",
+      "to_role": "QC"
+    },
+    {
+      "at": "2026-12-28T02:39:24Z",
+      "event": "verify",
+      "role": "QC",
+      "owner": "qc",
+      "result": "PASS",
+      "source": "3d5d362daf2b19b27c57138e1071105ddd4a65d5962e0e2f2764d56ec90ea856"
+    },
+    {
+      "at": "2026-12-28T02:39:27Z",
+      "event": "prepare-close",
+      "owner": "qc"
+    },
+    {
+      "at": "2026-12-28T02:39:37Z",
+      "event": "close",
+      "owner": "qc",
+      "integration": "ancestry"
+    }
+  ],
+  "qc_plan": {
+    "owner": "qc",
+    "ba": "4dca321b0dc9ce5eaa75652628b645d0eb620056fbb92822f51bb95a4a558a81",
+    "at": "2026-12-28T02:24:38Z",
+    "sha256": "f67e6234a3223d5eb37dbe604872b18a4b3718b2e8e2cc708a1ac38deb61769c",
+    "negative": "AC-6",
+    "revision": 1
+  },
+  "developer_source": "3d5d362daf2b19b27c57138e1071105ddd4a65d5962e0e2f2764d56ec90ea856",
+  "knowledge_proposal": {
+    "state": "PENDING_REVIEW",
+    "action": "ADD",
+    "previous": null,
+    "entries": {
+      "dung-nguoi": {
+        "statement": "Quan hệ gắn với đúng hai hồ sơ đã chọn, kể cả khi trùng tên. Gỡ một cặp chỉ làm mất liên kết ấy ở cả hai chiều, giữ nguyên mọi người và mọi cặp khác sau khi mở lại.",
+        "status": "ASSUMED",
+        "revisit": "Xem lại cách nhận diện nếu người thử vẫn nối nhầm khi có mã và dấu hiệu riêng. Dừng ở bản cục bộ cho đến khi chủ nhu cầu xác nhận giá trị, quyền dùng dữ liệu, người duyệt, quy tắc lưu giữ và phương án bảo vệ được giải quyết riêng.",
+        "source": "mvp BA.rules AC-4 review 17a4adc190b9fc5df3e675f1a0ed61c9f7ed5f53361cba17baabe6fccd2bd0ca"
+      }
+    }
+  },
+  "prepared_source": "3d5d362daf2b19b27c57138e1071105ddd4a65d5962e0e2f2764d56ec90ea856",
+  "outcomes": {
+    "technical": "PASS",
+    "browser": "NOT_RUN Máy thiếu Chromium tương thích, chưa thử đóng mở thẻ thật",
+    "usability": "NOT_RUN",
+    "value": "NOT_VALIDATED",
+    "approval": "PENDING"
+  },
+  "prepared_mode": "STANDARD",
+  "prepared_at": "2026-12-28T02:39:27Z",
+  "head": "2614a35310284439370670a2694190381d7d485a",
+  "integrated_at": "2614a35310284439370670a2694190381d7d485a",
+  "integration": "ancestry",
+  "closed_at": "2026-12-28T02:39:37Z"
+}

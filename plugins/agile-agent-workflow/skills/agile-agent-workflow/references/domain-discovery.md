@@ -61,3 +61,22 @@ Checks cover recognized fields and sequence within this clone. They cannot judge
 all paraphrases or prove when someone formed a preference. Review the reasoning and supporting files.
 For analysis or mock only, use `brief --milestone MVP` outside Git, keep the two passes in order
 and stop there. No reservation, recorded decision or implementation is implied.
+
+## Evidence format for new MVP work
+
+Use the one-line tags in the new worksheet. Do not choose scope before the discovery checkpoint.
+Describe the lifecycle, interrupted work, equivalent-looking inputs, the reverse error, missing or
+conflicting information and who resolves it. Compare current/manual effort against the same outcome,
+including setup and maintenance, frequency, beneficiaries, who pays and a break-even threshold.
+Mark illustrative numbers as hypotheses. Record an observation that would reverse the decision.
+
+After discovery, use a single pivotal rule in BA.rules, with an identifier, provisional status
+and the AC that exposes it. The promise in BA.boundary and the alignment and observation lines in
+SA.challenge and QC.review must use the same identifier and AC. Give each tag its own line,
+starting with the bracketed tag and a space. Follow the metadata with a full, specific sentence
+(at least four words of substance). Keep other rules and narrative as needed. Do not assert MATCH
+without comparing the promised boundary against the visible language, available actions and actual
+behavior. Return a conflict. An SA PASS needs a concrete one-line reason with at least six distinct words.
+For independent MVPs see [the QC sequence](independent.md). On prepare-close, inspect
+knowledge_proposal in the local task record. Review the candidate and its source separately before
+promoting it into domain.json. It never changes the shared file or grants customer approval.

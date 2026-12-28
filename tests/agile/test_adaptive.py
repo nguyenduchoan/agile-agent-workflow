@@ -182,3 +182,47 @@ class AdaptiveTest(WorkflowCase):
         result = json.loads(self.cli(*self.start_args(), "--rule", "R1").stdout)
         self.assertEqual(result["rules"]["R1"], workflow.digest(entry))
         self.assertEqual((self.root / path).read_text(), "{}")
+
+    def test_adversarial_routing_and_declared_impact(self):
+        policy = workflow.Policy(self.policy, "test")
+        for name, title, scopes, *expected in json.loads(
+                (ROOT / "benchmarks/v25/routes.json").read_text(encoding="utf-8")):
+            with self.subTest(case=name):
+                plan = workflow.classify(title, scopes, policy)
+                self.assertEqual([plan[k] for k in ("route", "mode", "discovery")], expected)
+        for impact, mode in (("unknown", "STANDARD"), ("money", "STRICT"), ("privacy", "STRICT"),
+                             ("integrity", "STRICT"), ("access", "STRICT"), ("irreversible", "STRICT")):
+            result = json.loads(self.cli("route", "--mode", "light", "--intent", "trivial", "--impact", impact,
+                                         "--scope", "a.py", "--title", "Typo").stdout)
+            self.assertEqual(result["mode"], mode)
+        args = [*self.start_args(), "--kind", "fix", "--impact", "privacy", "--mode", "light"]
+        record = json.loads(self.cli(*args).stdout)
+        self.assertEqual(record["mode"], "STRICT")
+        self.assertEqual(record["plan"]["impacts"], ["privacy"])
+        self.assertEqual(record["plan"]["roles"], ["SA", "DEV", "QC"])
+
+    def test_consequences_override_light_and_cosmetic_intent(self):
+        policy = workflow.Policy(self.policy, "test")
+        for title, path in [("Fix typo", "src/payment.py"), ("Fix card charged twice", "src/a.py"),
+                            ("Sửa lỗi xem đơn của người khác", "docs/info.md")]:
+            result = workflow.classify(title, [path], policy, "trivial", "LIGHT", impacts=["limited"])
+            self.assertEqual(result["route"], "STRICT")
+
+    def test_new_consequence_raises_floor_and_invalidates_pass_without_path_change(self):
+        out = json.loads(self.cli(*self.start_args(), "--kind", "fix").stdout)
+        work = Path(out["path"])
+        self.ready(work)
+        cmd = ["extend", "--id", "t1", "--owner", "agent-a"]
+        self.cli(*cmd, cwd=work, ok=False)
+        for impact, mode in (("unknown", "STANDARD"), ("irreversible", "STRICT"), ("limited", "STRICT")):
+            updated = json.loads(self.cli(*cmd, "--impact", impact, cwd=work).stdout)
+            self.assertEqual(updated["mode"], mode)
+            self.assertEqual(updated["checks"], {})
+            self.assertIn("unknown", updated["plan"]["impacts"])
+        self.assertEqual(updated["plan"]["roles"], ["SA", "DEV", "QC"])
+
+    def test_local_presentation_variants_do_not_inherit_unrelated_route(self):
+        policy = workflow.Policy(self.policy, "test")
+        for title in ["Sửa lỗi hiển thị khác màu", "Sửa lỗi nhãn số hóa", "Fix spelling in the digitize button"]:
+            self.assertEqual(workflow.classify(title, ["view.css"], policy)["mode"], "LIGHT")
+        self.assertEqual(workflow.classify("Fix a bug", ["view.css"], policy)["mode"], "STANDARD")

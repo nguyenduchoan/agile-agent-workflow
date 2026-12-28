@@ -1,4 +1,5 @@
 """Check loopback serving and local assets without making browser claims."""
+import argparse
 from functools import partial
 from html.parser import HTMLParser
 from http.server import HTTPServer, SimpleHTTPRequestHandler
@@ -7,7 +8,7 @@ import re
 from threading import Thread
 from urllib.request import build_opener, ProxyHandler
 
-root = Path(__file__).resolve().parent / "trials/mvp/app"
+HERE = Path(__file__).resolve().parent
 
 
 class Page(HTMLParser):
@@ -32,13 +33,18 @@ class QuietServer(SimpleHTTPRequestHandler):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", choices=("2.4", "2.5"), default="2.4")
+    current = parser.parse_args().version == "2.5"
+    root = HERE / ("v25/mvp/app/public" if current else "trials/mvp/app")
+    selector = "byId" if current else "el"
     page = Page()
     page.feed((root / "index.html").read_text(encoding="utf-8"))
     for file in root.iterdir():
         if file.suffix == ".mjs":
             code = file.read_text(encoding="utf-8")
             page.paths.update(re.findall(r"""from ['"]\./([^'"]+)['"]""", code))
-            missing = set(re.findall(r"""\bel\(['"]([\w-]+)['"]\)""", code)) - page.ids
+            missing = set(re.findall(r"\b" + selector + r"""\(['"]([\w-]+)['"]\)""", code)) - page.ids
             if missing:
                 raise ValueError(f"Missing elements in page: {missing}")
         if file.suffix == ".css":

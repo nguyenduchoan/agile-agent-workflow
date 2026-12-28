@@ -1,5 +1,12 @@
 # Changelog
 
+## Agile Agent Workflow 2.5.0 - Unreleased
+
+- Route by consequence, sensitive paths and declared impacts, retaining one-Dev local fixes.
+- Check lifecycle, economic assumptions, SA dissent and rule consistency through observable QC evidence.
+- Seal independent MVP QC plans before development and suggest reviewed knowledge without auto-approval.
+- Add adversarial routing, multi-domain blind trials and reproducible comparison with 2.4.
+
 ## Agile Agent Workflow 2.4.0 - Unreleased
 
 - Route by intent and risk, reuse domain decisions and support focused rule changes.

@@ -1,0 +1,8 @@
+test_duration (test_countdown.StopwatchTest.test_duration) ... ok
+test_first_minute_rollover (test_countdown.StopwatchTest.test_first_minute_rollover) ... ok
+test_start (test_countdown.StopwatchTest.test_start) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

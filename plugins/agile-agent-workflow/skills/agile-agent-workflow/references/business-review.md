@@ -100,3 +100,17 @@ Dev implements the reviewed outcome and the failure behavior, then tests them. Q
 SA's counterexample and records all its AC IDs, input and observed difference in `QC.business`.
 Also seek an independent case in `QC.review`. Cover every criterion in `QC.results` and retest
 after rework. Report limits honestly. A technical PASS cannot establish customer acceptance.
+
+## Pivotal rule check for new MVPs
+
+Follow the worksheet tags and [discovery evidence format](domain-discovery.md). During review, read
+the rule, product boundary and proposed actor-visible behavior side by side. State the strongest
+plausible objection, harm if ignored and a cheaper test with a decision threshold. Use MATCH only
+when the same rule and AC lead to the promised behavior including its exclusions. An unresolved
+CONFLICT or MISMATCH requires RETURN or BLOCK. For independent assignments, distinguish each author's
+prior position and what evidence changed it. Follow [independent review](independent.md) for QC timing.
+
+QC independently compares the words, controls and actual outcome after a restart or interruption
+against both the promise and the excluded claim. Record the observation even if a unit test passed.
+The helper detects broken references, explicit conflicts, missing evidence and stale reviews.
+A reviewer must still catch plausible prose that contradicts the product.

@@ -10,6 +10,7 @@ references/delivery.md
 references/discovery.md
 references/domain-discovery.md
 references/example.vi.md
+references/first-read.md
 references/independent.md
 references/integration.md
 references/lifecycle.md

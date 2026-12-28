@@ -4,7 +4,7 @@
 
 [Tiếng Việt](README.vi.md) · [Agent instructions](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [MIT license](LICENSE)
 
-**Public preview 2.4.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
+**Public preview 2.5.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
 
 Use `$agile-agent-workflow` in Codex or `/agile-agent-workflow` as a project skill in Claude Code.
 Reserve files, assign Git worktrees and verify changes with one or more coding agents.
@@ -13,7 +13,20 @@ No hosted coordination service or global configuration is required.
 
 [Install](#install-in-a-project) · [Upgrade](#upgrading-an-existing-project) · [After pulling](#after-pulling-a-project) · [First task](#first-task) · [Plugin preview](brand/README.md)
 
-## Adaptive delivery in 2.4
+## New in 2.5
+
+Consider the consequence before choosing LIGHT. Use `--impact unknown` when unsure or declare
+`money`, `privacy`, `access`, `integrity` or `irreversible` for high-impact work. Escalate with
+`extend` even if paths stay the same. A bounded regression still takes one Dev.
+
+For new MVPs, compare break-even costs, challenge the goal and trace a pivotal rule to a visible
+promise. For independent assignments [seal the QC plan](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/independent.md)
+before SA approval. Verify that promise and the planned counterexample against the delivered
+behavior. Review the local `knowledge_proposal` before promoting any shared domain rule.
+
+[Trial evidence and comparison with 2.4 in Vietnamese](benchmarks/v25/REPORT.vi.md)
+
+## Adaptive delivery
 
 Run `route --title TEXT --scope PATH` before assigning roles. For a narrow known defect
 use `start --kind fix` without a milestone, even on an MVP project. Dev reproduces the issue,
@@ -105,6 +118,7 @@ python3 "$helper" check --id slots --owner ba
    Flag material unknowns with `BLOCKER`. Run `python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA`.
 2. SA challenges assumptions, traces the actual code, compares designs and maps each AC to a check.
    Complete `SA.challenge` and, for sealed reads, `SA.comparison`.
+   For an independent MVP the coordinator must also export BA-only inputs and seal the QC plan with `qc-plan` before PASS.
    If the checks support it, run `python3 "$helper" business-review --id slots --owner sa --decision PASS --reason "The desk verifies one booking after a retry."`.
    Then run `python3 "$helper" handoff --id slots --from-owner sa --to-owner dev --to-role DEV`.
 3. Dev implements, maps ACs to files and tests, records `architecture` and a named `PASS` in `validation`.

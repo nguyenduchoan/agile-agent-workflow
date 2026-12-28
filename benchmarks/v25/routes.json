@@ -1,0 +1,22 @@
+[
+  ["money", "Sửa lỗi thanh toán bị trừ tiền hai lần", ["src/payment.py"], "STRICT", "STRICT", "none"],
+  ["privacy", "Sửa lỗi người A xem được hồ sơ riêng của người B", ["src/profile.py"], "STRICT", "STRICT", "none"],
+  ["tenant", "Sửa lỗi khách này thấy đơn hàng của khách khác", ["src/orders.py"], "STRICT", "STRICT", "none"],
+  ["digitisation", "Tôi muốn số hóa gia phả dòng họ", ["app"], "DISCOVERY", "STANDARD", "full"],
+  ["lending", "Tôi cần một hệ thống thư viện", ["web"], "DISCOVERY", "STANDARD", "full"],
+  ["rental", "Tôi muốn làm một trang web cho thuê dụng cụ", ["web"], "DISCOVERY", "STANDARD", "full"],
+  ["privacy-en", "Fix: users see another user's invoices", ["src/list.ts"], "STRICT", "STRICT", "none"],
+  ["accounts", "Fix typo in alert", ["billing/alert.ts"], "STRICT", "STRICT", "none"],
+  ["money-en", "Fix card charged twice", ["lib/submit.js"], "STRICT", "STRICT", "none"],
+  ["integrity", "Sửa lỗi ghi đè hồ sơ cũ", ["api/update.py"], "STRICT", "STRICT", "none"],
+  ["empty", "Sửa lỗi nhỏ", ["src/a.py"], "STANDARD", "STANDARD", "none"],
+  ["unknown", "Fix occasional error, impact unclear", ["src/a.py"], "STANDARD", "STANDARD", "none"],
+  ["typo", "Sửa lỗi chính tả trang giới thiệu", ["docs/about.md"], "DIRECT", "LIGHT", "none"],
+  ["clock", "Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.", ["src/countdown.py","src/test_countdown.py"], "LIGHT", "LIGHT", "none"],
+  ["layout", "Fix wrapping in product card", ["ui/card.css","ui/card.test.js"], "LIGHT", "LIGHT", "none"],
+  ["delta", "Thay đổi quy tắc hoàn tiền", ["api/orders.py"], "DELTA", "STRICT", "delta"],
+  ["finance-label", "Fix currency label alignment", ["view.css"], "LIGHT", "LIGHT", "none"],
+  ["integration", "Fix delivery integration", ["src/orders.py"], "STANDARD", "STANDARD", "none"],
+  ["school", "Digitize student attendance", ["service"], "DISCOVERY", "STANDARD", "full"],
+  ["transport", "Fix search result", ["ui/route.ts", "api/stops.ts"], "STANDARD", "STANDARD", "none"]
+]

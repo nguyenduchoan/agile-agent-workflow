@@ -1,0 +1,106 @@
+{
+  ".agents/skills/agile-agent-workflow/LICENSE": [
+    "100644",
+    "07e79ca1fb5f41e33cdadaa337aba6c5d11a4e35"
+  ],
+  ".agents/skills/agile-agent-workflow/SKILL.md": [
+    "100644",
+    "384f74606e387b4b8305d998ee02008b54d1f09c"
+  ],
+  ".agents/skills/agile-agent-workflow/agents/openai.yaml": [
+    "100644",
+    "6545ccd17327d9e0ededd1e0dbfd3cd67e5f3ea0"
+  ],
+  ".agents/skills/agile-agent-workflow/assets/logo.png": [
+    "100644",
+    "9196b8b58945f2b80fc09bfeaedc1c4b9fd5afde"
+  ],
+  ".agents/skills/agile-agent-workflow/assets/mark.svg": [
+    "100644",
+    "9593b76810f452ded4cecf6df3a00bd051c5f4a5"
+  ],
+  ".agents/skills/agile-agent-workflow/references/adaptive.md": [
+    "100644",
+    "7c3b4b33cb5f7c87c804df61b4d7b3670a1a1aee"
+  ],
+  ".agents/skills/agile-agent-workflow/references/business-review.md": [
+    "100644",
+    "fcda1f252a5c6f1a549ae11233eff5de7d180526"
+  ],
+  ".agents/skills/agile-agent-workflow/references/decisions.md": [
+    "100644",
+    "203de9075d94e8f63b20dac73f33e57b1743e78d"
+  ],
+  ".agents/skills/agile-agent-workflow/references/delivery.md": [
+    "100644",
+    "8551ed99d80ca4ff33bfa0d51b7b57d112c874b4"
+  ],
+  ".agents/skills/agile-agent-workflow/references/discovery.md": [
+    "100644",
+    "01df57c3104ec86af13b7c42fc4bce37162d49b4"
+  ],
+  ".agents/skills/agile-agent-workflow/references/domain-discovery.md": [
+    "100644",
+    "13979569fefbd60beeacdecf680be96ebdc64952"
+  ],
+  ".agents/skills/agile-agent-workflow/references/example.vi.md": [
+    "100644",
+    "8e6ef41983f6f16338c31911765bd5ea78193d44"
+  ],
+  ".agents/skills/agile-agent-workflow/references/first-read.md": [
+    "100644",
+    "fa6cb3ed71e4e7ff7b7ee591717237211d87906a"
+  ],
+  ".agents/skills/agile-agent-workflow/references/independent.md": [
+    "100644",
+    "c15b06f74688617f2c2b5538887ea84b187416d8"
+  ],
+  ".agents/skills/agile-agent-workflow/references/integration.md": [
+    "100644",
+    "905aa0d21a4ec50081322419e0b727b088d2d376"
+  ],
+  ".agents/skills/agile-agent-workflow/references/lifecycle.md": [
+    "100644",
+    "6f13b5d8dcb2d54897b0d599821398ff3b4ba114"
+  ],
+  ".agents/skills/agile-agent-workflow/references/multi-agent.md": [
+    "100644",
+    "1626b95ca3f2169f35863153f79ee7b27b277b9b"
+  ],
+  ".agents/skills/agile-agent-workflow/references/policy.md": [
+    "100644",
+    "aa3428568658568f3206f4cf8591d0a2dfeb9e2a"
+  ],
+  ".agents/skills/agile-agent-workflow/references/troubleshooting.md": [
+    "100644",
+    "9aaab23e2708d8d1ebb0db021cc3e9bbd717247b"
+  ],
+  ".agents/skills/agile-agent-workflow/scripts/init.py": [
+    "100755",
+    "06dcce9e60caa52e3fa6c249d67a5494aa99d6e7"
+  ],
+  ".agents/skills/agile-agent-workflow/scripts/workflow.py": [
+    "100755",
+    "dd17425f3f750a131eadd67983234c87a4424b89"
+  ],
+  ".agents/skills/agile-agent-workflow/skill-manifest.txt": [
+    "100644",
+    "b543b2c765d043e44253fdca20ea41aa63a6db15"
+  ],
+  ".agents/workflow-policy.json": [
+    "100644",
+    "b33d9b633bc3a74e6f78f91db29ffd355e77b95e"
+  ],
+  ".gitignore": [
+    "100644",
+    "9daab26b9b1b24330109a313097d748164bd9e01"
+  ],
+  "AGENTS.md": [
+    "100644",
+    "55cb740ed9064002463bc5c274783a296c2e58fd"
+  ],
+  "docs/agile/architecture/overview.md": [
+    "100644",
+    "fb03b1f4aa79b7ffbb6a69a49b2708873b550388"
+  ]
+}

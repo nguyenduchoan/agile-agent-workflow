@@ -43,6 +43,10 @@ Nếu chính yêu cầu cũ của Lan đến lại sau mất mạng, phải tr�
 
 ### BA.capabilities
 
+[coverage] Lễ tân kiểm tra ca từ mở lịch đến đối soát, dừng nhận khi hai nguồn khác nhau hoặc thiếu ca.
+[interruption] Khi mất phản hồi, tìm mã cũ trước khi lập yêu cầu mới.
+[inverse] Hai người đặt cùng giờ không thể nhận chung một mã, một khách gửi lại cũng không nên nhận hai mã.
+
 Tiệm cần công bố sức phục vụ và đối soát. Khách cần biết giờ có thể đặt, bằng chứng giữ chỗ và cách báo thay đổi.
 Nhân viên cần lịch làm thực tế. Lễ tân có thể nhận thay đổi qua điện thoại nếu ghi được vào cùng lịch.
 
@@ -57,6 +61,10 @@ Nhận yêu cầu rồi để lễ tân gọi xác nhận giúp thử nhu cầu 
 Chi phí xây thấp, dễ quay về điện thoại nhưng phụ thuộc ca trực và có nguy cơ khách vẫn chờ lâu.
 
 ### BA.signals
+
+[cost] Giả sử lễ tân mất 4 phút mỗi cuộc gọi, phải chuẩn bị 30 phút mỗi tuần.
+[value] Nếu còn 1 phút hỗ trợ mỗi lượt, 10 lượt mỗi tuần mới bù công chuẩn bị, chưa kể xây dựng.
+[switch] Đo tại quầy trong một tuần, nếu ít lượt hơn thì giữ điện thoại.
 
 Đo thời gian phản hồi và xem cách ghi lịch tại quầy. Nếu lịch rời rạc thì ưu tiên duyệt tay.
 Nếu khách bỏ đi khi phải đợi và tiệm quản lý được một nguồn duy nhất, tự chốt có lợi hơn.
@@ -113,6 +121,8 @@ giờ khác và xác nhận lại. Nếu mất phản hồi, khách kiểm tra l
 
 ### BA.rules
 
+[rule] R1 ASSUMED AC-1 Khách chỉ nhận mã sau khi quầy có lịch hẹn tương ứng.
+
 | Quy tắc | Điều kiện và hành động | Kết quả quan sát được |
 | --- | --- | --- |
 | R1 | Giờ còn trống khi lưu | Tạo một lịch đã xác nhận. Chỉ lễ tân có quyền xem danh sách chi tiết. |
@@ -145,6 +155,10 @@ và xử lý được một cuộc hẹn. Khi mất phản hồi, kiểm tra yê
 
 ### BA.boundary
 
+[promise] R1 AC-1 Màn xác nhận chỉ báo thành công khi lịch đã lưu.
+[limit] Khách không được hứa đổi ca qua màn hình đặt.
+[revisit] Xem lại nếu quầy không dùng lịch chung.
+
 Lần này bàn giao luồng đặt và kiểm tra lại. Việc mở ca do lễ tân làm trên lịch hiện hữu.
 Giả định này của bài tập phải được kiểm tra. Hủy qua điện thoại, chưa có quy tắc thu cọc.
 
@@ -156,6 +170,13 @@ Giả định này của bài tập phải được kiểm tra. Hủy qua điệ
 - [ ] AC-4 Khi đổi giờ nhưng dùng lại mã yêu cầu cũ, hệ thống từ chối và giữ nguyên lịch ban đầu.
 
 ### SA.challenge
+
+[claim] Việc giữ chỗ ngay có đáng công cập nhật không?
+[counter] Lễ tân vừa nhận hẹn điện thoại nhưng bảng giờ vẫn báo trống.
+[impact] Khách đi đến tiệm dù không còn thợ.
+[test] Dùng sổ quầy và gửi mã thủ công rồi đo công tiếp nhận.
+[decision] Nếu công gửi mã thấp hơn công đồng bộ thì hoãn tự động hóa.
+[alignment] R1 AC-1 MATCH Chỉ báo có hẹn khi quầy thấy lịch, nút chọn ca chưa xác nhận.
 
 Nếu khách chỉ muốn biết lịch trống, quy trình giữ chỗ có thể thừa. Thử cho lễ tân công bố
 các giờ trống trên một bảng và ghi nhận số lượt vẫn phải gọi lại để xác nhận. Nếu khách

@@ -1,0 +1,156 @@
+:root {
+  --ink: #193f35;
+  --green: #205443;
+  --muted: #57675f;
+  --line: #dadfd3;
+  --copper: #905725;
+  --paper: #fffef9;
+  --pale: #edf2e8;
+  --serif: Georgia, "Times New Roman", serif;
+  font: 16px/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f9f8f2;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, h4, p, ol { margin: 0 }
+[hidden] { display: none !important }
+h1, h2, h3, .steps strong { font: 500 2rem/1.16 var(--serif) }
+h1, .top, .bar, .bio, .pair, .actions, button { display: flex; align-items: center }
+h1 { gap: 12px; font-size: 1.85rem; font-weight: bold; letter-spacing: -.03em }
+h2 { font-size: clamp(1.85rem, 3.3vw, 2.45rem) }
+h3 { font-size: 1.7rem }
+h4 { margin: 20px 0 7px; font-size: .95rem }
+p, small { color: var(--muted) }
+small { display: block; font-size: .88rem; margin-top: 4px }
+button, input, select { font: inherit; border-radius: 10px }
+button, select { cursor: pointer }
+button {
+  justify-content: center; gap: 8px; flex-shrink: 0;
+  background: var(--green); color: white; border: 1px solid transparent;
+  padding: 11px 19px; font-size: .95rem; min-height: 44px; font-weight: 600;
+}
+button span { font-size: 1.25rem; line-height: 1 }
+button:hover { background: #123c30 }
+button.plain, button.outline { color: var(--green); background: transparent; padding: 9px 12px }
+button.outline { border-color: #9eb3a1 }
+button.plain:hover, button.outline:hover { background: #e3ebdc }
+:focus-visible { outline: 3px solid #b37a37; outline-offset: 3px }
+input, select {
+  display: block; width: 100%; min-width: 0; border: 1px solid #b8c3b6;
+  padding: 11px 12px; background: white; color: var(--ink); min-height: 47px;
+}
+label { display: block; margin: 18px 0 6px; font-weight: 600; font-size: .95rem }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; flex-shrink: 0 }
+.shell { max-width: 1180px; width: 90%; margin-inline: auto }
+header { border-bottom: 1px solid var(--line); background: var(--paper) }
+.top, .bar { justify-content: space-between; gap: 12px }
+.top { min-height: 80px }
+main { padding: clamp(20px, 3vw, 42px) 0 }
+.hero {
+  border-radius: 22px; overflow: hidden; padding: clamp(40px, 5vw, 72px);
+  background: #faf5e6 url("landscape.svg") right center / auto 100% no-repeat;
+  box-shadow: inset 0 0 0 1px #25452919;
+}
+.kicker {
+  color: var(--copper); display: flex; align-items: center; gap: 12px;
+  font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+}
+.kicker::after { content: ""; width: 40px; height: 1px; background: #bb9867 }
+.intro h2 { margin: 16px 0 18px; font-size: clamp(3rem, 5.85vw, 5rem); line-height: 1.02; letter-spacing: -.034em }
+.intro em { color: #386344 }
+.intro p { max-width: 350px; font-size: 1.1rem; color: #465847 }
+.intro button { margin-top: 26px; padding: 14px 22px; font-size: 1rem; box-shadow: 0 3px 6px #243d2a1a }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; margin: 38px 0; list-style: none }
+.steps li { display: flex; align-items: flex-start; gap: 16px; padding: 4px clamp(16px, 2.5vw, 36px) }
+.steps li + li { border-left: 1px solid var(--line) }
+.steps b { font: italic 1.54rem var(--serif); color: var(--copper) }
+.steps strong { font-size: 1.42rem }
+.steps p { margin-top: 7px; font-size: .93rem }
+.notice { display: flex; gap: 12px; color: #506155; padding: 18px 0 10px; border-top: 1px solid var(--line); font-size: .88rem }
+.notice svg { margin-top: 1px }
+.notice strong { color: var(--ink) }
+#desk { margin-bottom: 30px }
+.workspace { display: grid; grid-template-columns: minmax(285px, 30%) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 24px }
+.workspace aside, article, #fatal { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); overflow: hidden }
+.workspace aside { padding: 22px 20px }
+.workspace label { margin: 0 0 12px }
+.index { display: none }
+#people { margin: 16px -6px 0; padding: 6px; max-height: 56vh; overflow-y: auto }
+.member { display: block; min-width: 0; text-align: left; color: var(--ink); background: transparent; width: 100%; padding: 12px 16px; font-size: 1rem; font-weight: 400; overflow-wrap: anywhere }
+.member strong { font-weight: 600 }
+.member:hover, .member[aria-current] { background: var(--pale) }
+.member[aria-current] { box-shadow: inset 3px 0 0 var(--green) }
+.member small { margin-top: 1px }
+.bio {
+  padding: 32px; gap: 18px; background: #faf5e6 url("landscape.svg") right bottom / auto 100% no-repeat;
+  background-blend-mode: soft-light; border-bottom: 1px solid var(--line);
+}
+.profile { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.profile h2 { margin-top: 5px }
+.profile p:not(:empty) { margin-top: 4px }
+.avatar { color: #f9e6bd; font: 2.2rem var(--serif); background: var(--green); border-radius: 50%; width: 76px; height: 76px; display: grid; place-items: center; flex-shrink: 0; border: 4px double #faefd7 }
+.relations { padding: 24px 32px }
+.pair { gap: 6px; padding-right: 8px; border: 1px solid var(--line); border-radius: 12px; margin-top: 8px }
+.pair .member { flex: 1; position: relative; padding-right: 36px }
+.pair .member::after { content: "›"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--green) }
+button.remove { color: #994333 }
+button.remove:hover { background: #f9eae4 }
+.missing { background: #f7f8f3; padding: 12px 16px; border-radius: 10px }
+.tip { margin-top: 24px; font-size: .88rem }
+#status { background: var(--ink); color: white; padding: 12px 20px; position: fixed; bottom: 16px; border-radius: 12px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 90vw; box-shadow: 0 4px 16px #123a2c22; pointer-events: none }
+dialog, #fatal { padding: 32px; color: var(--ink); background: var(--paper) }
+dialog { width: min(480px, 94%); border: none; box-shadow: 0 18px 110px #152c2560; border-radius: 18px; overflow-wrap: anywhere }
+dialog::backdrop { background: #132a24a3 }
+dialog h2 { margin-top: 10px; font-size: 2rem }
+dialog p { margin-top: 12px }
+#fields p { margin-top: 0 }
+#help p strong { color: var(--ink) }
+.actions { justify-content: flex-end; margin-top: 28px; gap: 14px }
+#error { padding: 12px; border-radius: 8px; color: #8b3824; background: #fff0e7 }
+#fatal p, #fatal button { margin: 15px 0 }
+@media (max-width: 1250px) {
+  .hero { background-size: 73% auto; background-position: right bottom }
+}
+@media (max-width: 1020px) {
+  .hero { background-size: 70% auto; padding: 38px }
+  .intro p { max-width: 310px; font-size: 1rem }
+  .steps li { gap: 10px }
+  .workspace { gap: 14px; grid-template-columns: 275px minmax(0,1fr) }
+  .bio, .relations { padding: 20px }
+}
+@media (max-width: 840px) {
+  .shell { width: 93% }
+  .hero { background-size: 78% auto }
+  .intro p { max-width: 260px }
+  .steps { margin: 26px 0 }
+  .steps b { display: none }
+  .steps li { padding-inline: 12px }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 18px }
+  .workspace aside { padding: 0; border: 0; background: transparent; overflow: visible }
+  .index { display: block }
+  .index label, .directory { display: none }
+}
+@media (max-width: 660px) {
+  .shell { width: 91% }
+  .top { min-height: 66px }
+  h1 { font-size: 1.42rem; gap: 7px }
+  h1 img { width: 34px; height: 34px }
+  #guide { padding-inline: 0; font-size: .88rem; gap: 6px }
+  .hero { padding: 28px 22px 48vw; background-size: 100% auto }
+  .intro h2 { font-size: clamp(2.7rem,10vw,3.4rem); margin: 10px 0 12px }
+  .intro p { max-width: 100% }
+  .intro button { margin-top: 18px; padding: 12px 14px; font-size: .93rem }
+  #start { display: flex; flex-direction: column }
+  .steps { display: none }
+  .notice { margin-top: 18px; padding-top: 14px; gap: 8px; font-size: .84rem }
+  .bio, .relations { padding: 18px 15px }
+  .bio { gap: 8px }
+  .avatar { width: 46px; height: 46px; font-size: 1.4rem }
+  .profile h2 { font-size: 1.6rem }
+  #desk h2 { font-size: 1.6rem }
+  #create, #edit, #link { padding: 9px; font-size: .87rem; gap: 5px }
+  #counts { font-size: .8rem }
+  #desk .bar { gap: 4px }
+  h3 { font-size: 1.45rem }
+  dialog { padding: 24px 20px }
+}

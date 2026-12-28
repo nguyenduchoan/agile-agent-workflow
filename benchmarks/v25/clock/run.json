@@ -1,0 +1,100 @@
+{
+  "id": "fix01",
+  "title": "Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.",
+  "owner": "dev",
+  "branch": "fix/fix01",
+  "target": "refs/heads/main",
+  "status": "done",
+  "scope": [
+    "src/countdown.py",
+    "src/test_countdown.py"
+  ],
+  "depends_on": [],
+  "validation": "python3 -B -m unittest discover -s src -v PASS",
+  "architecture": "unchanged: Giữ cách hiển thị MM:SS và quy tắc từ chối thời lượng âm.",
+  "mode": "LIGHT",
+  "base": "main",
+  "base_oid": "6a792b23985effa88cac0ce97f4391c21e98b11e",
+  "created_at": "2026-12-28T02:22:12Z",
+  "checks": {
+    "DEV": {
+      "result": "PASS",
+      "source": "f41cde37892ab752bf52c801311d1f5e16b1469f0741cc3a64ea8c9f9805c2d0",
+      "owner": "dev",
+      "scope": [
+        "src/countdown.py",
+        "src/test_countdown.py"
+      ],
+      "validation": "python3 -B -m unittest discover -s src -v PASS",
+      "at": "2026-12-28T02:22:54Z",
+      "outcomes": {
+        "browser": "NOT_RUN",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      },
+      "method": "command"
+    }
+  },
+  "plan": {
+    "intent": "fix",
+    "route": "LIGHT",
+    "mode": "LIGHT",
+    "discovery": "none",
+    "roles": [
+      "DEV"
+    ],
+    "milestone": null,
+    "reasons": [],
+    "impacts": []
+  },
+  "required_outcomes": [],
+  "events": [
+    {
+      "at": "2026-12-28T02:22:12Z",
+      "event": "start",
+      "owner": "dev"
+    },
+    {
+      "at": "2026-12-28T02:22:48Z",
+      "event": "verify",
+      "role": "DEV",
+      "owner": "dev",
+      "result": "PASS",
+      "source": "f41cde37892ab752bf52c801311d1f5e16b1469f0741cc3a64ea8c9f9805c2d0"
+    },
+    {
+      "at": "2026-12-28T02:22:54Z",
+      "event": "verify",
+      "role": "DEV",
+      "owner": "dev",
+      "result": "PASS",
+      "source": "f41cde37892ab752bf52c801311d1f5e16b1469f0741cc3a64ea8c9f9805c2d0"
+    },
+    {
+      "at": "2026-12-28T02:22:54Z",
+      "event": "prepare-close",
+      "owner": "dev"
+    },
+    {
+      "at": "2026-12-28T02:24:25Z",
+      "event": "close",
+      "owner": "dev",
+      "integration": "ancestry"
+    }
+  ],
+  "prepared_source": "f41cde37892ab752bf52c801311d1f5e16b1469f0741cc3a64ea8c9f9805c2d0",
+  "outcomes": {
+    "technical": "PASS",
+    "browser": "NOT_RUN",
+    "usability": "NOT_RUN",
+    "value": "NOT_VALIDATED",
+    "approval": "PENDING"
+  },
+  "prepared_mode": "LIGHT",
+  "prepared_at": "2026-12-28T02:22:54Z",
+  "head": "7be825afbf618ad095de5f4df76d622c337a3e11",
+  "integrated_at": "7be825afbf618ad095de5f4df76d622c337a3e11",
+  "integration": "ancestry",
+  "closed_at": "2026-12-28T02:24:25Z"
+}

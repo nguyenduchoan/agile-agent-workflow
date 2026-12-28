@@ -54,7 +54,7 @@ class DeliveryTest(WorkflowCase):
             "QC.readiness": "Alert and recovery exercise on synthetic records showed identical counts.",
             "DEV.changes": "src/a.py covers AC-1 AC-2 AC-3 AC-4 using the slot fixture.",
             "QC.business": "AC-3 lost reply replayed. Desk shows one row with the original code.",
-            "QC.review": "Tested a second device. The original reservation stayed visible to staff.",
+            "QC.review": "[observed] R1 AC-1 MATCH Tested a second device. The original reservation stayed visible to staff.",
             "QC.results": "- AC-1 PASS created one row\n- AC-2 PASS conflict hid customer data\n"
                           "- AC-3 PASS same identifier\n- AC-4 PASS changed time rejected",
         })
@@ -518,3 +518,127 @@ class DeliveryTest(WorkflowCase):
         self.cli("verify", "--id", "t1", "--owner", "qc", "--result", "PASS", cwd=self.work, ok=False)
         self.write(self.work, "src/a.py", "A = 2\n")
         self.prepare()
+
+    def test_weak_review_hidden_tags_and_rule_disagreement(self):
+        self.begin()
+        self.fill_discovery()
+        good = self.body()
+        self.replace("[inverse]", "<!-- [inverse] -->")
+        self.assertIn("inverse", self.discover(ok=False))
+        self.set_body(self.work, good)
+        self.discover()
+        complete = example() + "\n## DEV · MVP" + self.body().split("## DEV · MVP")[1].split("### SA.challenge")[0]
+        self.set_body(self.work, complete)
+        self.replace("[promise] R1", "[promise] R2")
+        self.assertIn("BA.boundary", self.route("SA", ok=False))
+        self.set_body(self.work, complete)
+        self.route("SA")
+        good = self.body()
+        challenge = workflow.delivery_sections(good)["SA.challenge"]
+        for bad in ("Tôi đồng ý với phương án của BA.", challenge.replace("MATCH", "CONFLICT"),
+                    challenge.replace("[counter]", "[impact]"), challenge.replace("R1 AC-1", "R1 AC-4")):
+            self.set_body(self.work, good.replace(challenge, bad))
+            self.assertIn("SA.challenge", self.decision(ok=False))
+        self.set_body(self.work, good)
+        self.decision(reason="Đề xuất hợp lý.", ok=False)
+        self.decision()
+        self.route("DEV")
+        self.fill("DEV")
+        self.route("QC")
+        self.fill("QC")
+        self.replace("[observed] R1 AC-1 MATCH", "[observed] R1 AC-1 CONFLICT")
+        self.assertIn("QC.review", self.prepare(ok=False).stderr)
+        self.replace("CONFLICT", "MATCH")
+        draft = json.loads(self.prepare().stdout)["knowledge_proposal"]
+        self.assertEqual(draft["state"], "PENDING_REVIEW")
+        self.assertEqual(draft["entries"]["R1"]["status"], "ASSUMED")
+        self.assertIn("AC-1", draft["entries"]["R1"]["source"])
+        self.assertFalse((self.work / "docs/agile/architecture/domain.json").exists())
+
+    def test_independent_plan_is_early_bound_and_must_be_replayed(self):
+        receipts = []
+        for role, owner in (("BA", "agent-a"), ("SA", "sa")):
+            directory = self.base / role
+            self.write(directory, "first.md", role + " independent read")
+            self.cli("seal", "--directory", str(directory), "--role", role, "--owner", owner,
+                     "--brief", workflow.delivery_sections(example())["BA.brief"])
+            receipts += ["--" + role.lower() + "-note", directory / "receipt.json"]
+        self.begin("MVP", *receipts)
+        self.fill("BA")
+        self.route("SA", owner="sa")
+        cmd = ["qc-plan", "--id", "t1", "--owner", "sa"]
+        exported = json.loads(self.cli(*cmd, "--export", cwd=self.work).stdout)
+        self.assertEqual(set(exported), {"BA.brief", "BA.scope", "BA.rules", "BA.boundary", "BA.criteria"})
+        plan = self.base / "cases.md"
+        text = ("[positive] AC-1 One booking opens on screen\n[negative] AC-2 Two users race the same slot\n"
+                "[oracle] Exactly one customer sees a receipt\n")
+        plan.write_text(text.replace("AC-2", "AC-99"))
+        cmd.extend(("--file", plan, "--author"))
+        self.cli(*cmd, "qc", cwd=self.work, ok=False)
+        plan.write_text(text)
+        self.cli(*cmd, "sa", cwd=self.work, ok=False)
+        self.write(self.work, "src/a.py", "premature code")
+        self.cli(*cmd, "qc", cwd=self.work, ok=False)
+        self.git("restore", "src/a.py", cwd=self.work)
+        comparison = ("[shared] Both discuss appointment availability now\n[ba] Prioritise confirmed appointment codes\n"
+                      "[sa] Consider delay at the desk\n[gap] Opening changes were not priced\n"
+                      "[change] Monitor missed calls before automating")
+        tail = "\n## DEV · MVP" + self.body().split("## DEV · MVP")[1].split("### SA.challenge")[0]
+        self.set_body(self.work, example() + tail + "\n### SA.comparison\n" + comparison + "\n")
+        self.assertIn("qc-plan", self.decision(ok=False))
+        result = json.loads(self.cli(*cmd, "qc", cwd=self.work).stdout)
+        self.assertEqual(result["negative"], "AC-2")
+        self.cli(*cmd, "qc", cwd=self.work, ok=False)
+        self.replace(comparison, "Hai bên đã trao đổi và đi đến thống nhất.")
+        self.assertIn("SA.comparison", self.decision(ok=False))
+        self.replace("Hai bên đã trao đổi và đi đến thống nhất.", comparison)
+        self.decision()
+        self.route("DEV", owner="qc", ok=False)
+        self.route("DEV", owner="dev")
+        self.fill("DEV")
+        self.route("QC", owner="qc")
+        self.fill("QC")
+        self.assertIn("pretest", self.prepare(ok=False).stderr)
+        self.replace("[observed]", "[pretest] AC-3 Only one confirmation appeared\n[observed]")
+        self.prepare(ok=False)
+        self.replace("[pretest] AC-3", "[pretest] AC-2")
+        self.prepare()
+
+    def test_in_flight_24_mvp_has_no_retroactive_format_requirements(self):
+        self.begin()
+        legacy = self.registry()
+        legacy["tasks"]["t1"].pop("quality_version")
+        (self.root / ".git/agent-workflow/registry.json").write_text(json.dumps(legacy))
+        self.fill_discovery()
+        for tag in ("[coverage]", "[value]"):
+            self.replace(tag, "Evidence")
+        self.discover()
+        values = workflow.delivery_sections(example())
+        for key, old in workflow.delivery_sections(self.body()).items():
+            if key in values and key not in workflow.DISCOVERY:
+                self.replace(old, values[key].replace("[rule]", "Rule").replace("[claim]", "Claim"))
+        self.route("SA")
+        self.decision()
+        self.route("DEV")
+        self.fill("DEV")
+        self.route("QC")
+        self.fill("QC")
+        self.replace("[observed]", "Observed")
+        self.assertNotIn("knowledge_proposal", json.loads(self.prepare().stdout))
+
+    def test_rule_proposal_cannot_approve_or_replace_confirmed_knowledge(self):
+        sections = workflow.delivery_sections(example())
+        record = {"id": "pilot", "business_review": {"digest": "reviewed"}}
+        old = {"R1": {"statement": "Use the current book", "status": "CONFIRMED",
+                      "source": "desk owner", "revisit": "opening hours change"}}
+        before = workflow.digest(old)
+        for tag in ("ASSUMED", "INFERRED", "UNKNOWN"):
+            rule = sections["BA.rules"].replace("ASSUMED", tag)
+            draft = workflow.knowledge_candidate(record, dict(sections, **{"BA.rules": rule}), old)
+            self.assertEqual(draft["entries"]["R1"]["status"], tag)
+            self.assertEqual(draft["action"], "REVIEW_EXISTING")
+            self.assertEqual(draft["previous"], workflow.digest(old["R1"]))
+            self.assertEqual(workflow.digest(old), before)
+        sections["BA.rules"] = sections["BA.rules"].replace("ASSUMED", "CONFIRMED")
+        with self.assertRaisesRegex(ValueError, "BA.rules"):
+            workflow.knowledge_candidate(record, sections, old)

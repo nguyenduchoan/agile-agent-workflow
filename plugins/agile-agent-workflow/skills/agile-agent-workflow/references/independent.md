@@ -27,3 +27,22 @@ Use `seal --role BA --owner ba --brief TEXT --directory DIR` and the SA equivale
 directories containing first.md. Pass `--ba-note DIR1/receipt.json --sa-note DIR2/receipt.json`
 to start with --milestone MVP in a neutral checkout. The coordinator runs start, then grants
 each author only their authorized inputs. Archive both notes, receipts and assignment instructions.
+
+## Independent QC in 2.5
+
+Use [the first-read instructions](first-read.md) for each separate first pass. After BA hands
+off, the coordinator runs the following in the task worktree. Keep QC in a separate directory.
+Share only the exported brief, scope, rules, boundary and criteria. Keep SA's analysis and all
+implementation files out of this step. Have QC write one line per tag in plan.md with
+`[positive] AC-n` and `[negative] AC-n` followed by a concrete input and expected result,
+plus `[oracle]` explaining how to distinguish a false success. Use one AC per case.
+
+```sh
+python3 .agents/skills/agile-agent-workflow/scripts/workflow.py qc-plan --id mvp --owner sa --export > "$QC/input.json"
+python3 .agents/skills/agile-agent-workflow/scripts/workflow.py qc-plan --id mvp --owner sa --author qc --file "$QC/plan.md"
+```
+
+Seal before SA PASS. Keep the plan outside the worktree, pin its digest and return the same QC
+author to execute it after Dev. Require a new revision if the BA evidence changed. Record any
+prior exposure on rework. Replanning after implementation is not a fresh blind trial.
+An independent MVP requires four distinct owners. Do not use receipts to simulate independence.

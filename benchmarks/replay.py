@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Verify archived snapshots and exercise the current gates in disposable repositories.
+"""Verify 2.4 and 2.5 snapshots and exercise the matching gates in disposable repositories.
 
 No agent is called. All replay commands are fixed here, never extracted from a report.
 """
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -43,9 +44,10 @@ def verify_archive(folder, record, files):
     print(folder.name, "verified archived source", revision, flush=True)
 
 
-def replay(folder, root):
+def replay(folder, root, probe=None):
     record = load(folder / "run.json")
     mvp = folder.name == "mvp"
+    current = folder.parent.name == "v25"
     task = record["id"]
     env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                GIT_TERMINAL_PROMPT="0", PYTHONDONTWRITEBYTECODE="1")
@@ -56,10 +58,18 @@ def replay(folder, root):
         result = subprocess.run(cmd, cwd=cwd, env=env, text=True, capture_output=True)
         if (result.returncode == 0) != ok:
             raise RuntimeError(f"Unexpected exit {result.returncode} for {cmd}\n{result.stderr}\n{result.stdout}")
-        return result.stdout
+        return result.stdout if ok else result.stdout + result.stderr
+
+    helper = SCRIPTS / "workflow.py"
+    if not current:
+        # A historical assignment must start with its original worksheet schema.
+        # Never relax the current gates or alter the archived answers to pass new ones.
+        base = "7465f70970ef8f79e2f4d97a5b230bce79f31400"
+        original = run("git", "show", base + ":" + helper.relative_to(HERE.parent).as_posix(), cwd=HERE)
+        helper = root / ".git/legacy-workflow.py"
 
     def cli(*args, cwd=root):
-        return json.loads(run(sys.executable, "-B", SCRIPTS / "workflow.py", *args, cwd=cwd))
+        return json.loads(run(sys.executable, "-B", helper, *args, cwd=cwd))
 
     run("git", "init", "-q", "-b", "main")
     run("git", "config", "user.name", "Benchmark")
@@ -79,10 +89,25 @@ def replay(folder, root):
         args.extend(("--kind", "fix", "--owner", "dev"))
         files = {p: folder / "change" / p for p in record["scope"]}
         shutil.copytree(folder / "original/src", root / "src")
-        run(sys.executable, "-B", "check.py", cwd=folder)
+        if current:
+            for line in (folder / "qc/qc-before.sha256").read_text().splitlines():
+                fingerprint, name = line.split()
+                validate(name in {"plan.md", "check_clock.py", "baseline.txt"}, "clock QC file")
+                validate(hashlib.sha256((folder / "qc" / name).read_bytes()).hexdigest() == fingerprint, name)
+            for stage, passed in (("original", False), ("change", True)):
+                observed = run(sys.executable, "-B", "qc/check_clock.py", stage + "/src", cwd=folder, ok=passed)
+                expected = folder / "qc" / ("after.txt" if passed else "baseline.txt")
+                validate(observed.split("sha256=", 1)[1] == expected.read_text().split("sha256=", 1)[1].rsplit("exit=", 1)[0],
+                         "QC source and observations")
+            seal_time = (folder / "qc/clock-seal").read_text().strip()
+            validate(seal_time < record["created_at"], "clock plan precedes start")
+        else:
+            run(sys.executable, "-B", "check.py", cwd=folder)
     verify_archive(folder, record, files)
     run("git", "add", "-A")
     run("git", "commit", "-qm", "Trial baseline")
+    if not current:
+        helper.write_text(original, encoding="utf-8")
     result = cli(*args)
     validate(result["plan"]["route"] == record["plan"]["route"], "route")
     work = Path(result["path"])
@@ -115,7 +140,35 @@ def replay(folder, root):
         cli("domain-discovery", "--id", task, "--owner", "ba", cwd=work)
         write(answers("proposal"))
         transfer("ba", "sa")
+        if current:
+            plan = ["qc-plan", "--id", task, "--owner", "sa"]
+            validate(cli(*plan, "--export", cwd=work) == load(folder / "qc/input.json"), "QC inputs")
+            sealed = cli(*plan, "--author", "qc", "--file", folder / "qc/plan.md", cwd=work)
+            validate(all(record["qc_plan"][key] == sealed[key] for key in ("ba", "sha256", "negative", "owner")),
+                     "QC plan digest")
+            sequence = [e["event"] for e in record["events"]]
+            validate(sequence.index("qc-plan") < sequence.index("business-review") < sequence.index("verify"),
+                     "QC planning order")
         write(answers("review"))
+        if probe:
+            reason = record["business_review"]["reason"]
+            if probe == "agreement":
+                write({"SA.challenge": "Tôi đồng ý với phương án của BA.",
+                       "SA.comparison": "Hai bên đã trao đổi và đi đến thống nhất."})
+                reason = "Đề xuất hợp lý."
+            elif probe == "comparison":
+                write({"SA.comparison": "Hai bên đã trao đổi và đi đến thống nhất."})
+            elif probe == "contradiction":
+                write({"SA.challenge": answers("review")["SA.challenge"].replace(" MATCH ", " CONFLICT ")
+                       + "\nCONFLICT – Giao diện hứa thực hiện việc đã loại khỏi phạm vi."})
+            result = run(sys.executable, "-B", helper, "business-review", "--id", task, "--owner", "sa",
+                         "--decision", "PASS", "--reason", reason, cwd=work, ok=not current)
+            if current:
+                validate("SA." in result, "specific review rejection")
+            else:
+                transfer("sa", "dev")
+            print(probe, "rejected by SA gate" if current else "reached DEV", flush=True)
+            return
         cli("business-review", "--id", task, "--owner", "sa", "--decision", "PASS",
             "--reason", record["business_review"]["reason"], cwd=work)
         transfer("sa", "dev")
@@ -123,7 +176,7 @@ def replay(folder, root):
             (work / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, work / name)
         write(answers("development"), architecture="updated: trial architecture")
-        suite = [sys.executable, "-B", "app/tests/verify.py"]
+        suite = ["node", "--test", "app/test.mjs", "app/view.test.mjs"] if current else [sys.executable, "-B", "app/tests/verify.py"]
         check("dev", *suite)
         transfer("dev", "qc")
         meta, body = wf.parse_task(wf.read_text(doc))
@@ -131,8 +184,11 @@ def replay(folder, root):
         write(answers("qc"), status="review")
         harness = work / ".local/agent-runs/qc"
         shutil.copytree(folder / "qc-scripts", harness)
-        (harness / "runtime").mkdir()
-        check("qc", sys.executable, "-B", harness / "check.py")
+        if current:
+            check("qc", "node", harness / "plan.mjs")
+        else:
+            (harness / "runtime").mkdir()
+            check("qc", sys.executable, "-B", harness / "check.py")
         owner = "qc"
     else:
         tests = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "src"]
@@ -155,6 +211,11 @@ def replay(folder, root):
         entry = cli("status", "--all")["tasks"][task]
         validate(entry["reviewed"] == record["reviewed"], "BA, SA and Dev evidence")
         validate(entry["business_review"]["digest"] == record["business_review"]["digest"], "SA decision")
+        if current:
+            validate(entry["knowledge_proposal"] == load(folder / "knowledge-proposal.json"), "knowledge proposal")
+            validate(not cli("knowledge"), "no implicit knowledge writes")
+            print(folder.name, "replay PASS", prepared["prepared_mode"], closed["status"], flush=True)
+            return
         # Only after closure, demonstrate reusing a rule in a separate task without
         # importing the trial outputs into any agent or changing the delivery snapshot.
         source = folder / "post-trial/domain.json"
@@ -178,7 +239,10 @@ def replay(folder, root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=("clock", "mvp"))
-    choice = parser.parse_args().only
+    parser.add_argument("--version", choices=("2.4", "2.5"), default="2.5")
+    parser.add_argument("--probe", choices=("agreement", "comparison", "contradiction"))
+    args = parser.parse_args()
+    choice = "mvp" if args.probe else args.only
     for scenario in ([choice] if choice else ["clock", "mvp"]):
         with tempfile.TemporaryDirectory(prefix="adaptive-replay-") as temp:
-            replay(HERE / "trials" / scenario, Path(temp))
+            replay(HERE / ("trials" if args.version == "2.4" else "v25") / scenario, Path(temp), args.probe)

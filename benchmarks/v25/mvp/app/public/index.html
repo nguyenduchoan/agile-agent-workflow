@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Sổ gia phả</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="mark.svg">
+  <script type="module" src="main.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <h1><img src="mark.svg" width="44" height="44" alt=""> Sổ gia phả</h1>
+      <button id="guide" class="plain">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>
+        Hướng dẫn
+      </button>
+    </div>
+  </header>
+  <main class="shell">
+    <noscript>Cần bật JavaScript để mở sổ gia phả.</noscript>
+    <section id="fatal" role="alert" hidden>
+      <h2>Không mở được sổ</h2>
+      <p id="fatalMessage"></p>
+      <button id="retry">Thử mở lại</button>
+    </section>
+    <section id="start" hidden>
+      <div class="hero">
+        <div class="intro">
+          <div class="kicker">Trang đầu tiên</div>
+          <h2>Bắt đầu từ<br><em>một người</em></h2>
+          <p>Ghi một cái tên, nối cha mẹ với con và lần theo từng nhánh gia đình.</p>
+          <button id="first"><span aria-hidden="true">＋</span> Thêm người đầu tiên</button>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b>01</b><div><strong>Ghi hồ sơ</strong><p>Thêm dấu hiệu riêng để phân biệt những người trùng tên.</p></div></li>
+        <li><b>02</b><div><strong>Nối quan hệ</strong><p>Chọn đúng mã cha/mẹ và con. Chưa rõ thì cứ để ngỏ.</p></div></li>
+        <li><b>03</b><div><strong>Lần theo từng đời</strong><p>Chọn tên một người để xem cha mẹ và con đã ghi nhận.</p></div></li>
+      </ol>
+    </section>
+    <section id="desk" hidden>
+      <div class="bar">
+        <div><h2>Thành viên</h2><small id="counts"></small></div>
+        <button id="create"><span aria-hidden="true">＋</span> Thêm người</button>
+      </div>
+      <div class="workspace">
+        <aside>
+          <div class="index">
+            <label for="lookup" class="kicker">Tra cứu</label>
+            <select id="lookup"></select>
+          </div>
+          <div class="directory">
+            <label for="filter" class="kicker">Tra cứu</label>
+            <input type="search" id="filter" placeholder="Tìm tên, mã hoặc dấu hiệu">
+            <div id="people"></div>
+          </div>
+        </aside>
+        <article>
+          <div class="bio">
+            <div class="avatar" id="initial" aria-hidden="true"></div>
+            <div class="profile">
+              <div class="kicker" id="code"></div>
+              <h2 id="name" tabindex="-1"></h2>
+              <p id="hint"></p>
+            </div>
+            <button class="plain" id="edit">Sửa tên</button>
+          </div>
+          <div class="relations">
+            <div class="bar">
+              <h3>Quan hệ</h3>
+              <button id="link" class="outline">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7l-2.9 3M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2.9-3"/></svg>
+                Nối quan hệ
+              </button>
+            </div>
+            <h4>Cha/mẹ</h4>
+            <div id="parents"></div>
+            <h4>Con</h4>
+            <div id="children"></div>
+            <p class="tip">Chọn một người để xem tiếp các quan hệ của họ.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <aside class="notice">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8.5 12l2.3 2.3 4.7-5"/></svg>
+      <div><strong>Bản thử cục bộ</strong> · Chỉ dùng dữ liệu giả và mở một thẻ trình duyệt. Xóa dữ liệu trang có thể làm mất sổ. Bạn tự đối chiếu thông tin với nguồn.</div>
+    </aside>
+    <div role="status" id="status" hidden></div>
+  </main>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Cách dùng sổ</h2>
+    <p><strong>Ghi từng người.</strong> Nhập tên giả, thêm dấu hiệu khi cần phân biệt người trùng tên. Mã hồ sơ được giữ nguyên khi sửa tên.</p>
+    <p><strong>Nối và tra.</strong> Chọn mã cha/mẹ rồi mã con. Mở một người và chọn tiếp cha/mẹ hoặc con để lần từng đời. “Chưa ghi nhận” nghĩa là sổ chưa có thông tin ấy.</p>
+    <p><strong>Sửa nhánh.</strong> Gỡ cặp ghi nhầm, kiểm tra lại rồi nối cặp đúng. Hai bước được lưu riêng. Gỡ liên kết vẫn giữ cả hai hồ sơ.</p>
+    <p><strong>Giới hạn bản thử.</strong> Chỉ dùng một thẻ, dữ liệu giả và tự kiểm tra nguồn. Mở lại đúng địa chỉ và hồ sơ trình duyệt. Không có sao lưu, chia sẻ, xác minh danh tính, phân quyền hoặc xóa người.</p>
+    <div class="actions"><button id="understood">Đã hiểu</button></div>
+  </dialog>
+  <dialog id="popup" aria-labelledby="title">
+    <form id="form" novalidate>
+      <div class="kicker">Sổ gia phả</div>
+      <h2 id="title"></h2>
+      <p id="instructions"></p>
+      <div id="fields"></div>
+      <p id="error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="cancel" type="button" class="plain">Hủy</button>
+        <button id="submit" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

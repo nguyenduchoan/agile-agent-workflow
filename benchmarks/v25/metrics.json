@@ -1,0 +1,237 @@
+{
+  "2.4": {
+    "clock": {
+      "route": "LIGHT",
+      "roles": [
+        "DEV"
+      ],
+      "seconds_since_start": {
+        "prepare-close": [
+          46
+        ],
+        "close": [
+          256
+        ]
+      },
+      "handoff_intervals_s": [],
+      "last_owner_to_prepare_s": 46,
+      "handoffs": 0,
+      "returns": [],
+      "verified": [
+        [
+          "DEV",
+          "PASS"
+        ]
+      ],
+      "text": {},
+      "provider_usage": null
+    },
+    "mvp": {
+      "route": "DISCOVERY",
+      "roles": [
+        "BA",
+        "SA",
+        "DEV",
+        "QC"
+      ],
+      "seconds_since_start": {
+        "domain-discovery": [
+          117
+        ],
+        "business-review": [
+          484
+        ],
+        "prepare-close": [
+          1449
+        ],
+        "close": [
+          1479
+        ]
+      },
+      "handoff_intervals_s": [
+        [
+          "ba",
+          "sa",
+          293
+        ],
+        [
+          "sa",
+          "dev",
+          194
+        ],
+        [
+          "dev",
+          "qc",
+          663
+        ]
+      ],
+      "last_owner_to_prepare_s": 299,
+      "handoffs": 3,
+      "returns": [],
+      "verified": [
+        [
+          "DEV",
+          "PASS"
+        ],
+        [
+          "QC",
+          "PASS"
+        ]
+      ],
+      "text": {
+        "ba_first": {
+          "chars": 2810,
+          "utf8_bytes": 3751,
+          "lexical_units": 721
+        },
+        "sa_first": {
+          "chars": 1733,
+          "utf8_bytes": 2314,
+          "lexical_units": 448
+        },
+        "ba": {
+          "chars": 17346,
+          "utf8_bytes": 22974,
+          "lexical_units": 4574
+        },
+        "sa": {
+          "chars": 6583,
+          "utf8_bytes": 8779,
+          "lexical_units": 1743
+        },
+        "dev": {
+          "chars": 1840,
+          "utf8_bytes": 2257,
+          "lexical_units": 571
+        },
+        "qc": {
+          "chars": 3468,
+          "utf8_bytes": 4438,
+          "lexical_units": 924
+        }
+      },
+      "provider_usage": null
+    }
+  },
+  "2.5": {
+    "clock": {
+      "route": "LIGHT",
+      "roles": [
+        "DEV"
+      ],
+      "seconds_since_start": {
+        "prepare-close": [
+          42
+        ],
+        "close": [
+          133
+        ]
+      },
+      "handoff_intervals_s": [],
+      "last_owner_to_prepare_s": 42,
+      "handoffs": 0,
+      "returns": [],
+      "verified": [
+        [
+          "DEV",
+          "PASS"
+        ],
+        [
+          "DEV",
+          "PASS"
+        ]
+      ],
+      "text": {},
+      "provider_usage": null
+    },
+    "mvp": {
+      "route": "DISCOVERY",
+      "roles": [
+        "BA",
+        "SA",
+        "DEV",
+        "QC"
+      ],
+      "seconds_since_start": {
+        "domain-discovery": [
+          91
+        ],
+        "qc-plan": [
+          269
+        ],
+        "business-review": [
+          373
+        ],
+        "prepare-close": [
+          1158
+        ],
+        "close": [
+          1168
+        ]
+      },
+      "handoff_intervals_s": [
+        [
+          "ba",
+          "sa",
+          201
+        ],
+        [
+          "sa",
+          "dev",
+          172
+        ],
+        [
+          "dev",
+          "qc",
+          532
+        ]
+      ],
+      "last_owner_to_prepare_s": 253,
+      "handoffs": 3,
+      "returns": [],
+      "verified": [
+        [
+          "DEV",
+          "PASS"
+        ],
+        [
+          "QC",
+          "PASS"
+        ]
+      ],
+      "text": {
+        "ba_first": {
+          "chars": 3108,
+          "utf8_bytes": 4170,
+          "lexical_units": 790
+        },
+        "sa_first": {
+          "chars": 2437,
+          "utf8_bytes": 3242,
+          "lexical_units": 606
+        },
+        "ba": {
+          "chars": 16058,
+          "utf8_bytes": 21263,
+          "lexical_units": 4217
+        },
+        "sa": {
+          "chars": 8321,
+          "utf8_bytes": 11012,
+          "lexical_units": 2197
+        },
+        "dev": {
+          "chars": 1823,
+          "utf8_bytes": 2225,
+          "lexical_units": 549
+        },
+        "qc": {
+          "chars": 3867,
+          "utf8_bytes": 4996,
+          "lexical_units": 1076
+        }
+      },
+      "provider_usage": null
+    }
+  }
+}

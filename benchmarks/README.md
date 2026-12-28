@@ -1,4 +1,14 @@
-# Thử nghiệm Agile Agent Workflow 2.4
+# Thử nghiệm Agile Agent Workflow
+
+## Bản 2.5
+
+[Báo cáo và lệnh kiểm tra](v25/REPORT.vi.md) · [Bài MVP](v25/mvp) · [Bài sửa lỗi](v25/clock) · [Đọc độc lập](v25/samples) · [Thang chấm](v25/rubric.md)
+
+Lệnh `python3 -B benchmarks/replay.py` dùng hồ sơ 2.5. Để phát lại 2.4 hoặc so bộ phân luồng,
+cần có commit gốc `7465f709` trong bản sao Git. Bản cũ giữ biểu mẫu và logic chuyển vai đã dùng
+khi chạy. Các chương trình phát lại không gọi agent.
+
+## Bản 2.4
 
 [Báo cáo đánh giá BA, SA và kiểm thử](REPORT.vi.md) · [Phân công](trials/assignments.json) · [Mã MVP](trials/mvp/app) · [Lỗi đồng hồ](trials/clock)
 
@@ -13,7 +23,7 @@ python3 tests/verify_package.py
 python3 -B -m unittest discover -s tests -p 'test_*.py'
 python3 -B benchmarks/run.py
 python3 -B benchmarks/check-gates.py
-python3 -B benchmarks/replay.py
+python3 -B benchmarks/replay.py --version 2.4
 node benchmarks/graph-check.mjs
 python3 -B benchmarks/http-check.py
 ```
@@ -22,8 +32,8 @@ python3 -B benchmarks/http-check.py
 | --- | --- |
 | `run.py` | So sánh quyết định chọn luồng, mức rủi ro và độ sâu khám phá với 12 tình huống có đáp án trong [routes.json](routes.json). |
 | `check-gates.py` | Buộc bộ kiểm tra thất bại, bỏ qua rồi đổi mã để thử chặn đóng trên từng mức rủi ro. |
-| `replay.py --only clock` | Chạy script QC, tái hiện lỗi trên bản gốc, chạy bản sửa qua quy trình cài mới tới khi đóng. |
-| `replay.py --only mvp` | Kiểm dấu kiểm tra hai bản độc lập, nạp lần lượt nội dung từng vai vào đúng giai đoạn, chạy test với Dev và QC, so bằng chứng bàn giao, tích hợp trong repo tạm. |
+| `replay.py --version 2.4 --only clock` | Chạy script QC, tái hiện lỗi trên bản gốc, chạy bản sửa qua quy trình cài mới tới khi đóng. |
+| `replay.py --version 2.4 --only mvp` | Kiểm dấu kiểm tra hai bản độc lập, nạp lần lượt nội dung từng vai vào đúng giai đoạn, chạy test với Dev và QC, so bằng chứng bàn giao, tích hợp trong repo tạm. |
 | `graph-check.mjs` | Đối chứng đường đi bằng bao đóng bắc cầu trên dữ liệu năm người, trước và sau mỗi lượt gỡ một liên kết. |
 | `http-check.py` | Phục vụ trên loopback, so nội dung tài nguyên, MIME mô-đun và mã phần tử với HTML. |
 

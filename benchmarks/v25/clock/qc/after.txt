@@ -1,0 +1,24 @@
+python3 -B check_clock.py change/src
+dd6cfa926c7678f9c70ea5991196fdd0ae048c3338aeb796e2a4b7b5f8531924  plan.md
+1c63dd915eb8b22764de132ae9332e2685d12ad074d3bbcbbda8fbd2e717a566  check_clock.py
+change/src/countdown.py sha256=0ecb3cdb934bd42ea4a8c3e1ca9caff9be3715188f8302cbc19bcad37fe3e53e
+01 AC-1 display(59) expected='00:59' actual='00:59' PASS
+02 AC-1 display(60) expected='01:00' actual='01:00' PASS
+03 AC-1 display(61) expected='01:01' actual='01:01' PASS
+04 AC-1 display(61) expected='01:01' actual='01:01' PASS
+05 AC-1 display(60) expected='01:00' actual='01:00' PASS
+06 AC-1 display(59) expected='00:59' actual='00:59' PASS
+07 AC-2 display(0) expected='00:00' actual='00:00' PASS
+08 AC-2 display(1) expected='00:01' actual='00:01' PASS
+09 AC-2 display(119) expected='01:59' actual='01:59' PASS
+10 AC-2 display(120) expected='02:00' actual='02:00' PASS
+11 AC-2 display(121) expected='02:01' actual='02:01' PASS
+12 AC-2 display(3599) expected='59:59' actual='59:59' PASS
+13 AC-2 display(3600) expected='60:00' actual='60:00' PASS
+14 AC-2 display(5999) expected='99:59' actual='99:59' PASS
+15 AC-2 display(6000) expected='100:00' actual='100:00' PASS
+16 AC-2 display(6001) expected='100:01' actual='100:01' PASS
+17 AC-2 display(-1) expected=raises ValueError actual=raised ValueError('negative duration') PASS
+18 AC-2 display(0) expected='00:00' actual='00:00' PASS
+total=18 passed=18 failed=0
+exit=0

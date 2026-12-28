@@ -4,7 +4,7 @@
 
 [English guide](README.md) · [Hướng dẫn cho trợ lý](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [Giấy phép MIT](LICENSE)
 
-**Bản thử nghiệm công khai 2.4.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
+**Bản thử nghiệm công khai 2.5.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
 Mỗi công việc có một người phụ trách, một thư mục Git riêng và kết quả kiểm chứng trước khi gộp mã.
 Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ điều phối.
 
@@ -13,7 +13,21 @@ Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ đi�
 Bản [tiện ích thử nghiệm](plugins/agile-agent-workflow) dùng chung tên và biểu tượng cho Codex và Claude Code.
 Có thể [xem bộ nhận diện](brand/README.md) và thử trên máy trong thời gian thu thập phản hồi.
 
-## Chọn quy trình theo yêu cầu từ bản 2.4
+## Có gì mới ở bản 2.5
+
+Trước khi chọn LIGHT, xem hậu quả đối với người dùng và dữ liệu. Dùng `--impact unknown` khi
+chưa rõ, hoặc `--impact money`, `privacy`, `access`, `integrity`, `irreversible` cho rủi ro cao.
+Có thể bổ sung qua `extend` mà không cần thêm đường dẫn. Lỗi nhỏ vẫn do một Dev xử lý.
+
+Với MVP mới, BA so chi phí và điểm hòa vốn, thử cả hai chiều sai và ghi cam kết gắn với một
+quy tắc. SA kiểm tra giả định, phương án rẻ hơn và khả năng giao diện hứa quá mức. Khi có hai
+bản đọc đầu độc lập, dùng [qc-plan](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/independent.md)
+trước quyết định của SA. QC kiểm chứng lại trên sản phẩm. Duyệt riêng đề xuất
+`knowledge_proposal` trước khi đưa vào bộ quy tắc dùng chung.
+
+Xem [so sánh hai bản, bài chạy bốn vai và cách thử lại](benchmarks/v25/REPORT.vi.md).
+
+## Chọn quy trình theo yêu cầu
 
 Chạy `route --title TEXT --scope PATH` để phân loại trước khi giao việc. Với lỗi hẹp đã rõ
 hành vi, dùng `start --kind fix`, bỏ `--milestone` kể cả trong dự án MVP. Dev tái hiện lỗi,
@@ -132,6 +146,7 @@ python3 "$helper" check --id slots --owner ba
    Sau đó chạy `python3 "$helper" handoff --id slots --from-owner ba --to-owner sa --to-role SA`.
 2. SA đối chiếu mã, phản biện quy tắc, chọn phương án và ánh xạ từng mã AC với phép kiểm tra.
    Điền `SA.challenge` và khi có hai bản độc lập, điền `SA.comparison`.
+   Với MVP có hai bản độc lập, điều phối viên dùng `qc-plan` để xuất đầu vào từ BA và niêm phong kế hoạch của QC trước khi SA duyệt.
    Khi đủ căn cứ, chạy `python3 "$helper" business-review --id slots --owner sa --decision PASS --reason "Lễ tân đối chiếu được một lịch duy nhất sau khi khách gửi lại."`.
    Sau đó dùng `python3 "$helper" handoff --id slots --from-owner sa --to-owner dev --to-role DEV`.
 3. Dev triển khai, ghi tệp và kiểm thử theo từng AC, điền `architecture` và kết quả đạt có tên

@@ -1,0 +1,362 @@
+[
+  {
+    "case": "money",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "privacy",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "tenant",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "digitisation",
+    "expected": [
+      "DISCOVERY",
+      "STANDARD",
+      "full"
+    ],
+    "2.4": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ],
+    "current": [
+      "DISCOVERY",
+      "STANDARD",
+      "full"
+    ]
+  },
+  {
+    "case": "lending",
+    "expected": [
+      "DISCOVERY",
+      "STANDARD",
+      "full"
+    ],
+    "2.4": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ],
+    "current": [
+      "DISCOVERY",
+      "STANDARD",
+      "full"
+    ]
+  },
+  {
+    "case": "rental",
+    "expected": [
+      "DISCOVERY",
+      "STANDARD",
+      "full"
+    ],
+    "2.4": [
+      "DISCOVERY",
+      "STANDARD",
+      "full"
+    ],
+    "current": [
+      "DISCOVERY",
+      "STANDARD",
+      "full"
+    ]
+  },
+  {
+    "case": "privacy-en",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "accounts",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.4": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "money-en",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "integrity",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "empty",
+    "expected": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ]
+  },
+  {
+    "case": "unknown",
+    "expected": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ]
+  },
+  {
+    "case": "typo",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.4": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "clock",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "layout",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "delta",
+    "expected": [
+      "DELTA",
+      "STRICT",
+      "delta"
+    ],
+    "2.4": [
+      "DELTA",
+      "STANDARD",
+      "delta"
+    ],
+    "current": [
+      "DELTA",
+      "STRICT",
+      "delta"
+    ]
+  },
+  {
+    "case": "finance-label",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.4": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "integration",
+    "expected": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ],
+    "2.4": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ],
+    "current": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ]
+  },
+  {
+    "case": "school",
+    "expected": [
+      "DISCOVERY",
+      "STANDARD",
+      "full"
+    ],
+    "2.4": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ],
+    "current": [
+      "DISCOVERY",
+      "STANDARD",
+      "full"
+    ]
+  },
+  {
+    "case": "transport",
+    "expected": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ],
+    "2.4": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ],
+    "current": [
+      "STANDARD",
+      "STANDARD",
+      "none"
+    ]
+  }
+]

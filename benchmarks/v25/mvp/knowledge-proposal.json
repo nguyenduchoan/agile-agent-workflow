@@ -1,0 +1,13 @@
+{
+  "state": "PENDING_REVIEW",
+  "action": "ADD",
+  "previous": null,
+  "entries": {
+    "dung-nguoi": {
+      "statement": "Quan hệ gắn với đúng hai hồ sơ đã chọn, kể cả khi trùng tên. Gỡ một cặp chỉ làm mất liên kết ấy ở cả hai chiều, giữ nguyên mọi người và mọi cặp khác sau khi mở lại.",
+      "status": "ASSUMED",
+      "revisit": "Xem lại cách nhận diện nếu người thử vẫn nối nhầm khi có mã và dấu hiệu riêng. Dừng ở bản cục bộ cho đến khi chủ nhu cầu xác nhận giá trị, quyền dùng dữ liệu, người duyệt, quy tắc lưu giữ và phương án bảo vệ được giải quyết riêng.",
+      "source": "mvp BA.rules AC-4 review 17a4adc190b9fc5df3e675f1a0ed61c9f7ed5f53361cba17baabe6fccd2bd0ca"
+    }
+  }
+}

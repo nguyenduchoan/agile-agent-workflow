@@ -75,7 +75,9 @@ overview. Confirm the agreed scope, known risk and the absence of material block
 
 New reservations require SA.challenge. Challenge the objective itself, a simpler test
 of the same objective and what evidence would change the decision. For sealed benchmarks
-also complete SA.comparison following [independent review](independent.md).
+also complete SA.comparison following [independent review](independent.md). Before SA PASS,
+the coordinator privately exports the BA-only input and seals the QC plan. Keep its original
+bytes outside the developer checkout. Do not send QC the design or implementation at this stage.
 
 **DEV** — Check owner and scope. Pick a failing example from the agreed criteria, implement one
 working path including its failure behavior and verify the affected contracts. Use `extend` before
@@ -83,7 +85,10 @@ writing additional paths. Send changed rules to BA and changed boundaries to SA.
 file paths and tests, fill `architecture` and put commands and observed results in `validation`.
 Run the checks. Do not tick tests you did not run or edit the customer's criteria to fit the code.
 
-**QC** — Start from BA rules and the milestone, then inspect the diff. Reproduce in an appropriate
+**QC** — Start from BA rules and the milestone, then inspect the diff. For an independent MVP,
+verify the saved plan against the registered SHA-256, replay the cases, and include the negative
+case's AC and actual observation under [pretest]. Compare the delivered interface to the pivotal
+rule and boundary under [observed]. Reproduce in an appropriate
 environment with known data. Compare expected state, actual state and side effects for each AC.
 Independently try a nearby case missed by Dev and recheck unaffected behavior. For each defect,
 record steps, expected/actual, severity, impact and retest. Route to Dev for an implementation defect,

@@ -64,3 +64,19 @@ branch before integration. The helper restores the sheet and clears verification
 implementation of a milestone changed, QC returns to Dev for a fresh pass. Task records already
 in closing before 2.4 retain their original integration behavior. Review the worktree before
 upgrading. Keep closed and unrelated project material out of the blind participants' inputs.
+
+## Consequences in 2.5
+
+Identify the affected party and the worst credible outcome before counting files. Ask who can
+see or change whose data, whether money or a durable record can change twice, and whether the
+previous state can be restored. Use what is known from the request, contract, dependencies and
+diff. When the expected behavior or consequence is unclear, use `--impact unknown` (at least
+STANDARD). Repeat --impact for money, privacy, access, integrity or irreversible consequences
+(STRICT). Use the same impacts on route and start/adopt. An explicit limited impact or LIGHT
+request never lowers a path, title or prior consequence floor. The built-in English/Vietnamese
+patterns are fallbacks. A missed implication still requires the agent to escalate.
+
+Use `extend --id ID --owner OWNER --impact privacy` when a new consequence appears, even if the
+paths do not change. This invalidates earlier checks. Review the new minimum, inspect any wider
+effects and re-verify. For a new product, keep discovery independent of risk. For a local defect
+with known behavior, stop after focused regression and verification unless new evidence raises risk.
