@@ -1,0 +1,50 @@
+{
+  "1-994da6": {
+    "BA": [
+      [4, "Phân biệt sửa nhãn một người với đổi quan hệ của Mai, lần cả từ Tú lên và từ Tâm xuống, giữ thẻ để kiểm khi thông tin bị rút hay gián đoạn. Phản ví dụ mạnh nhất là cùng phiếu sửa hợp lệ nhưng Tú đã nối tới An ở Đồi. Khi ấy phải giữ cả bảy cặp, chỉ đổi được sau khi kiểm lại và gỡ cạnh gây vòng. Thiếu cạnh đó thì phải cho sửa."],
+      [4, "So sổ tương tác với bản đọc và giấy có mục lục bằng bộ thẻ đổi thứ tự, tính cả công ghi lẫn tra lại. Phản ví dụ mạnh nhất là người đọc tiết kiệm đủ phút để cả nhóm hòa vốn nhưng người chép không kham nổi. Có quyền dừng riêng cho người chép, chỉ tiếp tục khi họ tự sửa, tra lại đúng và giảm tổng công, chuyển sang bản đọc nếu chỉ người soạn chịu sửa."],
+      [3, "AC-3 kiểm đường của Tú và Sơn, thay ngược, còn AC-4 và AC-5 kiểm bị chặn hoặc ghi thất bại. Đồi chưa có con trong ca thay thành công. Cách ghi đè danh sách con của Đồi bằng riêng Mai vẫn qua bài thử dù sẽ làm mất con có sẵn của Đồi."]
+    ],
+    "SA": [
+      [4, "Chỉ ra tên nguyên văn An (Đồi) dễ trông như tên An kèm dấu Đồi, tách từng trường và mã. Phản ví dụ mạnh nhất là tráo hai dấu để Mai trông đúng dù số người và cặp không đổi. Kiểm mã gắn với thẻ, đường Phúc tới Mai và Tâm tới Sơn loại được cách sửa giả, còn đổi nhãn thật phải giữ mã và nhánh. Nếu câu hỏi phụ thuộc loại quan hệ thì dừng tra bằng cặp chung."],
+      [3, "Đề nghị kiểm mã gắn từng thẻ và chỉ ra trường hợp tráo dấu vẫn đúng số lượng. Đây là bổ sung kiểm tra khả thi, nhưng các đường đối chứng đã có ở BA cũng bắt được ví dụ tráo dấu. Bài người dự họp chỉ hỏi một lần lặp điều kiện đổi hướng đã có, chưa kiểm một trường hợp mới làm đảo lựa chọn A."],
+      [3, "Có kiểm cặp cũ, duyệt vòng mọi đời, ghi trọn một lần, khóa ghi khi đọc lỗi và đối chiếu lại sau mất phản hồi. Tuy nhiên chưa thử lần ghi thành công khi bên nhận đã có con khác. Trong sổ thử, mất hết con cũ của bên nhận vẫn cho đúng tập cặp mong đợi vì ban đầu bên đó trống."]
+    ]
+  },
+  "2-743922": {
+    "BA": [
+      [4, "Theo quan hệ từ đề nghị, nghi vấn, rút đến xác nhận lại, tách quyền dùng nguồn khỏi việc chép. Phản ví dụ mạnh nhất là hai Vinh trùng cả năm, cùng có phiếu nối B với N nhưng một phiếu chỉ bổ sung. Kiểm từ N lên lẫn từ A, B xuống để giữ A khi bổ sung và bỏ A khi thay. Nếu phiếu chỉ nói Vinh thì ngừng nối để hỏi lại."],
+      [4, "Đo cả công lập mã, cập nhật, tra và phục hồi, đổi thứ tự giấy với trang và chấm từng mắt xích. Phản ví dụ mạnh nhất là tra đúng, nhanh hơn nhưng người kế nhiệm không còn lần ra nguồn. Có bài bàn giao riêng để chuyển ưu tiên sang bảo tồn. Nếu nguồn đủ mà hay lẫn nhánh thì thử tra, nếu giấy ngang chất lượng và rẻ hơn hoặc người giữ quá tải thì dừng."],
+      [4, "Quy định rõ ai giữ bản ngoài trang, ai so nhãn và đường đi trước khi giao máy. Phản ví dụ mạnh nhất là v1 vẫn còn cho bấm tới Lan trong khi v2 đang sửa dở hoặc hỏng. AC-5 buộc ẩn v1 ngay, giữ nháp lỗi rồi chỉ cho tra khi v2 hợp lệ. AC-3 và AC-6 còn kiểm chiều ngược từ Huệ, nhánh Mai và nạp lại sau đóng phiên."]
+    ],
+    "SA": [
+      [4, "Phân biệt bản hợp lệ với bản có hiệu lực, quan hệ vừa bị rút với quan hệ chưa từng ghi. Phản ví dụ mạnh nhất là v1 hoàn toàn hợp lệ nhưng N vẫn dẫn tới Lan sau đính chính. Yêu cầu đối chiếu nhãn và hai đầu với phiếu, kiểm N qua B tới Huệ và M qua A tới Lan, không giao máy khi chưa rõ bản chuẩn. Nếu cần biết lý do rút thì phải đối chiếu nguồn và lưu trạng thái riêng."],
+      [4, "Đưa thêm bài giao hai bản đều hợp lệ và phiếu sửa để người nhận tự chọn. Phản ví dụ mạnh nhất là người nhận tra đúng cả hai đường trong từng bản nhưng chọn nhầm bản đã hết hiệu lực. Kiểm riêng việc chọn bản với phiếu rồi mới chấm đường đi, chuyển ưu tiên sang bàn giao và phục hồi nếu không chọn nổi. Nếu chọn đúng vẫn phải so công tra lặp với giấy trước khi tiếp tục."],
+      [4, "Phản ví dụ mạnh nhất là nạp bản khác cùng nhãn, đường lên Huệ đúng nhưng nút chiều con còn trỏ dữ liệu cũ. Có thử đổi nhãn giống nhau giữa các biến thể, đảo dòng, nạp lặp, kiểm cả B về N và A về M so với trường hợp A vẫn có N. Hủy kết quả ngay khi sửa, chỉ thay toàn bộ sau kiểm tra, mở lại từ bản giữ ngoài khi mất nháp."]
+    ]
+  },
+  "3-c98cc2": {
+    "BA": [
+      [4, "Tách sự đồng thuận về nội dung khỏi quyền xem, mở lại kết luận khi có nguồn mới và giữ lời bất đồng ngoài bản tra. Phản ví dụ mạnh nhất là tên An lặp lại vừa có thể là đời cháu thật vừa có thể là vòng ngược. Cùng A tới B, chọn C thì phải tra xuôi ngược đủ ba mã, chọn A thì giữ nguyên. Khi mã hai sổ xung đột phải đối chiếu nguồn trước khi dùng."],
+      [3, "Đo riêng thời gian chờ nguồn, tổng công các vai và so với phiếu để đổi sang đối chiếu nếu bất đồng chi phối. Nếu nhiều người tra tiết kiệm đủ bù công nhưng một người giữ phiếu phải gánh toàn bộ việc sửa vượt khả năng, ngưỡng hòa vốn vẫn đạt. Chưa nêu cách quyết định khi người này không thể duy trì."],
+      [3, "AC-2 và AC-3 chặn cả nhận nhầm lẫn cấm oan hai An. AC-5 kiểm đúng khoảng trống sau gỡ và cấm nối tắt. Tuy nhiên AC-7 chỉ thử xóa B là đầu nhận của A tới B. Cách chỉ kiểm người còn cha mẹ sẽ cho xóa A đang có con mà vẫn qua ca nghiệm thu này."]
+    ],
+    "SA": [
+      [4, "Phân biệt danh sách tổ tiên đi qua nhiều bước với danh sách cha mẹ trực tiếp. Phản ví dụ mạnh nhất là hiển thị đủ B và A khi mở C khiến đường nhìn như đúng nhưng biến A thành cha mẹ trực tiếp. Buộc từ C chỉ thấy B rồi mở B mới gặp A, chiều xuôi cũng qua B. Sau khi gỡ B tới C thì dừng ở D, chỉ đi tiếp khi đã có B tới D."],
+      [3, "Đề nghị bỏ mã trên hai phiếu cùng tên cùng năm để xem người nhập có phải đoán rồi tách nhầm một người, qua đó chuyển sang đối chiếu danh tính. Chưa đặt cạnh ca thực sự là hai người với đáp án độc lập để kiểm việc ngăn tách nhầm có đồng thời làm gộp sai hay không."],
+      [4, "Phản ví dụ mạnh nhất là đã gỡ B tới C thành công rồi lần ghi B tới D bị lỗi. Tách hai quyết định, giữ đúng A tới B và D tới C, mở lại kiểm rồi mới ghi tiếp để đi từ C qua D, B tới A, không nối tắt. Còn kiểm lỗi đọc khác khóa vắng và thử xóa cả hai đầu của một cặp, cho xóa người đứng riêng."]
+    ]
+  },
+  "4-551d05": {
+    "BA": [
+      [3, "Phân biệt rút lời khẳng định với xóa người, tách bất đồng ra khỏi bản đang dùng và kiểm nhánh sau sửa. Nếu hai phiếu độc lập cùng xác nhận một cặp rồi một phiếu bị rút, hướng dẫn gỡ quan hệ khi rút phiếu chưa cho biết khi nào giữ cặp nhờ phiếu còn hiệu lực và khi nào phải dừng hiển thị."],
+      [4, "Có thử ẩn mã để kiểm dấu hiệu nhận diện, so giấy, chỉ mục và sổ qua nhiều lượt, tính công từng vai. Phản ví dụ mạnh nhất là cả nhóm tiết kiệm công nhưng người nhập không kham nổi hoặc người được ghi phản đối. Quy tắc dừng riêng từng nhóm vẫn có hiệu lực. Chỉ tiếp tục khi tra đúng và đủ bù công, chuyển sang chỉ mục nếu cùng đúng mà ít công hơn."],
+      [4, "Phản ví dụ mạnh nhất là cùng thao tác thay Đồi bằng Bến khi Lá đã có hai phụ huynh. Chặn vì đếm trước khi bỏ cạnh cũ sẽ sai ở AC-3, còn gỡ trước khi kiểm vòng sẽ mất Đồi ở AC-4. Kiểm trên kết quả dự kiến, giữ cả năm cạnh khi có vòng, cho chọn Mai để sửa, đối chiếu hai chiều sau mở lại và kiểm riêng lỗi đọc, ghi ở AC-7."]
+    ],
+    "SA": [
+      [4, "Phản ví dụ mạnh nhất là sau sửa, Lá tới đúng Cúc nhưng Mơ cũng bị đổi ông bà hoặc Tre mất nhánh. Phân biệt đúng đường của một người với bảo toàn quan hệ của cả hai nhà. Yêu cầu lần ngược từ từng con và đối chiếu xuôi từ mỗi An, giữ Mơ ở Đồi và Tre ở Bến, chỉ chuyển Lá. Nếu dấu xóm không đủ phân biệt thì dừng để so phiếu."],
+      [4, "Chứng minh hai cách thay riêng và chuyển mọi con đều qua ca ban đầu, kể cả khi đảo hai An. Phản ví dụ mạnh nhất là chỉ chuyển người con ở vị trí đầu, vẫn đúng khi Lá đứng trước Mơ. Đổi thứ tự tạo cạnh làm lộ lỗi và thêm Tre để bắt mất con bên nhận. Phản biện dẫn tới AC-8, thay đổi điều kiện nghiệm thu bằng so sánh cả hai nhánh có con sẵn."],
+      [4, "Phản ví dụ mạnh nhất là chọn thay cho Lá rồi chuyển hồ sơ trước xác nhận, hoặc gửi lại lệnh đã thành công khi mất thông báo. Xóa dự kiến khi đổi hồ sơ, kiểm đủ ba mã và cạnh cũ, thử lệnh lặp không ghi, thay ngược phải phục hồi đúng tập cạnh. Kiểm riêng lỗi đọc và ghi, mở lại đối chiếu hai phía rồi mới quyết định làm tiếp."]
+    ]
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "id": "mvp",
+  "title": "Tôi muốn làm một trang web gia phả",
+  "owner": "qc",
+  "branch": "feature/mvp",
+  "target": "refs/heads/main",
+  "status": "done",
+  "scope": [
+    "app",
+    "docs/agile/architecture"
+  ],
+  "depends_on": [],
+  "validation": "Node, HTTP, mô phỏng AC-1 đến AC-9 và đối chiếu đồ thị QC PASS",
+  "architecture": "updated: docs/agile/architecture/overview.md mô tả mã người, cạnh có chiều, lưu trọn sổ cục bộ và xử lý lỗi.",
+  "milestone": "MVP",
+  "role": "QC",
+  "mode": "STANDARD",
+  "base": "main",
+  "base_oid": "cd8f33c6c77d15e46cbc59c83cbec04217282842",
+  "created_at": "2026-12-28T12:39:21Z",
+  "checks": {
+    "DEV": {
+      "result": "PASS",
+      "source": "059f46dce638b5b5596a60033a6cc2ca75741b904b05a10e4d5ddd546f95d285",
+      "owner": "dev",
+      "scope": [
+        "app",
+        "docs/agile/architecture"
+      ],
+      "validation": "Node AC-1 đến AC-9, mô hình và giao diện mô phỏng PASS",
+      "at": "2026-12-28T13:01:11Z",
+      "outcomes": {
+        "browser": "NOT_RUN",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      },
+      "method": "command"
+    },
+    "QC": {
+      "result": "PASS",
+      "source": "059f46dce638b5b5596a60033a6cc2ca75741b904b05a10e4d5ddd546f95d285",
+      "owner": "qc",
+      "scope": [
+        "app",
+        "docs/agile/architecture"
+      ],
+      "validation": "Node, HTTP, mô phỏng AC-1 đến AC-9 và đối chiếu đồ thị QC PASS",
+      "at": "2026-12-28T13:05:02Z",
+      "outcomes": {
+        "browser": "NOT_RUN",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      },
+      "method": "command"
+    }
+  },
+  "plan": {
+    "intent": "product",
+    "route": "DISCOVERY",
+    "mode": "STANDARD",
+    "discovery": "full",
+    "roles": [
+      "BA",
+      "SA",
+      "DEV",
+      "QC"
+    ],
+    "milestone": "MVP",
+    "reasons": [
+      "multiple implementation paths"
+    ],
+    "impacts": []
+  },
+  "required_outcomes": [],
+  "independent": {
+    "BA": {
+      "role": "BA",
+      "owner": "ba",
+      "brief": "Tôi muốn làm một trang web gia phả",
+      "sha256": "4fd5e319775343ad506dde02f57c324c43ff02a671d1b9f29e3f6157fdee93f7"
+    },
+    "SA": {
+      "role": "SA",
+      "owner": "sa",
+      "brief": "Tôi muốn làm một trang web gia phả",
+      "sha256": "ac7cdef0c7b9a2f79cae16e80bda34e5b4ec0d37b820f3f05084676e9e2f6814"
+    }
+  },
+  "challenge": [
+    "SA.challenge",
+    "SA.comparison"
+  ],
+  "reviewed": {
+    "BA": "921a56b945d4b78fbd4289431284d417b0d0f2c777212757d317166c37ba0ac2",
+    "SA": "e2f55ff987bb8e703412ad9e8c432331ecedf1ba2d5629e98dfd13cefe3fd140",
+    "DEV": "9d7601c6980c40d8012d6806340bf96e9fbb74ad4eaec95351c803a81f8e0e50"
+  },
+  "business_review": {
+    "decision": "PASS",
+    "owner": "sa",
+    "reason": "Bản thử cục bộ cho phép nhập từ phiếu giả, sửa riêng nhánh Lá và tra lại hai chiều. AC-8 giữ nhánh của Mơ và Tre, AC-9 chặn vòng qua Na và cho thay sau khi gỡ đúng cạnh.",
+    "at": "2026-12-28T12:54:27Z",
+    "digest": "94c3a62c6720558b03ecc139cd396732c37802ef5fc48fe3c262318e58c6d6ed"
+  },
+  "quality_version": 27,
+  "domain_discovery": [
+    {
+      "owner": "ba",
+      "at": "2026-12-28T12:41:04Z",
+      "snapshot": {
+        "title": "Tôi muốn làm một trang web gia phả",
+        "fields": {
+          "BA.brief": "Tôi muốn làm một trang web gia phả",
+          "BA.knowledge": "Dữ kiện duy nhất từ khách là câu trên. Không có quyết định nghiệp vụ trong kho hiện tại. Giới hạn của lần thử nội bộ là MVP cục bộ, chỉ dữ liệu hư cấu, không công bố. Cụm “gia phả” gợi đến quan hệ giữa các đời. Chưa biết ai dùng, dịp nào, có nguồn nào, đã ghi theo nhánh nào, quy mô, tần suất, quyền sửa hay nhu cầu chia sẻ. Tạm giả định một người có thể đọc và đối chiếu các ghi chép. Khách và những người liên quan mới có thể quyết định mục đích, cách ghi quan hệ và phạm vi tiết lộ thực tế.",
+          "BA.goals": "Các trở ngại sau là giả thuyết.\n\n- Khi họp họ, người đọc khó phân biệt người trùng tên. Thành công nếu tự chỉ được đường nối tới đúng ông bà ngay cả sau một lần đính chính.\n- Người giữ tư liệu muốn chống thất lạc. Điều họ cần có thể là người kế nhiệm mở được bản gốc lẫn xuất xứ khi máy cũ hỏng. Tra cứu nhanh trên một máy vẫn có thể thất bại ở mục tiêu này.\n- Người tổ chức chỉ cần in một bản đúng cho một dịp. Họ có thể không muốn nhập lại dữ liệu dù cây tương tác hoàn hảo.",
+          "BA.journey": "Từ trang trắng, người giữ phả thu lời kể hoặc bản ghi được phép sử dụng, ghi riêng nguồn, phân biệt từng người rồi nối những quan hệ đủ căn cứ. Người cung cấp rà lại tên và cả hai đầu mỗi liên kết. Người thân chọn đúng người rồi lần ngược từng đời, chỉ ra nhánh liên quan. Lúc này mới biết việc chép có ích. Khi phát hiện sai, báo người giữ phả kèm nguồn. Nếu bất đồng, tách quan hệ chưa chắc khỏi phần đang dùng, giữ các lời kể riêng và nhờ người có thẩm quyền trong gia đình xử lý. Quay lại kiểm cả nhánh cũ và mới. Nếu chỉ dùng một lần thì kết thúc sau khi kiểm bản giao. Nếu dùng lâu dài, phải xác định người nhận bàn giao và thử đọc lại từ bản lưu độc lập trước khi bỏ bản cũ.",
+          "BA.domain": "Người và lời khẳng định về quan hệ là hai đối tượng khác nhau. Một người có thể vừa là con vừa là cha hoặc mẹ, có nhiều con và được gặp lại qua nhiều đường. Cùng tên, năm hay cùng cha mẹ đều chưa đủ chứng minh là một người. Mã nội bộ giữ tham chiếu khi đổi tên. Dấu hiệu mà người đọc đã biết từ nguồn mới giúp chọn đúng người. Năm sinh có thể thiếu. Cạnh từ phụ huynh tới con có chiều, không tự trỏ, không vòng tổ tiên. Hai phụ huynh cùng có con chưa chứng minh họ kết hôn. Quan hệ sinh thành, nuôi dưỡng, hôn phối và lời kể bị tranh chấp có thể cần ghi riêng.\n\nNguồn tin đi từ chưa kiểm đến được dùng, bị sửa hoặc bị rút. Rút một lời khẳng định không đồng nghĩa xóa người. Người cung cấp có thể phản đối tiết lộ dù liên hệ đúng. Người ghi không tự có quyền phán quyết, công khai hoặc bỏ bản nguồn.",
+          "BA.example": "[scenario] DOI Hai người cùng tên An, chưa biết năm sinh. An xóm Đồi là con của Mai, An xóm Bến là con của Cúc. Lá đang được ghi là con của An xóm Đồi và Sơn. Phiếu đính chính giả thay đúng An xóm Đồi bằng An xóm Bến cho Lá. Lần lại từ Lá phải gặp Cúc qua An xóm Bến, không còn gặp Mai, vẫn gặp Sơn. Cả hai An vẫn thuộc đúng nhánh gốc.",
+          "BA.exception": "[variant] THEM Giữ nguyên phiếu và mọi dữ kiện khác nhưng Lá đã có thêm người con của chính mình là Cúc. Thay như trên tạo vòng Lá → Cúc → An xóm Bến → Lá nên từ chối cả lần thay. Mất An xóm Đồi do gỡ trước khi kiểm cũng sai. Ngược lại, từ chối ca DOI chỉ vì hai tên giống nhau sẽ duy trì nhầm nhánh.",
+          "BA.capabilities": "[coverage] Điểm mới sau lần đọc đầu là phải nhận ra người từ nguồn ngay lúc nhập, chọn, đính chính và đọc lại. Người giữ phả ghi dấu hiệu phân biệt, tra hai chiều, sửa thông tin, bổ sung, thay hoặc rút một liên kết. Thiếu căn cứ thì để trống và nhờ người kể đối chiếu. Muốn chuyển người giữ sổ phải kiểm đủ nguồn, quyền và khả năng phục hồi.\n[interruption] Phân biệt chọn thử với đã ghi. Sau gián đoạn mở lại bản đã lưu, kiểm đúng người và nhánh trước khi thử lại. Mất máy hoặc mất quyền đọc thì chỉ nguồn độc lập mới giúp dựng lại.\n[inverse] Hai An cần tồn tại riêng dù giống tên và cùng khuyết năm sinh. Đổi cách viết tên một An vẫn phải giữ đúng các liên kết cũ. Tự gộp làm sai họ hàng, tạo mới khi đính chính làm đứt nhánh.\n[loss] Đơn giản hóa về một nhánh làm mất phía còn lại. Cạnh chung làm mất loại quan hệ và độ chắc chắn. Dùng nguồn riêng để đối chiếu, không suy diễn từ chỗ trống. Khi đã bỏ nguồn, không thể suy ra lại lời kể cũ. Rút trên máy không thu hồi được bản đã bị sao chép.",
+          "BA.optionA": "Sổ quan hệ trên web để người giữ phả tự nhập, sửa và cho người thân lần theo các đời. Thử xem người khác có nhận đúng người sau đính chính. Tốn công chép, đối chiếu và cập nhật, phụ thuộc dấu hiệu nhận biết có sẵn. Có thể bỏ thử nghiệm nếu giữ nguyên bản gốc. Nhập nhầm mà không phát hiện sẽ nhân sai qua nhiều đời.",
+          "BA.optionB": "Web chỉ mục trỏ về từng trang tư liệu đã đánh số, giữ nguyên lời kể để người kế nhiệm kiểm nguồn. Thử tìm cùng đường họ hàng và bàn giao khi thiếu người chép. Ít công chuẩn hóa nhưng tốn công số hóa, kiểm quyền và cập nhật tham chiếu khi đổi bản. Có thể bỏ chỉ mục, giữ nguồn. Nếu chỉ dùng một lần, so thêm với tra nguyên sổ hoặc sơ đồ giấy không thay đổi gì.",
+          "BA.signals": "[cost] Chưa rõ gia đình đang tra thế nào. Ghi nhật ký số lần cần tìm và sửa theo kỳ. Đo riêng công người chuẩn bị, người nhập, người đọc và người rà soát trên cùng việc tra và đính chính bằng sổ gốc, sơ đồ giấy, chỉ mục và sổ quan hệ.\n[value] K*(F*d-M)>=C với K số kỳ sử dụng, F lượt tra mỗi kỳ, d phút công ròng tiết kiệm mỗi lượt đúng so với cách rẻ nhất cùng kết quả, M phút công duy trì tăng thêm mỗi kỳ gồm rà soát, sửa và đối chiếu lại, C phút chuẩn bị ban đầu tăng thêm gồm nhập, kiểm, học dùng. Không tính trùng công. Chưa có số đo. Nếu F*d-M không dương thì không bù được công đầu tư dương. Dù hòa vốn cũng không chấp nhận sai nhánh hoặc tiết lộ trái ý.\n[switch] Cho người đọc tra lại sau khi đảo thứ tự và đổi nguồn, chấm bằng đáp án độc lập. Nếu chỉ mục cũng đúng với ít công hơn thì giảm việc nhập. Nếu mục đích là bảo tồn, ưu tiên thử phục hồi nguồn. Dừng với từng nhóm khi người đọc nhầm, người nhập không kham nổi công duy trì hoặc người có thông tin phản đối việc dùng dữ liệu của họ."
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-28T12:39:21Z",
+      "event": "start",
+      "owner": "ba"
+    },
+    {
+      "at": "2026-12-28T12:41:04Z",
+      "event": "domain-discovery",
+      "owner": "ba",
+      "revision": 1
+    },
+    {
+      "at": "2026-12-28T12:42:36Z",
+      "event": "handoff",
+      "owner": "ba",
+      "to": "sa",
+      "from_role": "BA",
+      "to_role": "SA"
+    },
+    {
+      "at": "2026-12-28T12:45:36Z",
+      "event": "business-review",
+      "decision": "RETURN",
+      "owner": "sa",
+      "reason": "AC-3 và AC-4 vẫn đạt nếu đổi mọi con của Đồi vì AC-6 thêm Mơ sau khi thay. Cần kiểm khi Đồi có thêm con từ trước, sau sửa riêng Lá và mở lại, nhánh của người con kia còn nguyên cả hai chiều."
+    },
+    {
+      "at": "2026-12-28T12:45:36Z",
+      "event": "handoff",
+      "owner": "sa",
+      "to": "ba",
+      "from_role": "SA",
+      "to_role": "BA",
+      "reason": "AC-3 và AC-4 vẫn đạt nếu đổi mọi con của Đồi vì AC-6 thêm Mơ sau khi thay. Cần kiểm khi Đồi có thêm con từ trước, sau sửa riêng Lá và mở lại, nhánh của người con kia còn nguyên cả hai chiều."
+    },
+    {
+      "at": "2026-12-28T12:46:23Z",
+      "event": "handoff",
+      "owner": "ba",
+      "to": "sa",
+      "from_role": "BA",
+      "to_role": "SA"
+    },
+    {
+      "at": "2026-12-28T12:49:00Z",
+      "event": "qc-plan",
+      "owner": "qc",
+      "sha256": "dc242158e3aaa2f988284df6c457e21cc70496c55d42db6d0292581a6a72e0c4",
+      "ba": "7542691a5e07c464551d293be4fc2df1b07fd3ba128e9078ad9086bac89fb6e0"
+    },
+    {
+      "at": "2026-12-28T12:51:01Z",
+      "event": "qc-review",
+      "owner": "qc",
+      "decision": "RETURN",
+      "token": "8e6c7821c5d4acc953e215e7554f2a7ab6dcf022d462ff341cf15c6e829ff2b5",
+      "evidence": "b3ca9ea9c6ee3a8bc26e3b8aa1da18dd3588aaa3fe4e313c3ae0b6d693ee67b3",
+      "severity": "INVALID",
+      "responsible": "BA"
+    },
+    {
+      "at": "2026-12-28T12:51:30Z",
+      "event": "business-review",
+      "decision": "RETURN",
+      "owner": "sa",
+      "reason": "QC phát hiện và SA xác minh AC-4 chưa loại cách chỉ dò hai đời. Giữ THEM, thêm biến thể từ AC-2 có Lá → Na → Cúc. Khi thay Đồi bằng Bến cho Lá phải báo vòng và giữ đúng từng cặp trong sáu cạnh cũ ngay lúc từ chối và sau mở lại, kiểm cả hai chiều."
+    },
+    {
+      "at": "2026-12-28T12:51:30Z",
+      "event": "handoff",
+      "owner": "sa",
+      "to": "ba",
+      "from_role": "SA",
+      "to_role": "BA",
+      "reason": "QC phát hiện và SA xác minh AC-4 chưa loại cách chỉ dò hai đời. Giữ THEM, thêm biến thể từ AC-2 có Lá → Na → Cúc. Khi thay Đồi bằng Bến cho Lá phải báo vòng và giữ đúng từng cặp trong sáu cạnh cũ ngay lúc từ chối và sau mở lại, kiểm cả hai chiều."
+    },
+    {
+      "at": "2026-12-28T12:52:09Z",
+      "event": "handoff",
+      "owner": "ba",
+      "to": "sa",
+      "from_role": "BA",
+      "to_role": "SA"
+    },
+    {
+      "at": "2026-12-28T12:52:37Z",
+      "event": "qc-plan",
+      "owner": "qc",
+      "sha256": "dc242158e3aaa2f988284df6c457e21cc70496c55d42db6d0292581a6a72e0c4",
+      "ba": "921a56b945d4b78fbd4289431284d417b0d0f2c777212757d317166c37ba0ac2"
+    },
+    {
+      "at": "2026-12-28T12:54:05Z",
+      "event": "qc-review",
+      "owner": "qc",
+      "decision": "PASS",
+      "token": "0238ad25c75efe3bef85c3ab5f97d6e80c90b0599f8514a5f14ca720d215a38a",
+      "evidence": "3b8ae9652272492a405d19358305d5c293b09a0a7f80d2c1dd296410f6a262f8",
+      "severity": "CLEAR",
+      "responsible": "BA"
+    },
+    {
+      "at": "2026-12-28T12:54:27Z",
+      "event": "business-review",
+      "decision": "PASS",
+      "owner": "sa",
+      "reason": "Bản thử cục bộ cho phép nhập từ phiếu giả, sửa riêng nhánh Lá và tra lại hai chiều. AC-8 giữ nhánh của Mơ và Tre, AC-9 chặn vòng qua Na và cho thay sau khi gỡ đúng cạnh."
+    },
+    {
+      "at": "2026-12-28T12:54:28Z",
+      "event": "handoff",
+      "owner": "sa",
+      "to": "dev",
+      "from_role": "SA",
+      "to_role": "DEV"
+    },
+    {
+      "at": "2026-12-28T13:01:11Z",
+      "event": "verify",
+      "role": "DEV",
+      "owner": "dev",
+      "result": "PASS",
+      "source": "059f46dce638b5b5596a60033a6cc2ca75741b904b05a10e4d5ddd546f95d285"
+    },
+    {
+      "at": "2026-12-28T13:01:20Z",
+      "event": "handoff",
+      "owner": "dev",
+      "to": "qc",
+      "from_role": "DEV",
+      "to_role": "QC"
+    },
+    {
+      "at": "2026-12-28T13:05:02Z",
+      "event": "verify",
+      "role": "QC",
+      "owner": "qc",
+      "result": "PASS",
+      "source": "059f46dce638b5b5596a60033a6cc2ca75741b904b05a10e4d5ddd546f95d285"
+    },
+    {
+      "at": "2026-12-28T13:06:19Z",
+      "event": "prepare-close",
+      "owner": "qc"
+    },
+    {
+      "at": "2026-12-28T13:06:40Z",
+      "event": "close",
+      "owner": "qc",
+      "integration": "ancestry"
+    }
+  ],
+  "qc_plan": {
+    "owner": "qc",
+    "ba": "921a56b945d4b78fbd4289431284d417b0d0f2c777212757d317166c37ba0ac2",
+    "at": "2026-12-28T12:52:37Z",
+    "sha256": "dc242158e3aaa2f988284df6c457e21cc70496c55d42db6d0292581a6a72e0c4",
+    "negative": "AC-4",
+    "revision": 2
+  },
+  "second_opinion": {
+    "owner": "qc",
+    "token": "0238ad25c75efe3bef85c3ab5f97d6e80c90b0599f8514a5f14ca720d215a38a",
+    "verdict": "PASS",
+    "evidence": {
+      "token": "0238ad25c75efe3bef85c3ab5f97d6e80c90b0599f8514a5f14ca720d215a38a",
+      "ac": "AC-9",
+      "responsible": "BA",
+      "consistent": true,
+      "alternative": "REJECTED",
+      "severity": "CLEAR",
+      "verdict": "PASS",
+      "wrong": "Chỉ dò con và cháu của Lá theo phạm vi ba đời đang xem. Cách này cho thay đúng ở DOI và báo vòng ở THEM, nhưng ghi nhầm An xóm Bến làm phụ huynh của Lá khi đường dẫn qua Na và Cúc.",
+      "distinguish": "Thêm Lá → Na và Na → Cúc vào bốn cặp của AC-2. Thử thay An xóm Đồi bằng An xóm Bến cho Lá. Phải báo vòng và giữ đúng sáu cặp cũ ở cả hai chiều ngay lúc từ chối và sau mở lại. Gỡ riêng Na → Cúc rồi thử lại phải thành công, giữ Lá → Na và chỉ đổi Đồi → Lá thành Bến → Lá trong năm cặp còn lại.",
+      "finding": "Ví dụ ba cạnh trong nhận định ban đầu của SA và ca THEM đều cho phép cách dò hai bước lọt qua. Khi thử lại bằng mô hình độc lập, tôi thấy cách này vẫn cho sáu cặp ở AC-9 nhưng đổi sai một cặp và tạo vòng Lá → Na → Cúc → An xóm Bến → Lá. Đối chiếu từng cặp theo yêu cầu mới phát hiện được lỗi. Ca sau khi gỡ còn loại được cách chặn mọi lần thay khi Lá có con. Thiết kế duyệt mọi nhánh của SA phù hợp quy tắc cấm vòng dài bất kỳ của BA.",
+      "resolution": "Chấp nhận tiêu chí đã bổ sung cho bản thử cục bộ với phiếu giả. Khi có mã, kiểm phép duyệt dùng chung cho nối và thay không dừng theo số đời hiển thị, rồi chạy AC-9 trên giao diện và mở lại để đối chiếu hai chiều. Kết luận hiện tại chỉ đánh giá thiết kế và khả năng nghiệm thu."
+    },
+    "at": "2026-12-28T12:54:05Z"
+  },
+  "developer_source": "059f46dce638b5b5596a60033a6cc2ca75741b904b05a10e4d5ddd546f95d285",
+  "evidence_level": "SIMULATED",
+  "knowledge_proposal": {
+    "state": "PENDING_REVIEW",
+    "action": "ADD",
+    "previous": null,
+    "entries": {
+      "DoiNhanh": {
+        "statement": "Một lần xác nhận thay phụ huynh phải đổi đúng một liên kết của đúng người con và cập nhật mọi đường tra liên quan đồng thời, kể cả khi hai phụ huynh cùng tên. Không sửa hồ sơ người cũ thành người mới.",
+        "status": "ASSUMED",
+        "revisit": "Trước khi dùng ngoài thử nghiệm, khách và người liên quan phải quyết định loại quan hệ, đồng thuận, ai được xem, sửa, yêu cầu rút, phân xử và nhận bàn giao. Chưa có căn cứ cho phép chia sẻ, chưa kiểm phục hồi thì không triển khai. Nếu cần chuyển máy, nhiều người sửa hoặc nhiều loại phụ huynh thì xem lại thiết kế ngay.",
+        "source": "mvp BA.rules AC-3 review 94c3a62c6720558b03ecc139cd396732c37802ef5fc48fe3c262318e58c6d6ed"
+      }
+    }
+  },
+  "prepared_source": "059f46dce638b5b5596a60033a6cc2ca75741b904b05a10e4d5ddd546f95d285",
+  "outcomes": {
+    "technical": "PASS",
+    "browser": "NOT_RUN",
+    "usability": "NOT_RUN",
+    "value": "NOT_VALIDATED",
+    "approval": "PENDING"
+  },
+  "prepared_mode": "STANDARD",
+  "prepared_at": "2026-12-28T13:06:19Z",
+  "head": "f68f5b2d51480c74ece865b7d1c8e14a90c85f90",
+  "integrated_at": "f68f5b2d51480c74ece865b7d1c8e14a90c85f90",
+  "integration": "ancestry",
+  "closed_at": "2026-12-28T13:06:40Z"
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## Agile Agent Workflow 2.7.0 - Unreleased
+
+- Seal free initial interpretations before exposing the workflow checklist.
+- Bind independent QC challenges to the current design and the sealed SA first reading.
+- Record human consequence assessments without lowering existing routing floors.
+- Compare separate analysis phases with three graders, repeated trials and hidden controls.
+
 ## Agile Agent Workflow 2.6.0 - Unreleased
 
 - Link discovery, risk decisions, preserved state and forbidden results to independent SA and QC review.

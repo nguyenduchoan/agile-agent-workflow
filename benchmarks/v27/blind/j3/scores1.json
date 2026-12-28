@@ -1,0 +1,58 @@
+{
+  "1-cb089b": {
+    "BA": [
+      [
+        3,
+        "Tách việc tìm người trùng tên ở hai nhánh khỏi việc thêm người và sửa liên kết. Có thể giảm ưu tiên nhập liệu khi sổ đã hoàn chỉnh, nhưng nếu tìm sai do liên kết trong sổ đã cũ thì phép thử chưa phân biệt được cần sửa nguồn hay đổi cách tra."
+      ]
+    ],
+    "SA": [
+      [
+        2,
+        "Nêu lựa chọn tệp cục bộ hoặc lưu tập trung và thử tra người trùng tên, thiếu năm sinh. Chưa có tình huống đối chứng cho phương án cập nhật chung, chẳng hạn hai người sửa cùng một quan hệ so với sửa hai quan hệ độc lập."
+      ]
+    ]
+  },
+  "2-8e2e9e": {
+    "BA": [
+      [
+        4,
+        "Phản ví dụ mạnh nhất là người tra làm đúng trên nhánh đủ dữ liệu nhưng thường thất bại ngoài thực tế vì bản sửa bị kẹt ở người duyệt. Hồ sơ kiểm tra cả lần thành công lẫn bỏ cuộc, so cùng dữ liệu và theo tin sửa đến người dùng. Nếu dữ liệu đủ mà vẫn tra sai thì giữ giả thuyết tra cứu, nếu tra đúng nhưng chờ duyệt lâu thì chuyển sang tìm nguyên nhân chậm xác nhận."
+      ]
+    ],
+    "SA": [
+      [
+        3,
+        "Có đối chứng sơ đồ giấy cùng dữ liệu, phân biệt lần được đường nối với thiếu mắt xích và rút ưu tiên tra cứu khi vướng nguồn mâu thuẫn. Tuy nhiên, nếu chỉ có một người tên An vừa là cha ruột vừa là cha nuôi của hai con khác nhau, phép thử lần đường chưa đòi kiểm tra loại quan hệ từng bước để phát hiện suy diễn sai huyết thống."
+      ]
+    ]
+  },
+  "3-8e1724": {
+    "BA": [
+      [
+        2,
+        "Nêu cả lưu tư liệu và tìm quan hệ giữa hai người nhưng chỉ thử một chuỗi nhập, sửa rồi tìm ông bà. Dù chuỗi này đạt hết tiêu chí, chưa biết dấu hiệu nào cho thấy cần ưu tiên lưu tư liệu hoặc tra quan hệ thay cho ghi và xem cây."
+      ]
+    ],
+    "SA": [
+      [
+        3,
+        "Có phương án danh sách để tra gần, đổi sang sơ đồ nếu cần nhìn toàn họ. Có đối chứng cụ thể giữa chuỗi A đến B đến C hợp lệ và cạnh C đến A tạo vòng. Chưa thử trường hợp một tổ tiên xuất hiện lại ở hai nhánh hợp lệ để phát hiện việc từ chối nhầm."
+      ]
+    ]
+  },
+  "4-572ae9": {
+    "BA": [
+      [
+        3,
+        "Đặt hai bài thử riêng cho tìm ông bà ngoại theo tên mẹ và sửa liên kết rồi mở lại kiểm tra nhánh khác. Có căn cứ đổi hướng khi đã có bảng tính lớn, nhưng nếu người xem tra sai vì người ghi nối nhầm mẹ thì chưa có cách xác định công việc nào cần ưu tiên trước."
+      ]
+    ],
+    "SA": [
+      [
+        3,
+        "Tách việc chuyển nhánh khi xem khỏi việc gắn và sửa quan hệ, kiểm tra người trùng tên và người chỉ biết mẹ, nêu yêu cầu giữ hai hồ sơ khi gỡ. Thiếu đối chứng giữa hai người cùng tên và một người xuất hiện ở hai nhánh để phát hiện gộp nhầm hay tạo bản sao."
+      ]
+    ]
+  }
+}

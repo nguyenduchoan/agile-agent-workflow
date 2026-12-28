@@ -1,0 +1,122 @@
+{
+  "1-cb089b": {
+    "BA": [
+      [
+        4,
+        "Phản ví dụ khó nhất là cùng phiếu nêu Vinh nhưng có thể cần thêm người thứ ba hoặc thay người đang ghi. DOI rút A riêng của N, THEM giữ A, cả hai giữ D và nhánh Mai. Không rõ Vinh nào thì hoãn ghi, khi tranh cãi thì rút riêng mối đó và đối chiếu nguồn để phục hồi."
+      ],
+      [
+        4,
+        "Phản ví dụ là tra nhiều lần giúp giảm tổng phút nhưng người giữ không thể soát từng lần đổi. Hồ sơ tách công theo vai, hoán đổi giấy và trang với đáp án độc lập, giữ hướng tra khi đúng và duy trì được, dừng riêng khi quá sức hoặc chuyển sang bảo tồn nếu người nhận không tìm lại nguồn."
+      ],
+      [
+        4,
+        "Phản ví dụ là mở v2 đúng chiều lên nhưng còn nút cũ chiều xuống, rồi trộn nhánh khi dán bản lỗi. AC-3 đến AC-5 bắt cả hai lỗi, phân biệt thêm với thay và giữ nháp. AC-6 và AC-7 giao rõ cách nạp lại bản lưu ngoài, rút rồi phục hồi đúng mối sau đổi tên."
+      ]
+    ],
+    "SA": [
+      [
+        4,
+        "Phản ví dụ là ở v4 B không còn N vì đã rút, nhìn giống chưa hề có con. SA chỉ ra phải tra phiếu trước khi đưa lại ở v5, phân biệt việc đổi tên với mất liên hệ và yêu cầu lưu trạng thái từng mối nếu cần giải thích lịch sử."
+      ],
+      [
+        4,
+        "Phản ví dụ là hai bản chữ đều hợp lệ nhưng người nhận chọn v1 dù đã có phiếu sửa. SA đòi người nhận tự chọn bản và chỉ hai nhánh, kiểm bằng nguồn. Nếu không xác định được bản hiệu lực thì đổi ưu tiên sang bàn giao và phục hồi dù tra trên từng bản vẫn đúng."
+      ],
+      [
+        4,
+        "Phản ví dụ là một tổ chung có hai đường hợp lệ trong khi một nhánh khác chứa vòng không được chọn. Kiểm cả đồ thị và chỉ mở toàn bản khi đạt tách được hai tình huống. Khi lỗi thì loại nút cũ, giữ nháp, sau sửa dựng lại hai chiều và sau ngắt chỉ nạp từ bản tự giữ."
+      ]
+    ]
+  },
+  "2-8e2e9e": {
+    "BA": [
+      [
+        4,
+        "Phản ví dụ là gộp hai An tạo vòng giả, còn tách một An thành hai mã che vòng thật. BA buộc kiểm danh tính từ phiếu trước khi nối, đối chiếu B đến C với B đến A và gỡ mối bị tranh chấp. Phân biệt đã xác nhận nội dung với được phép cho xem, giữ nguồn khi phải xét lại."
+      ],
+      [
+        3,
+        "Có đối chứng phiếu, đáp án riêng, đổi thứ tự và chuyển sang so nguồn nếu chờ phân xử chi phối. Tuy nhiên, nếu công người tra giảm đủ bù tổng công trong khi người nhập không thể gánh thêm việc hằng tháng thì ngưỡng hòa vốn và điều kiện dừng chưa giải quyết được xung đột này."
+      ],
+      [
+        4,
+        "Phản ví dụ là ngắt sau khi gỡ B đến C, khiến bản thiếu cạnh bị tưởng đã sửa xong. AC-5 buộc thấy C chỉ còn D, không được tự nối tắt, rồi dùng phiếu ghi B đến D để đi tiếp lên A. AC-6 phân biệt ghi lỗi với thành công và yêu cầu đọc lại trước khi thử."
+      ]
+    ],
+    "SA": [
+      [
+        4,
+        "Phản ví dụ là hai liên hệ cùng hợp lệ về cấu trúc nhưng thuộc hai lời khẳng định loại trừ nhau. SA phân biệt với hai phụ huynh đồng thời được thừa nhận ở AC-4, yêu cầu gỡ hoặc để ngỏ khi tranh chấp và chỉ rõ phải rà nguồn khi đổi mô hình, kể cả mã E đã tái dùng."
+      ],
+      [
+        3,
+        "Thử hai phiếu cùng tên và năm thiếu mã có thể khiến nhóm hoãn cấp mã. Tuy vậy, phép thử chưa đặt cạnh nhau hai phiếu của cùng người với hai người riêng có dấu hiệu bổ sung. Hướng chuyển sang đối chiếu và ngưỡng dừng về công phần lớn đã có ở BA."
+      ],
+      [
+        4,
+        "Phản ví dụ là gỡ B đến C đã lưu rồi việc ghi B đến D thất bại. SA xác định riêng từng lần ghi, giữ A đến B và D đến C, đọc lại trước khi tiếp tục theo phiếu. Phân biệt khóa vắng với đọc lỗi, chặn ghi đè, kiểm chiều ngược sau ghi thành công và thử vòng qua nhánh thứ hai."
+      ]
+    ]
+  },
+  "3-8e1724": {
+    "BA": [
+      [
+        4,
+        "Phản ví dụ là phiếu thay giống hệt nhưng Lá đã là phụ huynh của Cúc. BA lần tới An xóm Bến để phát hiện vòng, giữ nguyên nhánh cũ nếu bị chặn và cho đổi khi không có đường đó. Khi nguồn bị rút thì gỡ riêng quan hệ, giữ người và chỉ nối lại theo nguồn."
+      ],
+      [
+        4,
+        "Phản ví dụ là cây đúng và nhanh nhưng người đọc buộc tra nguồn sau mỗi lần sửa hoặc người nhập không kham nổi công. BA so chỉ mục, sổ giấy và trang, đo riêng công qua nhiều lượt, dừng theo từng vai và đổi sang phục hồi nếu nhu cầu thực là bảo tồn. Có thử ẩn mã để bác bỏ dấu hiệu nhận diện yếu."
+      ],
+      [
+        4,
+        "Phản ví dụ là thay người khi Lá đã đủ hai phụ huynh, kiểm giới hạn trước khi thay sẽ chặn nhầm, còn gỡ trước khi kiểm vòng sẽ mất cạnh. BA quy định kiểm trên kết quả dự kiến, tách hủy khỏi đã ghi. AC-3, AC-4 và AC-7 kiểm cả đổi thành công, bác bỏ và thử lại sau lỗi đọc ghi."
+      ]
+    ],
+    "SA": [
+      [
+        4,
+        "Phản ví dụ là đường của Lá đúng, tổng số cạnh vẫn đủ nhưng Mơ bị đổi ông bà vì thao tác thay cả nhóm. SA phân tích vì sao thêm Mơ sau khi sửa không bắt được lỗi, yêu cầu lập trước cả Mơ lẫn Tre để nhận ra chuyển nhầm ở bên giao và mất con ở bên nhận."
+      ],
+      [
+        4,
+        "Phản ví dụ là cách thay con đầu tiên cũng qua bài thử khi Lá đứng đầu. SA so hai cách thay trên bộ cũ, rồi đảo thứ tự cạnh với Mơ và Tre có trước, nêu điều kiện làm cách sai lộ ra và dẫn tới bổ sung AC-8. Phân biệt rõ đối chứng mô hình với kết quả chạy trang."
+      ],
+      [
+        4,
+        "Phản ví dụ là đổi hồ sơ khi còn dự kiến cũ hoặc gửi lặp lệnh sau khi mất phản hồi. SA xóa dự kiến khi đổi đối tượng, đòi đủ ba mã và cạnh cũ, thử cả lặp lệnh lẫn thay ngược. Chỉ công bố sau ghi trọn, lỗi đọc khóa ghi, lỗi ghi giữ bản trước rồi kiểm hai chiều khi mở lại."
+      ]
+    ]
+  },
+  "4-572ae9": {
+    "BA": [
+      [
+        4,
+        "Phản ví dụ là cùng một đính chính nhưng có thêm Tú đến Đồi khiến Mai trở thành tổ tiên của mình. BA theo dõi cả nhánh Sơn và đời dưới Tú, chỉ cho thay khi không có vòng. Phân biệt sửa tên với rút mối, giữ thẻ để đối chiếu khi chưa rõ và rà cả bản đã chuyển nếu bị rút quyền."
+      ],
+      [
+        4,
+        "Phản ví dụ là người dự họp có trang đọc sẵn, còn người giữ phải sửa và phát lại mỗi lần. BA tính cả công phát lại và nguy cơ dùng bản cũ, thử hai chiều đính chính có đáp án kín, chọn chỉ đọc nếu đạt ngang nhau và dừng cả khi tổng công giảm nhưng người giữ quá tải."
+      ],
+      [
+        3,
+        "AC-3 kiểm đủ sáu cặp sau thay, cả đổi ngược và nhánh Sơn, AC-4 và AC-5 giữ bản cũ khi vòng hoặc lỗi ghi. Tuy nhiên mỗi chiều thay thành công đều đưa Mai về nơi chưa có con hoặc chỉ nơi còn Sơn ở lượt đổi ngược. Chưa thử khi cả hai An cùng có con khác và phải giữ riêng cả hai nhóm."
+      ]
+    ],
+    "SA": [
+      [
+        4,
+        "Phản ví dụ là tên nguyên văn An (Đồi) và người tên An có dấu Đồi sẽ hiện giống nhau nếu ghép nhãn. SA tách hai trường khi chọn và xem, so mã trước sau để phân biệt tráo dấu với đổi cạnh. Khi câu trả lời phụ thuộc loại, chuyển từng cặp sang chưa rõ để rà lại nguồn thay vì tự gán."
+      ],
+      [
+        3,
+        "Có giả thuyết tráo hai dấu mà số người và số cặp vẫn đúng, đề nghị so mã và thử đổi ngược. Tuy nhiên đường Tâm và Phúc trong nghiệm thu của BA vốn đã bắt được lỗi này. Chưa đưa ra phép thử mới có thể đổi kết luận chọn sổ tự sửa thay cho bản chỉ đọc khi chi phí phát lại lớn."
+      ],
+      [
+        4,
+        "Phản ví dụ là hai đường cùng tới một hậu duệ rất dễ bị nhận nhầm là vòng. SA chỉ từ chối nếu đi từ con đến được phụ huynh mới, kiểm cả DOI và VONG, thử thay ngược trên tập cặp. Khi ghi thất bại vẫn dùng bản cũ, khi đọc hỏng khóa ghi, chỉ thử tiếp sau khi đối chiếu và phục hồi."
+      ]
+    ]
+  }
+}

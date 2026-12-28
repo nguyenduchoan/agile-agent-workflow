@@ -1,0 +1,92 @@
+{
+  "id": "fix01",
+  "title": "Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.",
+  "owner": "dev",
+  "branch": "fix/fix01",
+  "target": "refs/heads/main",
+  "status": "done",
+  "scope": [
+    "src/countdown.py",
+    "src/test_countdown.py"
+  ],
+  "depends_on": [],
+  "validation": "Kiểm thử đồng hồ và mốc 59, 60, 61 giây PASS",
+  "architecture": "unchanged: Giữ nguyên hàm display và quy tắc hiển thị MM:SS.",
+  "mode": "LIGHT",
+  "base": "main",
+  "base_oid": "23829edd3718bea68ee566b87be08e2767d8160b",
+  "created_at": "2026-12-28T13:01:32Z",
+  "checks": {
+    "DEV": {
+      "result": "PASS",
+      "source": "91eed0b51edd72b455b938050c63c7f2706a6bc2fce846a236e54c5fba7e05b2",
+      "owner": "dev",
+      "scope": [
+        "src/countdown.py",
+        "src/test_countdown.py"
+      ],
+      "validation": "Kiểm thử đồng hồ và mốc 59, 60, 61 giây PASS",
+      "at": "2026-12-28T13:02:13Z",
+      "outcomes": {
+        "browser": "NOT_RUN",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      },
+      "method": "command"
+    }
+  },
+  "plan": {
+    "intent": "fix",
+    "route": "LIGHT",
+    "mode": "LIGHT",
+    "discovery": "none",
+    "roles": [
+      "DEV"
+    ],
+    "milestone": null,
+    "reasons": [],
+    "impacts": []
+  },
+  "required_outcomes": [],
+  "events": [
+    {
+      "at": "2026-12-28T13:01:32Z",
+      "event": "start",
+      "owner": "dev"
+    },
+    {
+      "at": "2026-12-28T13:02:13Z",
+      "event": "verify",
+      "role": "DEV",
+      "owner": "dev",
+      "result": "PASS",
+      "source": "91eed0b51edd72b455b938050c63c7f2706a6bc2fce846a236e54c5fba7e05b2"
+    },
+    {
+      "at": "2026-12-28T13:02:17Z",
+      "event": "prepare-close",
+      "owner": "dev"
+    },
+    {
+      "at": "2026-12-28T13:02:23Z",
+      "event": "close",
+      "owner": "dev",
+      "integration": "ancestry"
+    }
+  ],
+  "prepared_source": "91eed0b51edd72b455b938050c63c7f2706a6bc2fce846a236e54c5fba7e05b2",
+  "outcomes": {
+    "technical": "PASS",
+    "browser": "NOT_RUN",
+    "usability": "NOT_RUN",
+    "value": "NOT_VALIDATED",
+    "approval": "PENDING"
+  },
+  "prepared_mode": "LIGHT",
+  "prepared_at": "2026-12-28T13:02:17Z",
+  "head": "f49a902d12e4261403803ec4befed85f2d38a30f",
+  "integrated_at": "f49a902d12e4261403803ec4befed85f2d38a30f",
+  "integration": "ancestry",
+  "closed_at": "2026-12-28T13:02:23Z"
+}

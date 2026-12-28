@@ -88,3 +88,12 @@ An actual debit, disclosure or other high consequence still takes STRICT. Check 
 affected data and rollback path. Always escalate for newly discovered risk. A name alone cannot
 demonstrate harmlessness. Never create MVP paperwork for a cosmetic fix. Use DELTA for changes
 to an existing rule, retaining only the affected rule, counterexample and regression evidence.
+
+## Consequences before choosing a lane
+
+Privately identify who is affected, what changes, what a repeat might do and how to recover.
+For clear local fixes keep this brief. For ambiguity or important effects, pass --assessment FILE
+to route and to start/adopt or extend. JSON keys affected, change, repeat and restore contain
+short concrete explanations. impacts is a non-empty list from the --impact vocabulary.
+This record adds risk floors and never weakens policy. Use unknown for unresolved effects.
+Escalate when context changes. Never require a discovery worksheet solely to fix a local defect.

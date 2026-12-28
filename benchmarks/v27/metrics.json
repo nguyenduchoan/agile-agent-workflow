@@ -1,0 +1,102 @@
+{
+  "trials": {
+    "c1": {
+      "prepare_s": 45.0,
+      "close_s": 51.0,
+      "mode": "LIGHT",
+      "handoffs": 0,
+      "discovery": 0,
+      "worksheet_words": 275,
+      "tokens": null
+    },
+    "c2": {
+      "prepare_s": 38.0,
+      "close_s": 45.0,
+      "mode": "LIGHT",
+      "handoffs": 0,
+      "discovery": 0,
+      "worksheet_words": 270,
+      "tokens": null
+    },
+    "c3": {
+      "prepare_s": 45.0,
+      "close_s": 56.0,
+      "mode": "LIGHT",
+      "handoffs": 0,
+      "discovery": 0,
+      "worksheet_words": 282,
+      "tokens": null
+    },
+    "g1": {
+      "prepare_s": 1497.0,
+      "close_s": 1519.0,
+      "mode": "STANDARD",
+      "handoffs": 3,
+      "discovery": 1,
+      "worksheet_words": 6690,
+      "tokens": null,
+      "qc_returns": 1,
+      "sa_returns": 0,
+      "ac": 7
+    },
+    "g2": {
+      "prepare_s": 1618.0,
+      "close_s": 1639.0,
+      "mode": "STANDARD",
+      "handoffs": 7,
+      "discovery": 1,
+      "worksheet_words": 7864,
+      "tokens": null,
+      "qc_returns": 1,
+      "sa_returns": 2,
+      "ac": 9
+    },
+    "g3": {
+      "prepare_s": 1288.0,
+      "close_s": 1298.0,
+      "mode": "STANDARD",
+      "handoffs": 3,
+      "discovery": 1,
+      "worksheet_words": 6728,
+      "tokens": null,
+      "qc_returns": 0,
+      "sa_returns": 0,
+      "ac": 7
+    }
+  },
+  "controls": {
+    "RETURN_RETURN": 30,
+    "PASS_PASS": 17,
+    "PASS_RETURN": 3
+  },
+  "short": {
+    "a": {
+      "RETURN": 5
+    },
+    "b": {
+      "PASS": 1,
+      "RETURN": 4
+    },
+    "c": {
+      "PASS": 1,
+      "RETURN": 4
+    },
+    "d": {
+      "RETURN": 3,
+      "PASS": 2
+    },
+    "e": {
+      "RETURN": 5
+    },
+    "f": {
+      "PASS": 5
+    },
+    "g": {
+      "RETURN": 5
+    }
+  },
+  "routes": {
+    "2.6": 29,
+    "current": 40
+  }
+}

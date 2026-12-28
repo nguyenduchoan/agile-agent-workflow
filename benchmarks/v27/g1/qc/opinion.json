@@ -1,0 +1,13 @@
+{
+  "token": "7f3671f0eade9da3006ab193fc12c246ac25f440ceeb9e8580a20ad1af180cd6",
+  "ac": "AC-3",
+  "responsible": "SA",
+  "consistent": true,
+  "alternative": "REJECTED",
+  "wrong": "Phép thay xóa Bến → Mai rồi thêm Liên → Mai vào tập đã có cặp này. Nếu báo thành công, người ghi mất một nhánh mà không nhận ra.",
+  "distinguish": "Từ sổ sáu cặp, gọi thẳng phép thay Bến bằng Liên cho Mai kể cả khi giao diện đã lọc Liên. Mô hình phải báo trùng và giữ dữ liệu đầu vào. Giao diện phải chặn, không báo thành công, không ghi lần nào. Mở lại phải còn sáu cặp, Mai có Bến và Liên, Bến có Mai và Sơn. Sau đó thay bằng Đồi phải ghi đúng một lần và giữ năm cặp khác.",
+  "finding": "Đối chiếu độc lập trên tập cặp cho thấy phép thay sai chỉ còn năm cặp và Mai chỉ còn Liên. Bản đầu của SA đã kiểm trùng khi nối. Bản sửa kiểm riêng lúc thay ở cả mô hình và giao diện, kể cả sau mở lại, nên loại được lỗi này. Kết quả thay hợp lệ khớp cam kết của BA về cả hai nhánh.",
+  "resolution": "Chấp nhận thiết kế cho bản thử cục bộ với dữ liệu giả. Giữ ca thay bằng Liên và ca thay bằng Đồi liên tiếp trong nghiệm thu. Đây là kết luận về khả năng kiểm chứng trước triển khai, chưa xác nhận ứng dụng chạy đúng.",
+  "severity": "CLEAR",
+  "verdict": "PASS"
+}

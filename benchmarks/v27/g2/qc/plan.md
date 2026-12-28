@@ -1,0 +1,3 @@
+[positive] AC-3 Trong sổ giả cục bộ, tạo Mai → An xóm Đồi → Lá, Cúc → An xóm Bến và Sơn → Lá. Xác nhận thay An xóm Đồi bằng An xóm Bến cho Lá. Ngay sau đó và khi mở lại, Lá chỉ có hai phụ huynh là An xóm Bến và Sơn, qua An chỉ tới Cúc.
+[negative] AC-4 Dựng lại bốn cạnh ban đầu rồi thêm Lá → Cúc. Thử thay An xóm Đồi bằng An xóm Bến cho Lá phải báo vòng Cúc → An xóm Bến → Lá → Cúc. Mở lại phải còn nguyên năm cạnh cũ.
+[oracle] Đối chiếu từng cạnh hai chiều với sơ đồ giấy sau khi đóng mở lại, kể cả khi đảo thứ tự tạo hai An. Dù báo thành công, đánh trượt nếu khác sáu người, Mai mất An xóm Đồi, Cúc mất An xóm Bến, Đồi còn Lá hoặc Bến hay Sơn thiếu Lá sau lần thay hợp lệ.

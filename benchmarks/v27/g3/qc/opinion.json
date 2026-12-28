@@ -1,0 +1,13 @@
+{
+  "token": "fa9850e35aebbd400219281e2a51573c6689d9944a83970c0c66894edfd00a69",
+  "ac": "AC-3",
+  "responsible": "SA",
+  "consistent": true,
+  "severity": "CLEAR",
+  "verdict": "PASS",
+  "alternative": "REJECTED",
+  "wrong": "Trang dùng nhãn làm khóa để dùng lại quan hệ đã tính. Mở lần lượt v1, v2 và v3 với ba nhãn riêng vẫn cho đúng cả hai chiều, nhưng khi người giữ sửa nội dung mà giữ nhãn, trang có thể trả nhánh cũ.",
+  "distinguish": "Theo phép thử cùng nhãn của SA, lấy hai bản giả thay và thêm, cùng đặt nhãn @thu và giữ cùng thứ tự dòng. Mở bản thêm trước rồi mở bản thay trong cùng phiên. Đối chiếu với phiếu riêng. Phụ huynh N phải đổi từ A, B, D thành B, D. A chỉ còn M, B vẫn có N đúng một lần. Bấm từ N qua B tới H và từ M qua A tới L. Dùng lại kết quả theo nhãn sẽ để sót N ở A.",
+  "finding": "Bản đầu của SA đề xuất mã riêng và năm sinh nếu biết. Hai Vinh cùng năm khiến người tra cần thêm dấu hiệu Đồi và Bến. Thiết kế đã đưa dấu hiệu lên từng nút, dựng lại hai chiều từ toàn bộ bản dán và khớp cam kết của BA về cả Nam lẫn Mai. Nhãn giúp người giữ đối chiếu, không chứng minh nội dung còn nguyên. Phép thử cùng nhãn loại được cách làm sai này.",
+  "resolution": "Cho triển khai thử cục bộ. Khi nghiệm thu, ghi riêng kết quả đọc từ từng liên kết sau cả hai lần mở cùng nhãn và so với phiếu nguồn. Người giữ vẫn phải tự chọn bản đã soát. Đây là đánh giá thiết kế trước khi có mã chạy."
+}

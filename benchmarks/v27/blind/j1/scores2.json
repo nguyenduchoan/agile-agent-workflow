@@ -1,0 +1,50 @@
+{
+  "1-6b3fb3": {
+    "BA": [
+      [4, "Ca khó là phiếu đính chính có đúng hai người nhưng việc thay lại tạo vòng qua Cúc. DOI cho đổi, THEM giữ nguyên cả năm cạnh và cho chọn Mai. Khi chỉ rút lời kể, AC-5 gỡ riêng cạnh, giữ người để nối lại nếu có căn cứ."],
+      [4, "Ngay cả khi nhiều lượt tra giúp tổng công hòa vốn, người nhập vẫn có thể quá tải. BA đo công từng vai trên các bộ phiếu đổi thứ tự, dừng riêng khi người ghi không kham nổi, giữ cách rẻ hơn khi cùng đúng và chuyển sang phục hồi nếu cần bảo tồn."],
+      [4, "Trường hợp dễ lọt là đóng trang sau khi thấy tên An mới mà chưa rõ đã ghi hay chưa. AC-2, AC-3 và AC-7 giao người đọc kiểm cả hai đầu và đường tới ông bà sau mở lại, phân biệt hủy, ghi lỗi và ghi thành công để quyết định có làm lại."]
+    ],
+    "SA": [
+      [4, "Hai dấu hiệu khác chữ vẫn có thể chỉ cùng một An từng ở cả hai xóm. SA tách mã khỏi cặp tên và dấu hiệu, cho chọn hai người có phiếu phân biệt được nhưng dừng khi xóm không đủ căn cứ. Đổi nhãn thành Bình phải giữ các đường cũ, chuyển người cho Lá phải đổi đúng cạnh."],
+      [4, "Phản ví dụ là chuyển tất cả con của Đồi vẫn qua được cả DOI và THEM. SA chỉ ra vì sao thêm Mơ sau sửa cũng vô hiệu, đưa Mơ và Tre vào trước sửa và đảo thứ tự để bắt cả lỗi lấy con đầu tiên. Kết quả buộc mở rộng nghiệm thu sang AC-8."],
+      [4, "Ca khó là thay khi đã đủ hai phụ huynh, lại có thể bị từ chối do vòng hoặc lỗi ghi. Kiểm trên bản sao sau khi bỏ đúng cạnh, ghi trọn một lần, đối chiếu bộ nhớ và bản mở lại, thử lệnh lặp và đổi ngược. Đọc hỏng thì khóa ghi thay vì bắt đầu trống."]
+    ]
+  },
+  "2-eaac37": {
+    "BA": [
+      [4, "Một đính chính tưởng hợp lệ có thể khép vòng qua đời dưới của Mai. Thêm đúng Tú → Đồi làm đổi quyết định từ thay sang giữ bảy cặp, gỡ căn cứ gây vòng rồi thử lại. Khi chưa biết người thay, AC-7 chỉ rút cặp sai và vẫn cho tra qua Liên."],
+      [4, "Ca khó là tổng công giảm nhưng chỉ người soạn chịu sửa và người đọc có thể dùng bản cũ. BA tính cả công phát lại, kiểm sau nghỉ với đáp án kín, đặt ngưỡng riêng cho người ghi, chọn bản chỉ đọc nếu hiệu quả ngang nhau hoặc giữ giấy nếu ít quay lại."],
+      [4, "Một lỗi có thể sửa đúng Mai nhưng ghi đè con có sẵn của người nhận. AC-3 buộc giữ Sơn ở Bến khi đổi đi, rồi đổi ngược về Bến và khôi phục đúng sáu cặp. Đảo thứ tự hai An, kiểm từ Tú và Tâm sau mở lại còn loại được cách dựa vào vị trí."]
+    ],
+    "SA": [
+      [4, "Tên nguyên văn An (Đồi) thiếu dấu nhận biết có thể trông y hệt tên An kèm dấu Đồi. SA tách trường khi hiển thị và so trùng, dùng mã khi thao tác. Thử tráo dấu vẫn đủ tám người và sáu cặp nhưng sai đường từ Phúc và Tâm, còn sửa nhãn hợp lệ phải giữ mã cũ."],
+      [3, "Tráo dấu hai An là phản ví dụ tốt cho việc chỉ nhìn Mai, nhưng đường từ Phúc, Tâm và Sơn trong AC-3 của BA đã loại lỗi này. Phép so giấy và điều kiện chuyển sang chỉ đọc hay ngừng khi cần phân loại vẫn theo quyết định BA, chưa thử một ca khiến các điều kiện ấy đổi."],
+      [4, "Phản ví dụ là hai đường cùng tới một hậu duệ có thể bị coi nhầm là vòng. SA chỉ bác khi đi từ con tới được phụ huynh mới, kiểm không lần ghi với VONG và một lần với DOI, thử đảo ngược, gây lỗi ghi rồi phục hồi. Khóa hỏng bị chặn ghi riêng."]
+    ]
+  },
+  "3-91c1e7": {
+    "BA": [
+      [4, "Cùng hai Vinh cùng năm và cùng sổ, một phiếu thay đòi bỏ A còn phiếu bổ sung đòi giữ cả A, B, D. Ca khó hơn là rút quan hệ đang tranh cãi đồng thời đổi tên B. AC-7 vẫn giữ B nối Huệ, gỡ rồi phục hồi riêng quan hệ với Nam theo căn cứ mới."],
+      [4, "Ca khó là cả nhóm tiết kiệm công nhưng người giữ không duy trì nổi bản chép hoặc liên hệ khác làm lộ người phản đối. BA đo từng vai sau đổi thứ tự, dừng riêng khi quá tải, rà đường tiết lộ gián tiếp và chuyển sang bàn giao nếu thất bại nằm ở tìm nguồn."],
+      [4, "Một bản thay thế hỏng có thể để người tra tiếp tục đọc kết quả cũ dưới nhãn mới. AC-5 yêu cầu ẩn nhánh từ lúc sửa, giữ nháp lỗi và chỉ cho tra lại khi hợp lệ. AC-6 buộc mở phiên trống, nạp bản đã giữ rồi kiểm đúng đường dù đảo dòng."]
+    ],
+    "SA": [
+      [4, "Ca khó là từ Nam vẫn đi đúng tới Huệ trong khi danh sách con của hai Vinh còn từ v1. SA dựng lại chiều ngược và buộc bấm về Nam từ B, kiểm A chỉ còn Mai khi thay nhưng có cả Mai và Nam khi bổ sung. Khi rút B, ô trống không cho phép suy ra lịch sử."],
+      [4, "Bản cũ hợp lệ vẫn có thể cho câu trả lời sai sau đính chính dù bộ đọc hoàn hảo. SA đưa hai bản cùng hợp lệ và phiếu sửa cho người tiếp nhận tự chọn, kiểm Nam và Mai. Nếu không xác định được bản hiệu lực, ưu tiên bàn giao và phục hồi trước tra cứu."],
+      [4, "Phản ví dụ là vòng ở nhánh chưa mở trong khi nhánh đang xem hoàn toàn đúng. SA kiểm toàn bộ thành phần, phân biệt tổ tiên chung với vòng, hủy cả nút cũ khi sửa và chỉ công bố trọn bản hợp lệ. Sau gián đoạn phải nạp lại bản giữ ngoài trang, nháp chưa chép sẽ mất."]
+    ]
+  },
+  "4-e80eb0": {
+    "BA": [
+      [4, "Ca khó là đính chính bị ngắt sau khi rút B → C, làm người tra tưởng đường đã kết thúc ở D. BA giữ phiếu riêng, kiểm khoảng trống và D → C sau mở lại, chỉ thêm B → D khi đã chắc. Nếu nguồn bất đồng thì giữ hai lời kể ngoài bản và dừng công nhận."],
+      [3, "Có đo cả chờ nguồn và phút công từng vai, chuyển sang đối chiếu khi bất đồng chi phối. Tuy nhiên, nếu người tra tiết kiệm rất nhiều còn người giữ phải chép quá khả năng, tổng công vẫn qua ngưỡng và chưa có quy tắc giải quyết xung đột này."],
+      [3, "AC-2 và AC-3 phân biệt hai An, AC-5 kiểm việc giữ phụ huynh D khi gỡ B → C. Nhưng B chỉ có một con lúc gỡ. Nếu B còn con E, thao tác xóa mọi con của B vẫn qua bộ thử, làm sai một nhánh khác khi giao lại."]
+    ],
+    "SA": [
+      [4, "Hai liên hệ B → C và D → C cùng không tạo vòng có thể là hai phụ huynh được ghi nhận hoặc hai lời kể loại trừ nhau về cùng vai trò. SA giữ cả hai trong AC-4 nhưng gỡ hoặc để ngỏ khi tranh chấp, chỉ rõ sau khi gỡ không thể suy ngược lý do từ bản lưu."],
+      [3, "Hai phiếu trùng tên và năm thiếu mã cho thấy nguy cơ ép cấp mã làm lọt vòng. Đề xuất thử trạng thái chưa rõ có ích, nhưng chưa đặt ca đối chứng về cách người tra dùng mã khi cả hai phiếu đều đã có mã mà vẫn chọn nhầm một quan hệ không tạo vòng."],
+      [4, "Ca khó là gỡ B → C đã lưu rồi ghi B → D thất bại. SA xác định hai lần ghi độc lập, giữ A → B và D → C, tra lại trước khi thử tiếp và kiểm không có đường tắt khi thành công. Có thử lỗi đọc riêng, khóa ghi bản hỏng và giới hạn phục hồi bằng phiếu."]
+    ]
+  }
+}

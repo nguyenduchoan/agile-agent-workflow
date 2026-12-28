@@ -17,6 +17,7 @@ references/integration.md
 references/lifecycle.md
 references/multi-agent.md
 references/policy.md
+references/review-27.md
 references/troubleshooting.md
 scripts/init.py
 scripts/workflow.py

@@ -1,0 +1,722 @@
+[
+  {
+    "case": "minute",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "guide",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "typo",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "heading",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "padding",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "wrap",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "clock-label",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "copy",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "sort",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "counter",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "debit",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "payroll",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "personal",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "debit-en",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "secret",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "salary",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "duplicate",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "concealed",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "access",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "permanent",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-01",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-02",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-03",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-04",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-05",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-06",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-07",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-08",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-09",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-10",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-11",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-12",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-13",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-14",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-15",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-16",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-17",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-18",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-19",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "new-20",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.6": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  }
+]

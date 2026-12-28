@@ -1,0 +1,34 @@
+Local checks · 2026-12-29 (UTC+7)
+Python 3.12.16
+v24.24.0
+git version 2.56.1
+Verified agile-agent-workflow 2.7.0 with 24 skill files and both host manifests.
+python3 -B -m unittest discover -s tests -p 'test_*.py'
+Ran 172 tests in 210.754s
+
+OK
+python3 -B benchmarks/v27/audit.py
+c1 verified archived source 91eed0b51edd72b455b938050c63c7f2706a6bc2fce846a236e54c5fba7e05b2
+c2 verified archived source 91eed0b51edd72b455b938050c63c7f2706a6bc2fce846a236e54c5fba7e05b2
+c3 verified archived source 5bfdd4ca489f06c64950df0d92f58916b487ea6230541d6d8ef3a99a335504e3
+g1 verified archived source b646d9fa7e3af154fb8a8808d3ae8768dddfc90ea54261db672a1c43a52b7c03
+g2 verified archived source 059f46dce638b5b5596a60033a6cc2ca75741b904b05a10e4d5ddd546f95d285
+g3 verified archived source 0dbc1c1cf185130efc3160f9b44f5c32cc94e811fb8b763449ded4848734606c
+python3 -B benchmarks/v27/retest.py
+c1 PASS
+c2 PASS
+c3 PASS
+g1 PASS
+g2 PASS
+g3 PASS
+blind.py evaluate, challenge.py and route_check.py matched archived JSON byte for byte
+sh -n install-agile.sh and Python compileall PASS
+python3 -B benchmarks/replay.py --version 2.4
+clock replay PASS LIGHT done
+mvp replay PASS STANDARD done
+python3 -B benchmarks/replay.py --version 2.5
+clock replay PASS LIGHT done
+mvp replay PASS STANDARD done
+python3 -B benchmarks/replay.py --version 2.6
+clock replay PASS LIGHT done
+mvp replay PASS STANDARD done

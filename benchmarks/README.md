@@ -1,5 +1,12 @@
 # Thử nghiệm Agile Agent Workflow
 
+## Bản 2.7
+
+[Báo cáo](v27/REPORT.vi.md) · [Thang chấm hai giai đoạn](v27/rubric.md) · [Bộ chấm](v27/blind.py)
+· [Kiểm chứng](v27/audit.py). Chạy `python3 -B benchmarks/v27/audit.py` từ gốc kho mã.
+Dùng dự án trống cài mới, giữ toàn bộ thư mục benchmarks ngoài vùng làm việc của mỗi vai.
+Các đề và đáp án đã công bố chỉ còn thích hợp cho hồi quy. Tạo bộ mới cho lần chấm mù tới.
+
 ## Bản 2.6
 
 [Báo cáo chấm mù](v26/REPORT.vi.md) · [Thang chấm](v26/rubric.md) · [Bản ghi](v26/mvp) · [Lỗi nhỏ](v26/clock)

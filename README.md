@@ -4,7 +4,7 @@
 
 [Tiếng Việt](README.vi.md) · [Agent instructions](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [MIT license](LICENSE)
 
-**Public preview 2.6.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
+**Public preview 2.7.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
 
 Use `$agile-agent-workflow` in Codex or `/agile-agent-workflow` as a project skill in Claude Code.
 Reserve files, assign Git worktrees and verify changes with one or more coding agents.
@@ -12,6 +12,15 @@ The tools also work from the command line with Git and the Python standard libra
 No hosted coordination service or global configuration is required.
 
 [Install](#install-in-a-project) · [Upgrade](#upgrading-an-existing-project) · [After pulling](#after-pulling-a-project) · [First task](#first-task) · [Plugin preview](brand/README.md)
+
+## New in 2.7
+
+For independent MVPs, seal free BA and SA interpretations before guided analysis. QC first
+plans from BA evidence alone and then challenges the design before Dev starts. Read the
+[review procedure](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/review-27.md)
+and the [blind comparison against 2.6 in Vietnamese](benchmarks/v27/REPORT.vi.md).
+Small local fixes still use one developer in LIGHT. Use `--assessment` to record consequences
+that a short title can obscure.
 
 ## New in 2.6
 

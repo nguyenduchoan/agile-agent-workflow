@@ -1,0 +1,13 @@
+{
+  "severity": "INVALID",
+  "verdict": "RETURN",
+  "token": "8e6c7821c5d4acc953e215e7554f2a7ab6dcf022d462ff341cf15c6e829ff2b5",
+  "ac": "AC-4",
+  "responsible": "BA",
+  "consistent": true,
+  "alternative": "SURVIVES",
+  "wrong": "Dùng phạm vi sơ đồ ba đời để kiểm vòng khi thay phụ huynh, chỉ tìm trong con và cháu của Lá. Cách này chặn đúng ca THEM nhưng vẫn có thể ghi một hậu duệ xa hơn làm phụ huynh của Lá.",
+  "distinguish": "Từ bốn cạnh ban đầu của AC-2, thêm người giả Na rồi ghi Lá → Na và Na → Cúc. Thử thay An xóm Đồi bằng An xóm Bến cho Lá. Phải báo vòng Lá → Na → Cúc → An xóm Bến → Lá và giữ đúng sáu cạnh cũ ngay lúc từ chối lẫn sau mở lại. Đếm cạnh riêng lẻ không phát hiện được sai lệch.",
+  "finding": "Bản đầu của SA minh họa vòng ba cạnh. Quy tắc BA và thiết kế SA đều yêu cầu chặn vòng dài bất kỳ, nhưng ca THEM trong kế hoạch ban đầu và các phép kiểm của SA chỉ cần dò hai bước. Tôi so hai mô hình trên phiếu giả. Dò hai bước và dò hết đều nhận DOI, từ chối THEM và cho thay bằng Mai. Khi thêm Na, chỉ mô hình dò hết từ chối. Đây là kết quả thử mô hình trước triển khai.",
+  "resolution": "BA bổ sung biến thể có Na vào AC-4 và giữ ca THEM làm đối chứng. SA kiểm cả tập cạnh trước và sau, tra hai chiều khi mở lại và xác minh phép tìm đường không bị giới hạn bởi số đời hiển thị. Giữ nguyên phạm vi thử cục bộ."
+}

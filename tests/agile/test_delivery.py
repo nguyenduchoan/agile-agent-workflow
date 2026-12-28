@@ -571,7 +571,7 @@ class DeliveryTest(WorkflowCase):
             self.cli("seal", "--directory", str(directory), "--role", role, "--owner", owner,
                      "--brief", workflow.delivery_sections(example())["BA.brief"])
             receipts += ["--" + role.lower() + "-note", directory / "receipt.json"]
-        self.begin("MVP", *receipts)
+        self.begin("MVP", *receipts, "--scope", "docs/agile/architecture")
         self.fill("BA")
         self.route("SA", owner="sa")
         cmd = ["qc-plan", "--id", "t1", "--owner", "sa"]
@@ -585,6 +585,7 @@ class DeliveryTest(WorkflowCase):
         self.cli(*cmd, "qc", cwd=self.work, ok=False)
         plan.write_text(text)
         self.cli(*cmd, "sa", cwd=self.work, ok=False)
+        self.write(self.work, "docs/agile/architecture/decision.md", "Design notes by SA")
         self.write(self.work, "src/a.py", "premature code")
         self.cli(*cmd, "qc", cwd=self.work, ok=False)
         self.git("restore", "src/a.py", cwd=self.work)
@@ -601,8 +602,35 @@ class DeliveryTest(WorkflowCase):
         self.assertIn("SA.comparison", self.decision(ok=False))
         self.replace("Hai bên đã trao đổi và đi đến thống nhất.", comparison)
         self.assertIn("audit", self.decision(ok=False))
+        self.replace(comparison, comparison + "\n[origin] Confirm the right reservation")
         self.audit("SA.challenge")
+        self.assertIn("qc-review", self.decision(ok=False))
+        check = ["qc-review", "--id", "t1", "--owner", "sa", "--author", "qc",
+                 "--first", self.base / "SA" / "first.md"]
+        self.write(self.work, "src/a.py", "premature code after sealing")
+        self.assertIn("first Dev handoff", self.cli(*check, "--export", cwd=self.work, ok=False).stderr)
+        self.git("restore", "src/a.py", cwd=self.work)
+        self.cli(*check, "--export", cwd=self.work, ok=True)
+        self.cli(*check[:-1], self.base / "BA" / "first.md", "--export", cwd=self.work, ok=False)
+        self.cli(*check[:6], "dev", *check[7:], "--export", cwd=self.work, ok=False)
+        packet = json.loads(self.cli(*check, "--export", cwd=self.work).stdout)
+        data = dict(token=packet["token"], severity="CLEAR", verdict="PASS", ac="AC-1",
+                    wrong="Always show a success confirmation", distinguish="Compare saved rows against issued codes",
+                    finding="Second claimant receives no extra confirmation", responsible="SA",
+                    resolution="Reject the competing request without disclosing details",
+                    alternative="REJECTED", consistent=True)
+        target = self.base / "opinion.json"
+        for patch in (dict(token="prior"), dict(consistent=False), dict(severity="INVALID"),
+                      dict(alternative="SURVIVES"), dict(ac="AC-99")):
+            target.write_text(json.dumps({**data, **patch}))
+            self.cli(*check, "--file", target, cwd=self.work, ok=False)
+        target.write_text(json.dumps(data))
+        self.cli(*check, "--file", target, cwd=self.work)
+        self.cli(*check, "--file", target, cwd=self.work, ok=False)
         self.decision()
+        self.write(self.work, "src/a.py", "premature code after approval")
+        self.assertIn("first Dev handoff", self.route("DEV", owner="dev", ok=False))
+        self.git("restore", "src/a.py", cwd=self.work)
         self.route("DEV", owner="qc", ok=False)
         self.route("DEV", owner="dev")
         self.fill("DEV")

@@ -1,0 +1,13 @@
+{
+  "token": "0deae0d02a9f1256b6c913842ff1cdcf4406115c5e0527512a9809000edd6e57",
+  "ac": "AC-3",
+  "responsible": "SA",
+  "consistent": true,
+  "alternative": "SURVIVES",
+  "wrong": "Khi nối mới thì chặn cặp lặp, nhưng khi thay lại bỏ cặp cũ rồi thêm cặp mới vào tập mà không kiểm tra trùng. Thay An (Bến) của Mai bằng Liên sẽ báo thành công dù Liên đã là phụ huynh của Mai. Sổ chỉ còn năm cặp, mất đường từ Mai qua Bến tới Tâm.",
+  "distinguish": "Từ sáu cặp ban đầu, thử thay An (Bến) của Mai bằng Liên. Kiểm tra cả thao tác trên mô hình nếu giao diện đã lọc Liên. Phép thay phải bị chặn, không ghi lần nào. Mở lại phải còn sáu cặp, Mai có Bến và Liên, Bến có Mai và Sơn. Sau đó thay Bến bằng Đồi vẫn phải thành công.",
+  "finding": "Bản đầu của SA đã cấm nối trùng. Thiết kế sau mở rộng điều này cho cả phép thay, phù hợp quy tắc BA và kết quả DOI. Tuy nhiên AC-2 chỉ thử trùng khi nối. Cả hai chiều thay ở AC-3 đều nhắm tới cặp chưa có. AC-4 kiểm vòng, AC-5 kiểm lỗi lưu. Vì vậy cách làm sai vẫn qua các ca đã nêu, kể cả khi so từng cặp sau mở lại.",
+  "resolution": "SA bổ sung ca thay bằng phụ huynh đã có vào phép kiểm AC-3 ở mô hình và giao diện, kiểm cả số lần ghi và hai chiều tra cứu. Giữ nguyên quy tắc và thiết kế, chỉ cần hoàn thiện phép nghiệm thu trước khi triển khai.",
+  "severity": "INVALID",
+  "verdict": "RETURN"
+}

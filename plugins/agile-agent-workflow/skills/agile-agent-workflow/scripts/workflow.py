@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover - native Windows
     fcntl = None
     import msvcrt
 
-__version__ = "2.6.0"
+__version__ = "2.7.0"
 
 SKILL_NAME = "agile-agent-workflow"
 LEGACY_SKILL_NAME = "agile-software-delivery"
@@ -678,8 +678,8 @@ def delivery_body(milestone, language):
     for role in ROLES:
         lines.append("## " + role + " · " + milestone)
         if role == "BA" and milestone == "MVP":
-            lines.append(("Read references/decisions-26.md. Phase 1 · Run domain-discovery after BA.signals, before editing the proposal.",
-                          "Đọc references/decisions-26.md. Bước 1 · Chạy domain-discovery sau BA.signals, trước khi viết đề xuất.")[index])
+            lines.append(("Read references/review-27.md + references/decisions-26.md. Phase 1 · Run domain-discovery after BA.signals, before editing the proposal.",
+                          "Đọc references/review-27.md + references/decisions-26.md. Bước 1 · Chạy domain-discovery sau BA.signals, trước khi viết đề xuất.")[index])
         for name, prompts in delivery_fields(milestone).items():
             if milestone == "MVP" and role == "BA" and name == "BA.problem":
                 lines.append(("## BA · 2 · MVP proposal", "## BA · 2 · Đề xuất MVP")[index])
@@ -949,7 +949,7 @@ def reading(sections, role):
 
 
 def require_reading(record, sections, role):
-    if not (record.get("independent") and record.get("quality_version") == 26):
+    if not (record.get("independent") and record.get("quality_version") in (26, 27)):
         return
     key = "SA.challenge" if role == "SA" else "QC.review"
     parts = [s.strip() for s in one_line(sections[key], "audit").split("|")]
@@ -961,6 +961,53 @@ def require_reading(record, sections, role):
 for _field, _extra in DECISIONS.items():
     QUALITY[_field] = tuple((old + " " + new).strip()
                             for old, new in zip(QUALITY.get(_field, ("", "")), _extra))
+
+
+# Independent MVPs: the QC plan precedes disclosure of the design. The second
+# opinion binds the complete candidate and the original first read, not only tags.
+def panel(record):
+    return record.get("quality_version") == 27 and bool(record.get("independent"))
+
+
+def review_key(record, sections):
+    return digest([record["independent"], record["qc_plan"]["sha256"], reading(sections, "SA")])
+
+
+def decision_check(record, sections, data, first):
+    require(isinstance(data, dict) and data.get("token") == review_key(record, sections),
+            "Stale QC review. Export the current design again")
+    level = data.get("severity")
+    expected = {"CLEAR": "PASS", "DEFER": "PASS", "INVALID": "RETURN", "AUTHORITY": "BLOCK"}
+    require(isinstance(level, str) and level in expected and data.get("verdict") == expected[level],
+            "Invalid severity or verdict for QC review")
+    require(type(data.get("consistent")) is bool and data.get("alternative") in ("REJECTED", "SURVIVES"),
+            "State consistency and the outcome of the counterexample")
+    if level == "DEFER":
+        require(all(isinstance(data.get(k), str) and substantive(data[k]) for k in ("limit", "revisit"))
+                and data["limit"] != data["revisit"], "Record a bounded exclusion and a condition to revisit it")
+    ac = data.get("ac")
+    require(isinstance(ac, str) and ac in ac_ids(sections["BA.criteria"]), "Invalid QC review criterion")
+    fields = [data.get(k) for k in ("wrong", "distinguish", "finding", "resolution")]
+    require(all(isinstance(v, str) and substantive(v) and len(set(v.casefold().split())) >= 4
+                for v in fields) and len(set(fields)) == len(fields), "Independent QC reasoning required")
+    require(isinstance(data.get("responsible"), str) and ID.fullmatch(data["responsible"]),
+            "Name the decision owner")
+    require(hashlib.sha256(first).hexdigest() == record["independent"]["SA"]["sha256"],
+            "SA first read mismatch")
+    if data["verdict"] == "PASS":
+        statement = one_line(sections["SA.comparison"], "origin")
+        require(len(statement.split()) >= 4 and statement in first.decode("utf-8"),
+                "SA.comparison [origin] must quote the sealed first read")
+        require(data.get("alternative") == "REJECTED" and data.get("consistent") is True,
+                "Return a viable false success or contradictory design before approval")
+    return data["verdict"]
+
+
+def require_panel(record, sections):
+    if panel(record):
+        active = record.get("second_opinion", {})
+        require(active.get("verdict") == "PASS" and active.get("token") == review_key(record, sections),
+                "A fresh independent qc-review PASS is required before Dev")
 
 
 def quality_prompt(key, language):
@@ -1022,7 +1069,7 @@ def quality_review(record, sections, proof):
         if role in proof:
             value = tagged(sections, field, key)[key]
             visible = "\n".join(v for k, v in sections.items() if k.startswith(role + "."))
-            require(value.split()[:3] == [name, ac, "MATCH"] and (record.get("quality_version") == 26 or len(value.split()) >= 7)
+            require(value.split()[:3] == [name, ac, "MATCH"] and (record.get("quality_version") in (26, 27) or len(value.split()) >= 7)
                     and not re.search(r"\b(?:CONFLICT|MISMATCH|BLOCKER)\b", visible),
                     field + " rule, AC or surface conflict. Return for review")
     if record.get("independent"):
@@ -1126,10 +1173,10 @@ def reviewed_delivery(record, metadata, body, through, deciding=False):
             require(all(value != answer for field, value in other.items() if field != key),
                     t("delivery_fields", fields=key))
         proof["SA"] = digest([proof["SA"], answers])
-    if discovery and record.get("quality_version") in (25, 26):
+    if discovery and record.get("quality_version") in (25, 26, 27):
         sections = delivery_sections(body)
         quality_review(record, sections, proof)
-        if record["quality_version"] == 26:
+        if record["quality_version"] in (26, 27):
             check_consequence(record, sections, proof)
             for role in ("SA", "QC"):
                 if role in proof:
@@ -1137,6 +1184,7 @@ def reviewed_delivery(record, metadata, body, through, deciding=False):
     for role in ROLES[:ROLES.index(record["role"])]:
         require(record["reviewed"].get(role) == proof[role], t("delivery_changed", role=role))
     if business and "SA" in proof and not deciding:
+        require_panel(record, delivery_sections(body))
         review = record["business_review"]
         require(review["decision"] == "PASS" and review["digest"] == business_digest(metadata, proof),
                 t("br_pass"))
@@ -1490,6 +1538,21 @@ def digest(value):
 IMPACTS = ("limited", "unknown", "privacy", "money", "integrity", "irreversible", "access")
 
 
+def consequences(args):
+    """Structured operator assessment adds floors, never overrides a stronger signal."""
+    if not args.assessment:
+        return
+    data = json.loads(read_text(Path(args.assessment)), object_pairs_hook=unique_object)
+    fields = {"affected", "change", "repeat", "restore", "impacts"}
+    require(isinstance(data, dict) and set(data) == fields and isinstance(data["impacts"], list)
+            and data["impacts"] and all(isinstance(v, str) and v in IMPACTS for v in data["impacts"])
+            and all(isinstance(data[k], str) and substantive(data[k]) for k in fields - {"impacts"}),
+            "Expected affected, change, repeat, restore and impacts")
+    check_credentials(json.dumps(data, ensure_ascii=False), "assessment")
+    args.impact = sorted(set(args.impact + data["impacts"]))
+    args.assessed = data
+
+
 def classify(title, scopes, policy, intent="auto", mode=None, milestone=None, kind=None, impacts=()):
     """Consequences and policy set floors independently of the requested workflow."""
     words = " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFC", title).casefold()))
@@ -1536,9 +1599,21 @@ def classify(title, scopes, policy, intent="auto", mode=None, milestone=None, ki
     # A single innocuous-looking path or a 'typo' label cannot cancel an observable consequence.
     copy_only = (intent == "trivial" and matches(r"typo|spelling|chính tả") and scopes and
                  all(re.search(r"\.(?:md|rst|txt)$", p, re.I) for p in scopes))
+    # An explicit edit to a term in documentation may mention a sensitive concept.
+    # Only ignore the noun, never an action, declared impact or a path floor.
+    term_edit = copy_only and matches(r"chính tả (?:từ|chữ|cụm từ)|typo in (?:the )?(?:word|term)")
     for reason, pattern in (
-        ("high consequence", r"data loss|mất dữ liệu|migration|di chuyển dữ liệu|security|authorization|"
-         r"phân quyền|authentication|xác thực|public api|bảo mật|rollback|xóa nhầm|xoá nhầm|ghi đè|"
+        ("repeated durable effect", r"(?:xuất kho|nhập kho|ghi sổ|giữ chỗ|tạo đơn|trừ|thu phí|debit|deducted|stock)"
+         r".{0,60}(?:hai (?:lần|lượt)|2 (?:lần|lượt)|lặp|trùng|twice|double)|"
+         r"(?:ví|tài khoản|số dư).{0,24}(?:trừ|giảm|âm)|duplicate (?:stock|order|reservation)"),
+        ("different principals", r"(?:xem|mở|tải|gửi|nhận|thấy|đọc|tìm|sửa).{0,75}"
+         r"(?:người bên cạnh|chi nhánh khác|bộ phận khác|người lạ|khách kế tiếp|người khác)|"
+         r"(?:chi nhánh|phòng ban|nhóm) a .{0,80}(?:chi nhánh|phòng ban|nhóm) b|"
+         r"(?:lộ|gửi nhầm|hiện|xem được|in ra|lọt|đọc được).{0,70}(?:mật khẩu|thông tin riêng)|"
+         r"(?:exposes?|leaks?|reveals?).{0,50}(?:password|private|other account)"),
+        ("sensitive term", r"security|bảo mật|mật khẩu|password"),
+        ("high consequence", r"data loss|mất dữ liệu|migration|di chuyển dữ liệu|authorization|"
+         r"phân quyền|authentication|xác thực|public api|rollback|xóa nhầm|xoá nhầm|ghi đè|"
          r"permanent(?:ly)? delet(?:e|ed|ion)|corrupt(?:s|ed|ion)?|không thể khôi phục|vĩnh viễn"),
         ("transaction", r"ghi nợ|khấu trừ|tài khoản bị trừ|trừ tiền|thu tiền|trừ phí|tính phí|"
          r"bị (?:thanh toán|hoàn tiền)|(?:thanh toán|hoàn tiền).{0,30}(?:hai lần|2 lần|sai|nhầm)|"
@@ -1547,15 +1622,15 @@ def classify(title, scopes, policy, intent="auto", mode=None, milestone=None, ki
         ("charge error",
          r"double (?:charge|debit)|charged? twice|charged? (?:two|2) times|refunds?|payouts?|overcharged?"),
         ("disclosure", r"(?:xem|nhìn|thấy|đọc|mở|tải|sửa|truy cập|hiện|lộ|gửi).{0,90}"
-         r"(?:đồng nghiệp|bảng lương|phiếu lương|mật khẩu|hồ sơ lương)|"
-         r"(?:view|see|read|access|show|export|expose)\w*.{0,80}(?:coworker|colleague|payroll|payslip|password)"),
+         r"(?:đồng nghiệp|bảng lương|phiếu lương|hồ sơ lương)|"
+         r"(?:view|see|read|access|show|export|expose)\w*.{0,80}(?:coworker|colleague|payroll|payslip)"),
         ("privacy or access", r"riêng tư|dữ liệu cá nhân|hồ sơ riêng|rò rỉ|trái phép|vượt quyền|lộ (?:dữ liệu|thông tin)|"
          r"(?:thấy|đọc|xem|sửa|tải|nhận|hiện|lấy|gửi|truy cập).{0,90}"
          r"(?:người|khách|tài khoản|đơn vị|nhóm|công ty|người dùng|khách hàng) khác|"
          r"(?:người|khách|user|tài khoản) a .{0,80}(?:người|khách|user|tài khoản) b|"
          r"(?:see|sees|view|read|edit|download|access|receives?|show|shows).{0,80}(?:another|other user|someone else|private)|"
          r"cross tenant|unauthorized|data leak|without permission|access control")):
-        if matches(pattern) and not (copy_only and reason == "money"):
+        if matches(pattern) and not (copy_only and reason == "money" or term_edit and reason == "sensitive term"):
             reasons.append(reason)
             level = "STRICT"
     if milestone == "PROD" or set(impacts) - {"limited", "unknown"}:
@@ -1622,8 +1697,6 @@ def receipts(args, milestone):
         item = json.loads(read_text(path))
         require(isinstance(item, dict) and item == seal(role, item["owner"], item["brief"],
                                                        path.with_name("first.md")), "Invalid receipt " + role)
-        if role == "SA":
-            tagged({"first": read_text(path.with_name("first.md"))}, "first", "goal candidate cheaper lockin reverse")
         notes[role] = item
     ba, sa = notes["BA"], notes["SA"]
     require(ba["brief"] == sa["brief"] and ba["owner"] == args.owner and
@@ -1864,6 +1937,12 @@ class Workflow:
         require(not outside, t("outside_scope", paths=shown))
         self.remember_base(record, base)
         changed.discard(self.document(record["id"]))
+        # Check throughout the first design review, including the interval between
+        # plan, second opinion and handoff. Existing code is expected on rework.
+        if panel(record) and record["role"] == "SA" and not any(
+                e.get("to_role") == "DEV" for e in record["events"]):
+            require(all(under(p, self.policy.architecture) and p.lower().endswith(".md") for p in changed),
+                    "Wait for independent QC review and first Dev handoff before implementation")
         if record["status"] == "closing":
             self.check_prepared(record, changed, self.policy)
         return changed
@@ -2280,6 +2359,8 @@ class Workflow:
         record["required_outcomes"] = args.require_outcome
         if args.rule:
             record["rules"] = {key: digest(rules[key]) for key in args.rule}
+        if getattr(args, "assessed", None):
+            record["assessments"] = [args.assessed]
         if notes:
             record["independent"] = notes
         if milestone:
@@ -2287,7 +2368,7 @@ class Workflow:
             record["reviewed"] = {}
             record["business_review"] = {"decision": "PENDING"}
             if milestone == "MVP":
-                record["quality_version"] = 26
+                record["quality_version"] = 27
                 record["domain_discovery"] = []
                 record["initial_proposal"] = proposal_digest(delivery_sections(body))
         add_event(record, args.command, owner=args.owner)
@@ -2337,6 +2418,8 @@ class Workflow:
                                           impacts=impacts)
             if record.get("business_review", {}).get("decision") == "PASS":
                 record["business_review"] = {"decision": "PENDING"}
+            if getattr(args, "assessed", None):
+                record.setdefault("assessments", []).append(args.assessed)
             add_event(record, "extend", owner=args.owner, added=added, mode=level, impacts=impacts)
         return dict(public(record), added=added, risk_paths=triggers, mode=level)
 
@@ -2411,9 +2494,9 @@ class Workflow:
         self.scope_check(record)
         sections = delivery_sections(body)
         discovery_evidence(sections)
-        if record.get("quality_version") in (25, 26):
+        if record.get("quality_version") in (25, 26, 27):
             discovery_quality(sections)
-            if record["quality_version"] == 26:
+            if record["quality_version"] in (26, 27):
                 validate_exploration(sections)
         if record.get("independent"):
             require(record["owner"] == record["independent"]["BA"]["owner"], "Independent BA required")
@@ -2430,13 +2513,13 @@ class Workflow:
     def cross_check(self, args, data):
         record = self.owned(data, args.id, args.owner)
         role = record.get("role")
-        require(record.get("quality_version") == 26 and role in ("SA", "QC"), "Review as SA or QC")
+        require(record.get("quality_version") in (26, 27) and role in ("SA", "QC"), "Review as SA or QC")
         _, body = parse_task(read_text(managed_path(self.root, self.document(args.id))))
         return reading(delivery_sections(body), role)
 
     def qc_plan(self, args, data):
         record = self.owned(data, args.id, args.owner)
-        require(record.get("quality_version") in (25, 26) and record.get("independent")
+        require(record.get("quality_version") in (25, 26, 27) and record.get("independent")
                 and record["role"] == "SA" and record["status"] == "in_progress",
                 "Use qc-plan after independent BA handoff, before business-review")
         path = managed_path(self.root, self.document(args.id))
@@ -2452,7 +2535,7 @@ class Workflow:
                 "QC must be distinct from BA and SA")
         prior = record.get("qc_plan")
         changes = self.scope_check(record)
-        require(prior or not changes, "Seal initial QC plan before implementation")
+        require(panel(record) or prior or not changes, "Seal initial QC plan before implementation")
         require(not prior or prior["ba"] != proof["BA"], "QC plan already sealed for this BA revision")
         require(not prior or prior["owner"] == author, "Keep the original QC author")
         raw = Path(args.file).read_bytes()
@@ -2469,6 +2552,37 @@ class Workflow:
         record["qc_plan"] = plan
         add_event(record, "qc-plan", owner=author, sha256=plan["sha256"], ba=proof["BA"])
         return plan
+
+    def qc_review(self, args, data):
+        record = self.owned(data, args.id, args.owner)
+        require(panel(record) and record["role"] == "SA" and record["status"] == "in_progress"
+                and record.get("qc_plan") and record["business_review"]["decision"] != "PASS",
+                "Use qc-review after qc-plan and before business-review PASS")
+        plan = record["qc_plan"]
+        require(args.author == plan["owner"] and args.owner == record["independent"]["SA"]["owner"],
+                "Keep the original QC and SA owners")
+        self.scope_check(record)
+        metadata, body = parse_task(read_text(managed_path(self.root, self.document(args.id))))
+        self.metadata_matches(record, metadata)
+        reviewed_delivery(record, metadata, body, "SA", deciding=True)
+        sections = delivery_sections(body)
+        token = review_key(record, sections)
+        first = Path(args.first).read_bytes()
+        require(hashlib.sha256(first).hexdigest() == record["independent"]["SA"]["sha256"],
+                "SA first read mismatch")
+        if args.export:
+            return dict(token=token, first=first.decode("utf-8"), fields=reading(sections, "SA")["fields"])
+        raw = read_text(Path(args.file))
+        check_credentials(raw, "qc-review")
+        result = json.loads(raw, object_pairs_hook=unique_object)
+        decision = decision_check(record, sections, result, first)
+        prior = record.get("second_opinion", {})
+        require(prior.get("token") != token, "Revise the rejected evidence before requesting a new verdict")
+        record["second_opinion"] = dict(owner=args.author, token=token, verdict=decision,
+                                        evidence=result, at=now())
+        add_event(record, "qc-review", owner=args.author, decision=decision, token=token,
+                  evidence=digest(result), severity=result["severity"], responsible=result["responsible"])
+        return record["second_opinion"]
 
     def business_review(self, args, data):
         record = self.owned(data, args.id, args.owner)
@@ -2489,9 +2603,10 @@ class Workflow:
             require(not FAILED_RESULT.search(reason) and not re.search(r"\bBLOCKER\b", reason), t("br_args"))
             self.scope_check(record)
             proof = reviewed_delivery(record, metadata, body, "SA", deciding=True)
-            if record.get("quality_version") in (25, 26):
+            if record.get("quality_version") in (25, 26, 27):
                 require(len(set(re.findall(r"\w+", reason.casefold()))) >= 6,
                         "Explain the business-review decision with concrete evidence")
+            require_panel(record, delivery_sections(body))
             review["digest"] = business_digest(metadata, proof)
         elif args.decision == "BLOCK":
             metadata["status"] = record["status"] = "blocked"
@@ -2652,8 +2767,8 @@ class Workflow:
             record["plan"] = classify(metadata["title"], record["scope"], self.policy,
                                       record["plan"]["intent"], level, record.get("milestone"),
                                       impacts=record["plan"].get("impacts", []))
-        if record.get("quality_version") in (25, 26) and "domain_discovery" in record:
-            if record["quality_version"] == 26:
+        if record.get("quality_version") in (25, 26, 27) and "domain_discovery" in record:
+            if record["quality_version"] in (26, 27):
                 record["evidence_level"] = one_line(delivery_sections(body)["QC.review"], "evidence").split()[0]
             record["knowledge_proposal"] = knowledge_candidate(
                 record, delivery_sections(body), knowledge(self.root, self.policy))
@@ -3042,6 +3157,7 @@ def build_parser():
     note.add_argument("--directory", required=True)
     route = commands.add_parser("route", help="recommend the smallest sufficient workflow")
     route.add_argument("--title", required=True)
+    route.add_argument("--assessment", help="structured consequence JSON file")
     route.add_argument("--impact", choices=IMPACTS, action="append", default=[])
     route.add_argument("--scope", action="append", required=True)
     route.add_argument("--intent", choices=INTENTS, default="auto")
@@ -3070,6 +3186,7 @@ def build_parser():
         command.add_argument("--intent", choices=INTENTS, default="auto")
         command.add_argument("--rule", action="append", default=[])
         command.add_argument("--require-outcome", action="append", choices=OUTCOMES, default=[])
+        command.add_argument("--assessment", help="structured consequence JSON file")
         command.add_argument("--impact", choices=IMPACTS, action="append", default=[])
         command.add_argument("--ba-note")
         command.add_argument("--sa-note")
@@ -3093,6 +3210,7 @@ def build_parser():
     extend = commands.add_parser("extend", help="reserve additional paths for an open task")
     extend.add_argument("--id", required=True)
     extend.add_argument("--owner", required=True)
+    extend.add_argument("--assessment", help="structured consequence JSON file")
     extend.add_argument("--impact", action="append", choices=IMPACTS, default=[])
     extend.add_argument("--scope", action="append", default=[], help="additional file or directory; repeatable")
     discovery = commands.add_parser("domain-discovery", help="BA records MVP discovery before proposing scope")
@@ -3106,6 +3224,12 @@ def build_parser():
     plan.add_argument("--owner", required=True)
     plan.add_argument("--author")
     source = plan.add_mutually_exclusive_group(required=True)
+    source.add_argument("--export", action="store_true")
+    source.add_argument("--file")
+    opinion = commands.add_parser("qc-review", help="review SA independently against the sealed plan")
+    for flag in ("id", "owner", "author", "first"):
+        opinion.add_argument("--" + flag, required=True)
+    source = opinion.add_mutually_exclusive_group(required=True)
     source.add_argument("--export", action="store_true")
     source.add_argument("--file")
     review = commands.add_parser("business-review", help="SA reviews the business outcome before Dev")
@@ -3174,11 +3298,13 @@ def main(argv=None):
             print(delivery_body(args.milestone, args.lang or _language[0]), end="")
             return 0
         needs_policy = args.command in ("route", "knowledge", "verify", "reopen", "adopt", "extend",
-                                        "domain-discovery", "cross-check", "qc-plan", "business-review", "handoff", "prepare-close", "close") or \
+                                        "domain-discovery", "cross-check", "qc-plan", "qc-review", "business-review", "handoff", "prepare-close", "close") or \
             (args.command == "check" and bool(args.id))
         workflow = Workflow(args.repo, policy_required=needs_policy)
         if workflow.policy and not os.environ.get("AGILE_LANG"):
             set_language(workflow.policy.language)
+        if args.command in ("route", "start", "adopt", "extend"):
+            consequences(args)
         if args.command == "route":
             require(args.title.strip(), t("title_required"))
             emit(classify(args.title, sorted({scope_path(p) for p in args.scope}), workflow.policy,
@@ -3284,6 +3410,8 @@ def main(argv=None):
                 output = workflow.cross_check(args, data)
             elif args.command == "qc-plan":
                 output = workflow.qc_plan(args, data)
+            elif args.command == "qc-review":
+                output = workflow.qc_review(args, data)
             elif args.command == "business-review":
                 output = workflow.business_review(args, data)
             elif args.command == "handoff":

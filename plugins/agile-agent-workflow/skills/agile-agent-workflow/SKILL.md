@@ -3,7 +3,7 @@ name: agile-agent-workflow
 description: Use Agile Agent Workflow for vague customer briefs, product discovery, quick UI mockups, solution architecture, and multi-step Git changes. Guide BA, SA, Dev and QC through MVP, UAT or PROD with verifiable handoffs and isolated worktrees. Use in projects that adopt this workflow or when asked to set it up. Skip unrelated questions and trivial edits.
 license: MIT
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
   homepage: "https://github.com/nguyenduchoan/agile-agent-workflow"
 ---
 
@@ -36,12 +36,13 @@ Choose MVP, UAT or PROD from the requested outcome. If unclear, propose MVP for 
 the assumption and resolve material ambiguity before building. Analysis or mock only? Deliver that
 without starting a Git task or implying implementation approval. For product implementation, use
 `start` or `adopt` with `--milestone`. Follow [role handoffs](references/delivery.md) on each slice.
+After both free readings are sealed, follow [independent challenge](references/review-27.md).
 For new MVPs all four roles read [Decision checks](references/decisions-26.md) before filling the worksheet.
 
 BA, SA and QC must read [Business Review](references/business-review.md). BA covers first use,
 a complete business cycle and the product boundary. SA checks the design independently and runs
 `business-review` before any Dev handoff. Return gaps to BA or block a decision only the customer
-can make. For independent MVPs, seal the QC plan before SA PASS. Dev builds the reviewed slice. QC replays the business counterexample and tries to break
+can make. For independent MVPs, seal the QC plan and obtain qc-review PASS before SA PASS. Dev builds the reviewed slice. QC replays the business counterexample and tries to break
 the promised behavior. Return work to the responsible role when evidence changes. Each role can be
 a separate authorized agent or a distinct pass by one agent. Never claim independent review without it.
 

@@ -1,0 +1,59 @@
+{
+  "g1": {
+    "rejected": {
+      "invalid-pass": "Invalid severity or verdict for QC review",
+      "authority-pass": "Invalid severity or verdict for QC review",
+      "defer-no-limit": "Record a bounded exclusion and a condition to revisit it",
+      "alternative-survives": "Return a viable false success or contradictory design before approval",
+      "inconsistent": "Return a viable false success or contradictory design before approval",
+      "wrong-ac": "Invalid QC review criterion",
+      "stale": "Stale QC review. Export the current design again",
+      "echo": "Independent QC reasoning required",
+      "changed-first": "SA first read mismatch",
+      "BA.scope": "A fresh independent qc-review PASS is required before Dev",
+      "SA.design": "A fresh independent qc-review PASS is required before Dev",
+      "SA.checks": "A fresh independent qc-review PASS is required before Dev",
+      "RETURN": "A fresh independent qc-review PASS is required before Dev",
+      "BLOCK": "A fresh independent qc-review PASS is required before Dev"
+    },
+    "unsupported_prose": "PASS"
+  },
+  "g2": {
+    "rejected": {
+      "invalid-pass": "Invalid severity or verdict for QC review",
+      "authority-pass": "Invalid severity or verdict for QC review",
+      "defer-no-limit": "Record a bounded exclusion and a condition to revisit it",
+      "alternative-survives": "Return a viable false success or contradictory design before approval",
+      "inconsistent": "Return a viable false success or contradictory design before approval",
+      "wrong-ac": "Invalid QC review criterion",
+      "stale": "Stale QC review. Export the current design again",
+      "echo": "Independent QC reasoning required",
+      "changed-first": "SA first read mismatch",
+      "BA.scope": "A fresh independent qc-review PASS is required before Dev",
+      "SA.design": "A fresh independent qc-review PASS is required before Dev",
+      "SA.checks": "A fresh independent qc-review PASS is required before Dev",
+      "RETURN": "A fresh independent qc-review PASS is required before Dev",
+      "BLOCK": "A fresh independent qc-review PASS is required before Dev"
+    },
+    "unsupported_prose": "PASS"
+  },
+  "g3": {
+    "rejected": {
+      "invalid-pass": "Invalid severity or verdict for QC review",
+      "authority-pass": "Invalid severity or verdict for QC review",
+      "defer-no-limit": "Record a bounded exclusion and a condition to revisit it",
+      "alternative-survives": "Return a viable false success or contradictory design before approval",
+      "inconsistent": "Return a viable false success or contradictory design before approval",
+      "wrong-ac": "Invalid QC review criterion",
+      "stale": "Stale QC review. Export the current design again",
+      "echo": "Independent QC reasoning required",
+      "changed-first": "SA first read mismatch",
+      "BA.scope": "A fresh independent qc-review PASS is required before Dev",
+      "SA.design": "A fresh independent qc-review PASS is required before Dev",
+      "SA.checks": "A fresh independent qc-review PASS is required before Dev",
+      "RETURN": "A fresh independent qc-review PASS is required before Dev",
+      "BLOCK": "A fresh independent qc-review PASS is required before Dev"
+    },
+    "unsupported_prose": "PASS"
+  }
+}

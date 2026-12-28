@@ -1,0 +1,18 @@
+{
+  "1-994da6": {
+    "BA": [[3, "Dựa vào việc người dùng cần làm lần đầu để chọn giữa tìm ông bà ngoại theo tên mẹ và sửa nhầm liên kết rồi mở lại cây. Nếu người giữ phả phải làm cả hai, chưa có cách nhận ra việc nào gây khó khăn hơn trong cách làm hiện tại."]],
+    "SA": [[2, "Có ca trùng tên, chỉ biết mẹ và gỡ nhầm liên kết mà giữ hồ sơ. Chưa có đối chứng để biết người xem lạc nhánh vì cách điều hướng hay vì dữ liệu thiếu, cũng chưa nêu kết quả nào sẽ làm đổi phương án."]]
+  },
+  "2-743922": {
+    "BA": [[3, "Nếu gia phả đã hoàn chỉnh và chỉ cần giới thiệu thì hạ ưu tiên nhập liệu. Có bài tìm người trùng tên riêng với bài thêm và sửa quan hệ. Tìm đúng một người vẫn có thể đi đôi với khó nhìn toàn họ, nên phép thử này chưa phân biệt được nhu cầu xem toàn cục."]],
+    "SA": [[2, "Có phương án dùng tệp khi chỉ đọc và lưu tập trung khi nhiều người sửa. Phép thử chỉ quan sát việc đọc với năm sinh hoặc cha mẹ bị thiếu, chưa có tình huống đối chứng cho hai thay đổi cùng hồ sơ để đánh giá nhu cầu cập nhật chung."]]
+  },
+  "3-c98cc2": {
+    "BA": [[4, "So cùng dữ liệu với cách làm hiện tại, tách đúng, sai và chưa thể kết luận. Tra chậm dù đủ mắt xích ủng hộ cải thiện tra cứu, còn tra nhanh khi đủ nhưng thường thiếu nhánh thì chuyển sang tìm nguyên nhân thiếu. Phản ví dụ mạnh nhất là nhánh trống do chủ ý giữ kín bị xem là thu thập sót. Hồ sơ yêu cầu phân biệt giữ kín, chưa hỏi và chưa rõ danh tính, đồng thời xác minh quyền xem trước khi quyết định bổ sung."]],
+    "SA": [[3, "Đối chứng bằng sơ đồ giấy cùng dữ liệu, theo dõi từng mắt xích và chuyển ưu tiên sang đối chiếu nguồn nếu người dùng đã tự lần được quan hệ. Tuy nhiên, với hai người cha cùng tên An đều thiếu năm sinh và thông tin cha mẹ, chưa thử xem người dùng có dừng khi không thể xác định đúng người dù nhìn thấy đường nối đầy đủ."]]
+  },
+  "4-551d05": {
+    "BA": [[2, "Nêu các nhu cầu lưu tư liệu, tìm quan hệ và lập cây nhưng chỉ thử một luồng gộp ghi rồi tra cứu. Sửa đúng sau tải lại và tìm được ông bà đều có thể đạt ngay cả khi khó khăn chính là lưu tư liệu. Chưa có phép thử để chọn giữa các mục đích này."]],
+    "SA": [[3, "Phân biệt danh sách quanh một người với sơ đồ toàn họ, có ca thêm quan hệ và phản ví dụ C làm cha mẹ của A khi A dẫn tới B rồi C. Chưa thử cùng một tác vụ trên cả hai cách xem để biết khi nào danh sách thực sự không đủ."]]
+  }
+}

@@ -5,12 +5,8 @@ verbatim brief, milestone and operational limits. No access to the other author,
 trials, product examples, customer simulations or proposed scope. Keep each first read
 short enough to inspect. Use the customer's language. Never invent a customer decision.
 
-* BA independently explores plausible goals, how work happens now, the domain and its
-  exceptions, competing options and observations that could reverse a preference.
-  Leave scope open. Separate confirmed statements, inferences, assumptions and unknowns.
-* SA independently interprets the problem, develops a plausible competing explanation,
-  and identifies a counterexample, risks, a simpler experiment and disconfirming evidence.
-  Make no assumptions about BA's choices.
+Only distribute [the free reading](first-read.md) for this first pass. Withhold this guide,
+the role checklists, all examples and the project workspace until both receipts exist.
 
 Save each as first.md. Before revealing anything, seal each note with the helper in its
 own directory. Keep the original notes outside the shared worktree. Start the MVP with
@@ -28,20 +24,14 @@ directories containing first.md. Pass `--ba-note DIR1/receipt.json --sa-note DIR
 to start with --milestone MVP in a neutral checkout. The coordinator runs start, then grants
 each author only their authorized inputs. Archive both notes, receipts and assignment instructions.
 
-## Decision checks in 2.6
+## Decision checks since 2.7
 
-Follow [decision checks](decisions-26.md). Supply [first-read instructions](first-read.md) in
-each private space. SA signs an independent goal, candidate, cheaper test, lock-in risk and
-disconfirmation. Without a qualified first pass, start will reject the pair of receipts.
-SA before PASS and QC after testing each read `cross-check` and sign their own comparison.
-Keep the blind evaluator separate. Predeclare the weights, evidence boundaries and disagreement
-rule. Strip version, identity and downstream results before scoring. Give graders reversed order,
-seal both scorecards and review disagreements before revealing the mapping. Retain ties.
+After sealing, follow [the second opinion](review-27.md) alongside the state checks.
+QC must confirm the current design before SA can approve it.
 
 ## Independent QC since 2.5
 
-Use [the first-read instructions](first-read.md) for each separate first pass. After BA hands
-off, the coordinator runs the following in the task worktree. Keep QC in a separate directory.
+After BA hands off, the coordinator runs the following in the task worktree. Keep QC in a separate directory.
 Share only the exported brief, scope, rules, boundary and criteria. Keep SA's analysis and all
 implementation files out of this step. Have QC write one line per tag in plan.md with
 `[positive] AC-n` and `[negative] AC-n` followed by a concrete input and expected result,

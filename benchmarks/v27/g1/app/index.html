@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <title>Sổ gia phả · Bản thử cục bộ</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="mast">
+      <svg aria-hidden="true" width="58" height="58" viewBox="0 0 60 60">
+        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M30 19v27Q30 53 18 54 M30 46Q30 53 42 54 M30 39 14 23 M30 39 46 23 M30 46 9 39 M30 46 51 39"/>
+        </g>
+        <g fill="currentColor">
+          <path d="M30 2Q17 13 30 23Q43 13 30 2M5 14Q4 29 19 28Q20 14 5 14M55 14Q56 29 41 28Q40 14 55 14M1 35Q5 46 17 42Q13 31 1 35M59 35Q55 46 43 42Q47 31 59 35"/>
+        </g>
+      </svg>
+      <h1>Sổ gia phả</h1>
+      <p id="stats"></p>
+    </div>
+    <p class="notice"><strong>Chỉ dùng dữ liệu giả.</strong> Sổ lưu cục bộ, không gửi đi. Dùng một thẻ, mở lại cùng địa chỉ và hồ sơ trình duyệt. Xóa dữ liệu có thể làm mất sổ. Hãy giữ thẻ gốc để đối chiếu.</p>
+  </header>
+  <noscript>Cần bật JavaScript và mở trang từ máy chủ cục bộ.</noscript>
+  <p id="locked" role="alert" hidden></p>
+  <main hidden id="workspace">
+    <aside class="paper">
+      <h2>Thêm người</h2>
+      <form id="create" autocomplete="off">
+        <label for="new-name">Họ tên</label>
+        <input id="new-name" required placeholder="Ví dụ An">
+        <label for="new-note">Dấu nhận biết <span>· tùy chọn</span></label>
+        <input id="new-note" placeholder="Ví dụ xóm Bến">
+        <button class="primary">＋ Thêm vào sổ</button>
+        <p id="create-error" role="alert"></p>
+      </form>
+      <section class="index">
+        <h2>Danh sách</h2>
+        <div id="registry"></div>
+      </section>
+    </aside>
+    <section class="paper chart">
+      <p id="message" role="status"></p>
+      <div id="empty">
+        <svg viewBox="0 0 216 126" width="216" aria-hidden="true">
+          <path d="M64 22v19h88V22M108 41v48M31 106V89h154v17" fill="none" stroke="currentColor" stroke-width="2"/>
+          <g fill="currentColor">
+            <circle cx="64" cy="22" r="14"/><circle cx="152" cy="22" r="14"/>
+            <circle cx="31" cy="106" r="11"/><circle cx="185" cy="106" r="11"/>
+          </g>
+          <circle cx="108" cy="64" r="18" fill="#aa582e" stroke="#fffaf0" stroke-width="4"/>
+        </svg>
+        <h2>Sổ đang trống</h2>
+        <p>Bắt đầu từ một người trên thẻ giả. Thêm dấu nhận biết để phân biệt người trùng tên.</p>
+        <p>Khi có đủ hai người, chọn <strong>Nối phụ huynh và con</strong>. Chọn tên trên sơ đồ để lần theo từng đời.</p>
+      </div>
+      <div id="branch" hidden>
+        <div class="tools">
+          <h2>Nhánh đang xem</h2>
+          <button id="link" class="primary">＋ Nối phụ huynh và con</button>
+        </div>
+        <p id="need-more">Thêm người thứ hai trước khi nối.</p>
+        <h3>Phụ huynh</h3>
+        <div id="parents" class="row"></div>
+        <div class="stem"></div>
+        <div id="focus" tabindex="-1" role="group" aria-label="Người đang xem"></div>
+        <div class="stem"></div>
+        <div id="children" class="row"></div>
+        <h3>Con</h3>
+        <p class="tip">Chọn tên để tra tiếp. Chọn người con rồi nhấn “Thay” ở thẻ phụ huynh cần đổi.</p>
+      </div>
+      <footer>Chỉ hiển thị liên kết đã nhập. Sơ đồ không xác nhận huyết thống, hôn nhân hay thứ bậc.</footer>
+    </section>
+  </main>
+  <dialog aria-labelledby="caption" id="editor">
+    <h2 id="caption"></h2>
+    <form id="change" autocomplete="off">
+      <div id="fields"></div>
+      <p id="change-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel">Hủy</button>
+        <button id="commit" class="primary">Lưu thay đổi</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

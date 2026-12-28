@@ -62,12 +62,12 @@ def replay(folder, root, probe=None):
         return result.stdout if ok else result.stdout + result.stderr
 
     helper = SCRIPTS / "workflow.py"
-    if not latest:
-        # A historical assignment must start with its original worksheet schema.
-        # Never relax the current gates or alter the archived answers to pass new ones.
-        base = "69ac7e8c4d8f51b421065cc6fee44b3d04cb142f" if current else "7465f70970ef8f79e2f4d97a5b230bce79f31400"
-        original = run("git", "show", base + ":" + helper.relative_to(HERE.parent).as_posix(), cwd=HERE)
-        helper = root / ".git/legacy-workflow.py"
+    # A historical assignment must start with its original worksheet schema.
+    # Never relax the current gates or alter the archived answers to pass new ones.
+    base = ("46c2f073cb64d410c7e75cbdd255706f98ace89e" if latest else
+            "69ac7e8c4d8f51b421065cc6fee44b3d04cb142f" if current else "7465f70970ef8f79e2f4d97a5b230bce79f31400")
+    original = run("git", "show", base + ":" + helper.relative_to(HERE.parent).as_posix(), cwd=HERE)
+    helper = root / ".git/legacy-workflow.py"
 
     def cli(*args, cwd=root):
         return json.loads(run(sys.executable, "-B", helper, *args, cwd=cwd))
@@ -110,8 +110,7 @@ def replay(folder, root, probe=None):
     verify_archive(folder, record, files)
     run("git", "add", "-A")
     run("git", "commit", "-qm", "Trial baseline")
-    if not latest:
-        helper.write_text(original, encoding="utf-8")
+    helper.write_text(original, encoding="utf-8")
     result = cli(*args)
     validate(result["plan"]["route"] == record["plan"]["route"], "route")
     work = Path(result["path"])

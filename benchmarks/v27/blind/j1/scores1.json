@@ -1,0 +1,18 @@
+{
+  "1-6b3fb3": {
+    "BA": [[2, "Có nêu lưu tư liệu và tìm quan hệ giữa hai người, nhưng phép thử gộp cả nhập và tra cứu trong một kịch bản. Dù người nhập sửa đúng và người xem chỉ đúng ông bà, vẫn chưa biết việc nào cần ưu tiên hay khi nào chuyển sang lưu tư liệu."]],
+    "SA": [[3, "Phân biệt tra cứu trên dữ liệu dựng sẵn với cập nhật bằng cách gỡ liên kết mà giữ hai hồ sơ, có vòng A–B–C–A để thử từ chối. Chưa có bài đối chứng cho trường hợp người dùng đi đúng từng bước trên danh sách nhưng vẫn không nhìn ra toàn nhánh nên cần sơ đồ."]]
+  },
+  "2-eaac37": {
+    "BA": [[3, "Tách được hai việc qua bài tìm ông bà ngoại theo tên mẹ và bài sửa nhầm rồi mở lại kiểm tra cả nhánh không liên quan. Nếu người xem tra sai vì dữ liệu gốc nối nhầm mẹ, chưa có cách xác định nên ưu tiên sửa dữ liệu hay cải thiện tra cứu."]],
+    "SA": [[3, "Tách luồng đọc và sửa, thử người chỉ biết mẹ, dùng mã riêng và giữ hồ sơ khi gỡ liên kết. Chưa thử đối chứng việc sửa đúng một liên kết khi cùng hồ sơ xuất hiện ở hai nhánh, nên có thể bỏ sót lỗi gỡ cả hai."]]
+  },
+  "3-91c1e7": {
+    "BA": [[3, "Phân biệt giới thiệu phả đã có với đính chính qua việc tìm người trùng tên, lần theo thế hệ và thử sửa liên kết. Tìm đúng một cá nhân vẫn có thể đi cùng nhu cầu nhìn toàn họ, chưa có bài thử cho quyết định có cần sơ đồ."]],
+    "SA": [[3, "Có căn cứ chọn tệp cục bộ khi chỉ đọc và xét lưu tập trung khi cùng sửa, có phép thử nhận diện người trùng tên và thông tin cha mẹ thiếu. Chưa thử hai người sửa khác nhau để phân biệt việc cần chia sẻ bản mới với việc cần phân xử nội dung."]]
+  },
+  "4-e80eb0": {
+    "BA": [[4, "Đối chiếu việc tra quan hệ, hợp nhất và bàn giao với cách làm hiện tại, đo riêng đúng, sai, chưa kết luận và công sức từng người. Phản ví dụ mạnh nhất là tra rất nhanh trên nhánh đủ dữ liệu nhưng kẹt ở nhánh đang chờ phân xử. Thử cả ca thành công và ca bỏ dở rồi theo bản sửa tới người nhận giúp phát hiện thời gian chờ, chuyển ưu tiên khỏi cả tra cứu lẫn tăng tốc nhập."]],
+    "SA": [[3, "Đối chứng bằng sơ đồ giấy cùng dữ liệu, kiểm tra đường nối và trường hợp thiếu mắt xích, chuyển hướng nếu vướng hai nguồn bất đồng. Vẫn có thể chọn nhầm giữa hai người tên An đều thiếu năm sinh và thông tin cha mẹ, mỗi người lại có đường nối đầy đủ. Chưa nêu cách thử hoặc dừng kết luận khi chính danh tính đầu mút chưa rõ."]]
+  }
+}

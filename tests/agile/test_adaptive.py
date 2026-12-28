@@ -226,3 +226,28 @@ class AdaptiveTest(WorkflowCase):
         for title in ["Sửa lỗi hiển thị khác màu", "Sửa lỗi nhãn số hóa", "Fix spelling in the digitize button"]:
             self.assertEqual(workflow.classify(title, ["view.css"], policy)["mode"], "LIGHT")
         self.assertEqual(workflow.classify("Fix a bug", ["view.css"], policy)["mode"], "STANDARD")
+
+    def test_structured_assessment_carries_through_route_and_start(self):
+        evidence = self.base / "impact.json"
+        args = ["--assessment", evidence]
+        route = ["route", "--title", "Fix update", "--scope", "src/a.py", *args]
+        evidence.write_text('{"impacts":["limited"]}')
+        self.cli(*route, ok=False)
+        assessment = dict(affected="Warehouse clerk", change="Adjust balance", repeat="Duplicate movement",
+                          restore="Manual reconciliation", impacts=["integrity"])
+        evidence.write_text(json.dumps(assessment))
+        self.assertEqual(json.loads(self.cli(*route).stdout)["mode"], "STRICT")
+        task = json.loads(self.cli(*self.start_args(), "--kind", "fix", *args).stdout)
+        self.assertEqual(task["mode"], "STRICT")
+        self.assertEqual(task["assessments"], [assessment])
+
+    def test_unstructured_first_reads(self):
+        paths = []
+        for role, owner, message in (("BA", "agent-a", "Find out what is already working."),
+                                     ("SA", "sa", "Consider two alternative end goals.")):
+            folder = self.base / role
+            self.write(folder, "first.md", message)
+            self.cli("seal", "--role", role, "--owner", owner, "--brief", "Build an app", "--directory", folder)
+            paths.extend(["--" + role.lower() + "-note", folder / "receipt.json"])
+        out = json.loads(self.cli(*self.start_args(), "--milestone", "MVP", *paths).stdout)
+        self.assertEqual(out["quality_version"], 27)

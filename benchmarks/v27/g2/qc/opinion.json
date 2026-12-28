@@ -1,0 +1,13 @@
+{
+  "token": "0238ad25c75efe3bef85c3ab5f97d6e80c90b0599f8514a5f14ca720d215a38a",
+  "ac": "AC-9",
+  "responsible": "BA",
+  "consistent": true,
+  "alternative": "REJECTED",
+  "severity": "CLEAR",
+  "verdict": "PASS",
+  "wrong": "Chỉ dò con và cháu của Lá theo phạm vi ba đời đang xem. Cách này cho thay đúng ở DOI và báo vòng ở THEM, nhưng ghi nhầm An xóm Bến làm phụ huynh của Lá khi đường dẫn qua Na và Cúc.",
+  "distinguish": "Thêm Lá → Na và Na → Cúc vào bốn cặp của AC-2. Thử thay An xóm Đồi bằng An xóm Bến cho Lá. Phải báo vòng và giữ đúng sáu cặp cũ ở cả hai chiều ngay lúc từ chối và sau mở lại. Gỡ riêng Na → Cúc rồi thử lại phải thành công, giữ Lá → Na và chỉ đổi Đồi → Lá thành Bến → Lá trong năm cặp còn lại.",
+  "finding": "Ví dụ ba cạnh trong nhận định ban đầu của SA và ca THEM đều cho phép cách dò hai bước lọt qua. Khi thử lại bằng mô hình độc lập, tôi thấy cách này vẫn cho sáu cặp ở AC-9 nhưng đổi sai một cặp và tạo vòng Lá → Na → Cúc → An xóm Bến → Lá. Đối chiếu từng cặp theo yêu cầu mới phát hiện được lỗi. Ca sau khi gỡ còn loại được cách chặn mọi lần thay khi Lá có con. Thiết kế duyệt mọi nhánh của SA phù hợp quy tắc cấm vòng dài bất kỳ của BA.",
+  "resolution": "Chấp nhận tiêu chí đã bổ sung cho bản thử cục bộ với phiếu giả. Khi có mã, kiểm phép duyệt dùng chung cho nối và thay không dừng theo số đời hiển thị, rồi chạy AC-9 trên giao diện và mở lại để đối chiếu hai chiều. Kết luận hiện tại chỉ đánh giá thiết kế và khả năng nghiệm thu."
+}

@@ -4,7 +4,7 @@
 
 [English guide](README.md) · [Hướng dẫn cho trợ lý](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [Giấy phép MIT](LICENSE)
 
-**Bản thử nghiệm công khai 2.6.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
+**Bản thử nghiệm công khai 2.7.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
 Mỗi công việc có một người phụ trách, một thư mục Git riêng và kết quả kiểm chứng trước khi gộp mã.
 Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ điều phối.
 
@@ -12,6 +12,14 @@ Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ đi�
 
 Bản [tiện ích thử nghiệm](plugins/agile-agent-workflow) dùng chung tên và biểu tượng cho Codex và Claude Code.
 Có thể [xem bộ nhận diện](brand/README.md) và thử trên máy trong thời gian thu thập phản hồi.
+
+## Có gì mới ở bản 2.7
+
+Khi cần đánh giá độc lập, BA và SA viết nhận định tự do và khóa cả hai bản trước khi đọc
+hướng dẫn phân tích. QC lập kế hoạch từ đề xuất BA, sau đó phản biện thiết kế trước khi Dev
+nhận việc. Xem [quy trình và quyết định](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/review-27.md)
+và [so sánh chấm mù với 2.6](benchmarks/v27/REPORT.vi.md). Lỗi nhỏ cục bộ vẫn dùng LIGHT
+với một Dev. Dùng `--assessment` khi cần ghi nhận hậu quả khó suy ra từ tiêu đề.
 
 ## Có gì mới ở bản 2.6
 

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sổ gia phả · Bản thử cục bộ</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M24 39V15M24 29Q9 29 9 18M24 29Q39 29 39 18M14 41h20"/>
+          <circle cx="24" cy="10" r="5"/><circle cx="9" cy="13" r="5"/><circle cx="39" cy="13" r="5"/>
+        </svg>
+        <h1>Sổ gia phả</h1>
+      </div>
+      <button id="add" class="primary" disabled>＋ Thêm người</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="notice">
+      <strong>Bản thử</strong>
+      <span>Chỉ dùng dữ liệu giả. Sổ lưu cục bộ trên trình duyệt này. Dùng một thẻ, giữ phiếu riêng và mở lại đúng địa chỉ.</span>
+    </div>
+    <noscript>Hãy bật JavaScript để mở sổ.</noscript>
+    <div id="blocked" role="alert" hidden>
+      <h2>Không đọc được sổ</h2>
+      <p>Đã khóa ghi để bảo vệ bản cũ. Kiểm tra quyền lưu của trình duyệt và định dạng dữ liệu rồi mở lại. Đừng xóa bản lưu.</p>
+      <button id="retry">Mở lại</button>
+    </div>
+    <main hidden>
+      <aside>
+        <div class="row">
+          <h2>Thành viên</h2>
+          <span id="count"></span>
+        </div>
+        <label class="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>
+          </svg>
+          <input type="search" id="find" placeholder="Tìm tên, dấu hiệu…" aria-label="Tìm tên hoặc dấu hiệu">
+        </label>
+        <div id="list"></div>
+      </aside>
+      <article>
+        <p id="status" role="status"></p>
+        <section id="intro">
+          <svg aria-hidden="true" viewBox="0 0 280 120">
+            <path d="M85 38v22h110V38M140 60v36" stroke="currentColor" stroke-width="2" fill="none"/>
+            <rect x="40" y="8" width="90" height="36" rx="10"/><rect x="150" y="8" width="90" height="36" rx="10"/>
+            <rect x="95" y="76" width="90" height="36" rx="10" class="focus"/>
+            <path d="M68 26h34M178 26h34M123 94h34" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <h2>Ghi người đầu tiên</h2>
+          <p>Đối chiếu phiếu giả rồi nhập tên. Nếu trùng tên, thêm dấu hiệu như tên xóm. Khi đã có hai người, mở hồ sơ người con để nối với phụ huynh.</p>
+          <button id="start" class="primary">＋ Thêm người đầu tiên</button>
+        </section>
+        <div id="profile" hidden>
+          <div class="row heading">
+            <div>
+              <span class="kicker">Đang xem</span>
+              <h2 id="title" tabindex="-1"></h2>
+              <p id="hint"></p>
+            </div>
+            <button id="edit">Sửa hồ sơ</button>
+          </div>
+          <div class="row">
+            <h3>Ông bà và phụ huynh</h3>
+            <button id="link">＋ Nối phụ huynh</button>
+          </div>
+          <p class="caption">Mũi tên đi từ phụ huynh đến con. Chọn tên để xem tiếp.</p>
+          <div id="branches"></div>
+          <div id="current"></div>
+          <div class="row">
+            <h3>↓ Con</h3>
+            <button id="linkChild">＋ Nối con</button>
+          </div>
+          <div id="kids"></div>
+        </div>
+      </article>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="action">
+    <form id="form">
+      <h2 id="action"></h2>
+      <div id="details">
+        <label>Tên <input id="name" autocomplete="off" placeholder="Nhập tên trên phiếu"></label>
+        <label>Dấu hiệu <span>(tùy chọn)</span><input id="mark" autocomplete="off" placeholder="Ví dụ như xóm Đồi"></label>
+        <p>Dùng dấu hiệu để phân biệt những người trùng tên. Nếu chưa chắc, hãy đối chiếu phiếu trước khi lưu.</p>
+      </div>
+      <div id="relation">
+        <div id="saved"></div>
+        <label id="selection"><span id="prompt"></span><select id="candidate"></select></label>
+        <div id="preview" aria-live="polite"></div>
+      </div>
+      <p id="error" role="alert"></p>
+      <div class="actions">
+        <button id="cancel" type="button">Hủy</button>
+        <button id="submit" class="primary" type="submit">Xác nhận</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

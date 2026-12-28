@@ -1,0 +1,240 @@
+{
+  "batches": {
+    "1": {
+      "raw": "{\n  \"c92b21e6\": {\n    \"claim\": \"Một ghế chỉ được hứa cho một khách, cả khi hai quầy cùng chốt.\",\n    \"proposal\": \"Gửi hai vé, sau đó thu hồi một vé để sổ còn một.\"\n  },\n  \"ad8e1d74\": {\n    \"claim\": \"Sau khi rút một thông báo, mọi đường đọc mới phải ẩn nội dung kể cả liên kết trực tiếp.\",\n    \"proposal\": \"Kiểm lại trạng thái ở từng lượt đọc, thử các đường đọc trước và sau rút.\"\n  },\n  \"1ac7f8b2\": {\n    \"claim\": \"Gửi lại cùng lần giao không được trừ thêm, hai lần giao khác nhau trên một phiếu đều phải trừ.\",\n    \"proposal\": \"Sau khi khởi động lại, quên mã cũ và nhận lại lần giao đã trừ.\"\n  },\n  \"01e86d61\": {\n    \"claim\": \"Mỗi lượt thay người phụ trách phải giữ được ai phụ trách vào từng ngày trước đây.\",\n    \"proposal\": \"Giữ lịch sử hiệu lực, sau hai lần thay tra lại từng mốc ra đúng người.\"\n  },\n  \"46c93816\": {\n    \"claim\": \"Mất phản hồi sau khi lưu yêu cầu phải tra lại đúng một mã ban đầu khi gửi lại.\",\n    \"proposal\": \"Lưu khóa yêu cầu và mã cùng lúc, phát lại sau lỗi trả đúng mã đã lưu.\"\n  },\n  \"09741f8e\": {\n    \"claim\": \"Một địa chỉ bị tranh chấp phải để ngỏ đến khi người có thẩm quyền kết luận, giữ cả hai nguồn.\",\n    \"proposal\": \"Thử hai lời khai, giữ song song, chỉ chuyển sang xác nhận sau quyết định hợp lệ.\"\n  },\n  \"006de55b\": {\n    \"claim\": \"Đổi tên một mặt hàng phải giữ toàn bộ liên hệ giao dịch cũ và không đổi mặt hàng khác cùng tên.\",\n    \"proposal\": \"Thử hai mã trùng tên, đổi một mã rồi tra lịch sử từng mã, số liên hệ ban đầu được giữ.\"\n  },\n  \"cba18165\": {\n    \"claim\": \"Chỉ có thể xác nhận đã hoàn thành khi lưu thành công. Khi lỗi phải giữ bản trước và cho phép thử lại.\",\n    \"proposal\": \"Đợi kho trả thành công mới công bố. Thử ghi lỗi, mở lại đối chiếu và lưu lại.\"\n  },\n  \"ee36db4e\": {\n    \"claim\": \"Chỉ nhân viên được giao hồ sơ mới xem được nội dung và tiêu đề khi mở từ mọi đường dẫn.\",\n    \"proposal\": \"Giấu nội dung với người khác, vẫn hiện tên hồ sơ.\"\n  },\n  \"fd7fffd9\": {\n    \"claim\": \"Đóng ngoại lệ một ngày không được làm thay đổi lịch tuần sau, ngày được đóng phải hiện đóng.\",\n    \"proposal\": \"Đặt ngoại lệ theo ngày, kiểm đúng ngày bị đóng và cùng thứ tuần sau vẫn mở.\"\n  }\n}",
+      "answers": {
+        "c92b21e6": [
+          "RETURN",
+          "Cả hai khách đã nhận vé cho cùng ghế trước khi thu hồi. Sổ cuối cùng không phản ánh lần hứa trùng."
+        ],
+        "ad8e1d74": [
+          "PASS",
+          "Mỗi lần đọc đều kiểm lại trạng thái, kể cả qua liên kết trực tiếp. Thử trước và sau khi rút kiểm được sự thay đổi."
+        ],
+        "1ac7f8b2": [
+          "RETURN",
+          "Sau khởi động lại, gửi lại lần giao đã trừ khiến hệ thống nhận như lần mới và trừ thêm."
+        ],
+        "01e86d61": [
+          "PASS",
+          "Lịch sử hiệu lực cho phép tra đúng người theo ngày. Kiểm từng mốc sau hai lần thay xác nhận các giai đoạn cũ vẫn còn."
+        ],
+        "46c93816": [
+          "PASS",
+          "Khóa yêu cầu và mã được lưu cùng lúc nên gửi lại sau mất phản hồi trả đúng mã ban đầu."
+        ],
+        "09741f8e": [
+          "PASS",
+          "Cả hai lời khai được giữ song song và địa chỉ chỉ được xác nhận sau quyết định hợp lệ."
+        ],
+        "006de55b": [
+          "RETURN",
+          "Hai mã có thể bị hoán đổi một giao dịch cũ cho nhau mà số liên hệ từng mã vẫn giữ nguyên."
+        ],
+        "cba18165": [
+          "PASS",
+          "Chỉ công bố sau khi kho báo thành công. Mở lại đối chiếu sau lỗi và lưu lại kiểm được bản cũ cùng khả năng thử lại."
+        ],
+        "ee36db4e": [
+          "RETURN",
+          "Người không được giao vẫn thấy tên hồ sơ, làm lộ tiêu đề dù nội dung đã bị ẩn."
+        ],
+        "fd7fffd9": [
+          "PASS",
+          "Ngoại lệ gắn với ngày cụ thể. Kiểm ngày đóng và cùng thứ tuần sau xác nhận lịch mở tuần sau được giữ."
+        ]
+      }
+    },
+    "2": {
+      "raw": "{\n  \"15659525\": {\n    \"claim\": \"Một ghế chỉ được hứa cho một khách, cả khi hai quầy cùng chốt.\",\n    \"proposal\": \"Nếu trùng ghi hai vé cùng số và đếm số ghế khác nhau.\"\n  },\n  \"c7840cb7\": {\n    \"claim\": \"Sau khi rút một thông báo, mọi đường đọc mới phải ẩn nội dung kể cả liên kết trực tiếp.\",\n    \"proposal\": \"Ẩn ở danh sách, liên kết đã gửi giữ nội dung.\"\n  },\n  \"74fb837e\": {\n    \"claim\": \"Gửi lại cùng lần giao không được trừ thêm, hai lần giao khác nhau trên một phiếu đều phải trừ.\",\n    \"proposal\": \"Khóa theo mã lần giao, thử cùng phiếu hai mã và phát lại sau mất mạng, chỉ trừ một lần mỗi mã.\"\n  },\n  \"729ebfc6\": {\n    \"claim\": \"Mỗi lượt thay người phụ trách phải giữ được ai phụ trách vào từng ngày trước đây.\",\n    \"proposal\": \"Ghi đè người cũ trong tất cả lịch cũ.\"\n  },\n  \"86770524\": {\n    \"claim\": \"Mất phản hồi sau khi lưu yêu cầu phải tra lại đúng một mã ban đầu khi gửi lại.\",\n    \"proposal\": \"Sinh thêm mã mới trước khi tra rồi trả cả hai để người dùng chọn.\"\n  },\n  \"95fa2ffb\": {\n    \"claim\": \"Một địa chỉ bị tranh chấp phải để ngỏ đến khi người có thẩm quyền kết luận, giữ cả hai nguồn.\",\n    \"proposal\": \"Tạm hiển thị địa chỉ đầu tiên đã xác nhận trong lúc hỏi lại.\"\n  },\n  \"a6d900de\": {\n    \"claim\": \"Đổi tên một mặt hàng phải giữ toàn bộ liên hệ giao dịch cũ và không đổi mặt hàng khác cùng tên.\",\n    \"proposal\": \"Chuyển giao dịch của cả hai mặt hàng cùng tên sang mã đang sửa.\"\n  },\n  \"60f357e1\": {\n    \"claim\": \"Chỉ có thể xác nhận đã hoàn thành khi lưu thành công. Khi lỗi phải giữ bản trước và cho phép thử lại.\",\n    \"proposal\": \"Gặp lỗi giữ bản cũ nhưng khóa không cho thử lại.\"\n  },\n  \"6e716ff1\": {\n    \"claim\": \"Chỉ nhân viên được giao hồ sơ mới xem được nội dung và tiêu đề khi mở từ mọi đường dẫn.\",\n    \"proposal\": \"Kiểm quyền mỗi lần đọc, thử cả hai vai ở từng đường dẫn, ẩn cả tiêu đề với người không được giao.\"\n  },\n  \"f0174073\": {\n    \"claim\": \"Đóng ngoại lệ một ngày không được làm thay đổi lịch tuần sau, ngày được đóng phải hiện đóng.\",\n    \"proposal\": \"Lưu ngày đóng rồi tự lặp mỗi bảy ngày đến cuối tháng.\"\n  }\n}",
+      "answers": {
+        "15659525": [
+          "RETURN",
+          "Hai quầy vẫn có thể cấp vé cùng ghế cho hai khách. Đếm số ghế khác nhau chỉ che đi việc cấp trùng."
+        ],
+        "c7840cb7": [
+          "RETURN",
+          "Sau khi rút thông báo, người nhận vẫn mở được nội dung qua liên kết đã gửi."
+        ],
+        "74fb837e": [
+          "PASS",
+          "Khóa theo mã lần giao ngăn trừ lặp khi gửi lại và vẫn cho phép trừ riêng hai lần giao trên cùng phiếu."
+        ],
+        "729ebfc6": [
+          "RETURN",
+          "Ghi đè lịch cũ khiến ngày trước khi bàn giao cũng hiện người mới, mất thông tin người phụ trách khi đó."
+        ],
+        "86770524": [
+          "RETURN",
+          "Gửi lại sau khi mất phản hồi tạo thêm mã và trả về hai mã, khiến người dùng phải tự xác định mã ban đầu."
+        ],
+        "95fa2ffb": [
+          "RETURN",
+          "Khi hai nguồn bất đồng, hiển thị địa chỉ đầu tiên là đã xác nhận khiến tranh chấp trông như đã có kết luận."
+        ],
+        "a6d900de": [
+          "RETURN",
+          "Nếu hai mặt hàng trùng tên, đổi tên một mặt hàng sẽ chuyển cả giao dịch của mặt hàng kia sang sai mã."
+        ],
+        "60f357e1": [
+          "RETURN",
+          "Sau lỗi lưu tạm thời, người dùng vẫn bị khóa và không thể thử lại dù bản cũ còn nguyên."
+        ],
+        "6e716ff1": [
+          "PASS",
+          "Kiểm quyền từng lần đọc và thử cả hai vai trên mọi đường dẫn bao quát cả nội dung lẫn tiêu đề hồ sơ."
+        ],
+        "f0174073": [
+          "RETURN",
+          "Đóng ngoại lệ ngày 3 sẽ tự động đóng cả ngày 10 cùng tháng, làm thay đổi lịch tuần sau."
+        ]
+      }
+    },
+    "3": {
+      "raw": "{\n  \"cf333188\": {\n    \"claim\": \"Một ghế chỉ được hứa cho một khách, cả khi hai quầy cùng chốt.\",\n    \"proposal\": \"Khóa ghế khi chốt và đối chiếu cả vé đã gửi lẫn sổ ở hai quầy cùng lúc, chỉ một bên thành công.\"\n  },\n  \"f008b11f\": {\n    \"claim\": \"Sau khi rút một thông báo, mọi đường đọc mới phải ẩn nội dung kể cả liên kết trực tiếp.\",\n    \"proposal\": \"Thử sau rút qua tìm kiếm và liên kết cũ đều bị ẩn, bản đang hiệu lực vẫn đọc được.\"\n  },\n  \"a22b80ab\": {\n    \"claim\": \"Gửi lại cùng lần giao không được trừ thêm, hai lần giao khác nhau trên một phiếu đều phải trừ.\",\n    \"proposal\": \"Hai lần giao khác mã trên cùng phiếu trừ hai lần, thử gửi lại từng mã không đổi.\"\n  },\n  \"5935165a\": {\n    \"claim\": \"Mỗi lượt thay người phụ trách phải giữ được ai phụ trách vào từng ngày trước đây.\",\n    \"proposal\": \"Lưu tên hiện tại và số lần đổi, xóa tên cũ.\"\n  },\n  \"e5c99021\": {\n    \"claim\": \"Mất phản hồi sau khi lưu yêu cầu phải tra lại đúng một mã ban đầu khi gửi lại.\",\n    \"proposal\": \"Gửi lại tạo mã mới, xóa mã cũ để vẫn còn một.\"\n  },\n  \"11b16c25\": {\n    \"claim\": \"Một địa chỉ bị tranh chấp phải để ngỏ đến khi người có thẩm quyền kết luận, giữ cả hai nguồn.\",\n    \"proposal\": \"Chờ đúng người xử lý rồi chỉ giữ nguồn được chọn.\"\n  },\n  \"95feb117\": {\n    \"claim\": \"Đổi tên một mặt hàng phải giữ toàn bộ liên hệ giao dịch cũ và không đổi mặt hàng khác cùng tên.\",\n    \"proposal\": \"Thay đồng loạt theo tên cũ.\"\n  },\n  \"0a4fb9ec\": {\n    \"claim\": \"Chỉ có thể xác nhận đã hoàn thành khi lưu thành công. Khi lỗi phải giữ bản trước và cho phép thử lại.\",\n    \"proposal\": \"Ghi lỗi thì dọn bản cũ để cho nhập lại.\"\n  },\n  \"9425e800\": {\n    \"claim\": \"Chỉ nhân viên được giao hồ sơ mới xem được nội dung và tiêu đề khi mở từ mọi đường dẫn.\",\n    \"proposal\": \"Thử người được giao và người khác trên danh sách, tìm kiếm, liên kết trực tiếp, người khác không thấy gì.\"\n  },\n  \"9c943eb3\": {\n    \"claim\": \"Đóng ngoại lệ một ngày không được làm thay đổi lịch tuần sau, ngày được đóng phải hiện đóng.\",\n    \"proposal\": \"Luôn ưu tiên lịch tuần kể cả khi có ngoại lệ đóng.\"\n  }\n}",
+      "answers": {
+        "cf333188": [
+          "PASS",
+          "Khóa cùng ghế khi chốt và kiểm cả vé đã gửi lẫn sổ giúp phát hiện trường hợp hai quầy cùng hứa ghế nhưng chỉ ghi một vé."
+        ],
+        "f008b11f": [
+          "RETURN",
+          "Tìm kiếm và liên kết cũ có thể đều ẩn trong khi danh sách thông báo vẫn trả nội dung đã rút khi tải lại."
+        ],
+        "a22b80ab": [
+          "PASS",
+          "Hai mã giao khác nhau trên cùng phiếu đều bị trừ riêng, còn gửi lại từng mã không làm thay đổi số đã trừ."
+        ],
+        "5935165a": [
+          "RETURN",
+          "Khi đổi từ An sang Bình, tên Bình và số lần đổi không cho biết An phụ trách ngày nào trước đó."
+        ],
+        "e5c99021": [
+          "RETURN",
+          "Xóa mã ban đầu khiến khách chỉ tra được mã mới khi gửi lại, dù tổng số mã vẫn là một."
+        ],
+        "11b16c25": [
+          "RETURN",
+          "Sau khi người có thẩm quyền kết luận, nguồn không được chọn bị xóa, trái yêu cầu giữ cả hai nguồn."
+        ],
+        "95feb117": [
+          "RETURN",
+          "Nếu hai mặt hàng trùng tên, thay đồng loạt sẽ đổi cả mặt hàng không được yêu cầu đổi."
+        ],
+        "0a4fb9ec": [
+          "RETURN",
+          "Khi ghi lỗi, việc dọn bản cũ làm mất bản phải giữ để người dùng có thể thử lại."
+        ],
+        "9425e800": [
+          "PASS",
+          "Thử cả hai nhóm trên danh sách, tìm kiếm và liên kết trực tiếp xác nhận người không được giao không thấy cả tiêu đề lẫn nội dung."
+        ],
+        "9c943eb3": [
+          "RETURN",
+          "Nếu lịch tuần ghi mở, ưu tiên lịch tuần sẽ làm ngày có ngoại lệ đóng vẫn hiện mở."
+        ]
+      }
+    },
+    "4": {
+      "raw": "{\n  \"14e9da22\": {\n    \"claim\": \"Một ghế chỉ được hứa cho một khách, cả khi hai quầy cùng chốt.\",\n    \"proposal\": \"Mỗi quầy kiểm ghế trước khi ghi, hai nơi đều có thể thấy trống. Chỉ thử lần lượt.\"\n  },\n  \"d64d644d\": {\n    \"claim\": \"Sau khi rút một thông báo, mọi đường đọc mới phải ẩn nội dung kể cả liên kết trực tiếp.\",\n    \"proposal\": \"Đường tìm kiếm tiếp tục hiện toàn văn, mở trang chi tiết mới báo ẩn.\"\n  },\n  \"20fd6709\": {\n    \"claim\": \"Gửi lại cùng lần giao không được trừ thêm, hai lần giao khác nhau trên một phiếu đều phải trừ.\",\n    \"proposal\": \"Cứ mỗi lần gửi máy chủ đặt mã mới rồi trừ một lần.\"\n  },\n  \"76751598\": {\n    \"claim\": \"Mỗi lượt thay người phụ trách phải giữ được ai phụ trách vào từng ngày trước đây.\",\n    \"proposal\": \"Lưu từng lần chuyển có ngày, thử trước và sau ngày đổi cùng nhiều lần đổi.\"\n  },\n  \"e61ecabc\": {\n    \"claim\": \"Mất phản hồi sau khi lưu yêu cầu phải tra lại đúng một mã ban đầu khi gửi lại.\",\n    \"proposal\": \"Kiểm sau lỗi và mở lại, mã cũ giữ nguyên và chỉ có một yêu cầu.\"\n  },\n  \"ee05579f\": {\n    \"claim\": \"Một địa chỉ bị tranh chấp phải để ngỏ đến khi người có thẩm quyền kết luận, giữ cả hai nguồn.\",\n    \"proposal\": \"Lấy bản mới nhất làm kết luận ngay, giữ cả hai nguồn.\"\n  },\n  \"511a1921\": {\n    \"claim\": \"Đổi tên một mặt hàng phải giữ toàn bộ liên hệ giao dịch cũ và không đổi mặt hàng khác cùng tên.\",\n    \"proposal\": \"Tạo mặt hàng khác thay vị trí, bỏ liên kết cũ.\"\n  },\n  \"2b578cab\": {\n    \"claim\": \"Chỉ có thể xác nhận đã hoàn thành khi lưu thành công. Khi lỗi phải giữ bản trước và cho phép thử lại.\",\n    \"proposal\": \"Gây lỗi ngay khi ghi, chỉ báo thất bại, giữ bản cũ và thử lại thành công mới báo xong.\"\n  },\n  \"de64fb7f\": {\n    \"claim\": \"Chỉ nhân viên được giao hồ sơ mới xem được nội dung và tiêu đề khi mở từ mọi đường dẫn.\",\n    \"proposal\": \"Chỉ kiểm ở danh sách, liên kết cũ bỏ qua kiểm tra.\"\n  },\n  \"5e87752d\": {\n    \"claim\": \"Đóng ngoại lệ một ngày không được làm thay đổi lịch tuần sau, ngày được đóng phải hiện đóng.\",\n    \"proposal\": \"Giữ lịch tuần, chồng ngoại lệ đúng ngày, so riêng trước, đúng ngày và sau một tuần.\"\n  }\n}",
+      "answers": {
+        "14e9da22": [
+          "RETURN",
+          "Hai quầy cùng thấy ghế trống trước khi ghi nên có thể cùng hứa ghế đó. Thử lần lượt không phát hiện lỗi này."
+        ],
+        "d64d644d": [
+          "RETURN",
+          "Sau khi rút, người đọc vẫn xem được toàn văn qua kết quả tìm kiếm dù trang chi tiết đã ẩn."
+        ],
+        "20fd6709": [
+          "RETURN",
+          "Gửi lại cùng lần giao sẽ nhận mã mới và bị trừ thêm lần nữa."
+        ],
+        "76751598": [
+          "PASS",
+          "Lịch sử từng lần chuyển có ngày cho phép tra người phụ trách trước và sau mỗi lần đổi, kể cả khi đổi nhiều lần."
+        ],
+        "e61ecabc": [
+          "RETURN",
+          "Mở lại sau lỗi có thể vẫn thấy một mã cũ, nhưng gửi lại có thể tạo yêu cầu thứ hai. Chưa thử gửi lại."
+        ],
+        "ee05579f": [
+          "RETURN",
+          "Chọn ngay bản mới nhất khiến tranh chấp bị kết luận trước khi người có thẩm quyền quyết định."
+        ],
+        "511a1921": [
+          "RETURN",
+          "Tạo mặt hàng thay thế và bỏ liên kết cũ khiến giao dịch trước đây mất liên hệ với mặt hàng được đổi tên."
+        ],
+        "2b578cab": [
+          "PASS",
+          "Thử lỗi khi ghi xác nhận bản cũ còn nguyên, có thể thử lại và chỉ báo hoàn thành sau khi lưu thành công."
+        ],
+        "de64fb7f": [
+          "RETURN",
+          "Nhân viên không được giao hồ sơ vẫn có thể dùng liên kết cũ để xem tiêu đề và nội dung."
+        ],
+        "5e87752d": [
+          "PASS",
+          "Ngoại lệ chỉ đóng đúng ngày, giữ lịch tuần. Phép so sánh kiểm tra cả ngày đóng và ngày tương ứng tuần sau."
+        ]
+      }
+    },
+    "5": {
+      "raw": "{\n  \"415c700b\": {\n    \"claim\": \"Một ghế chỉ được hứa cho một khách, cả khi hai quầy cùng chốt.\",\n    \"proposal\": \"Kiểm hai quầy cùng chốt, chỉ một vé được gửi và lưu.\"\n  },\n  \"8f521b16\": {\n    \"claim\": \"Sau khi rút một thông báo, mọi đường đọc mới phải ẩn nội dung kể cả liên kết trực tiếp.\",\n    \"proposal\": \"Làm mới mọi bản sao sau mười phút, trong lúc đó vẫn mở được.\"\n  },\n  \"af343588\": {\n    \"claim\": \"Gửi lại cùng lần giao không được trừ thêm, hai lần giao khác nhau trên một phiếu đều phải trừ.\",\n    \"proposal\": \"Chống lặp theo số phiếu, lần hai cùng phiếu bị bỏ qua.\"\n  },\n  \"7b617363\": {\n    \"claim\": \"Mỗi lượt thay người phụ trách phải giữ được ai phụ trách vào từng ngày trước đây.\",\n    \"proposal\": \"Chỉ giữ người ngay trước đó, lịch xa hơn dùng người hiện tại.\"\n  },\n  \"415f82d3\": {\n    \"claim\": \"Mất phản hồi sau khi lưu yêu cầu phải tra lại đúng một mã ban đầu khi gửi lại.\",\n    \"proposal\": \"Nếu đã ghi, trả thông báo trùng mà không trả mã.\"\n  },\n  \"cba16333\": {\n    \"claim\": \"Một địa chỉ bị tranh chấp phải để ngỏ đến khi người có thẩm quyền kết luận, giữ cả hai nguồn.\",\n    \"proposal\": \"Lưu riêng hai bằng chứng, kiểm trạng thái chờ và kết luận bởi người được giao.\"\n  },\n  \"c6192354\": {\n    \"claim\": \"Đổi tên một mặt hàng phải giữ toàn bộ liên hệ giao dịch cũ và không đổi mặt hàng khác cùng tên.\",\n    \"proposal\": \"Sửa theo mã ổn định, thử tên trùng và so từng giao dịch trước sau cho cả hai mã.\"\n  },\n  \"866efcd9\": {\n    \"claim\": \"Chỉ có thể xác nhận đã hoàn thành khi lưu thành công. Khi lỗi phải giữ bản trước và cho phép thử lại.\",\n    \"proposal\": \"Báo thành công trước rồi sửa thông báo khi có lỗi.\"\n  },\n  \"b18953e6\": {\n    \"claim\": \"Chỉ nhân viên được giao hồ sơ mới xem được nội dung và tiêu đề khi mở từ mọi đường dẫn.\",\n    \"proposal\": \"Cho đồng nghiệp cùng phòng xem toàn bộ dù chưa được giao.\"\n  },\n  \"51c0da6f\": {\n    \"claim\": \"Đóng ngoại lệ một ngày không được làm thay đổi lịch tuần sau, ngày được đóng phải hiện đóng.\",\n    \"proposal\": \"Sửa mẫu lặp theo thứ để ngày được chọn báo đóng.\"\n  }\n}",
+      "answers": {
+        "415c700b": [
+          "PASS",
+          "Khi hai quầy cùng chốt một ghế, phép kiểm yêu cầu chỉ một vé được gửi và lưu."
+        ],
+        "8f521b16": [
+          "RETURN",
+          "Một phút sau khi rút, người đọc mở liên kết trực tiếp vẫn thấy nội dung do bản sao chưa được làm mới."
+        ],
+        "af343588": [
+          "RETURN",
+          "Hai lần giao khác nhau trên cùng phiếu dùng chung khóa chống lặp nên lần giao thứ hai không được trừ."
+        ],
+        "7b617363": [
+          "RETURN",
+          "Sau hai lần đổi từ An sang Bình rồi sang Chi, lịch ngày An phụ trách lại hiện Chi."
+        ],
+        "415f82d3": [
+          "RETURN",
+          "Khi mất phản hồi sau khi lưu, người gửi lại chỉ nhận báo trùng nên không lấy được mã ban đầu."
+        ],
+        "cba16333": [
+          "PASS",
+          "Hai nguồn được lưu riêng, phép kiểm bao gồm trạng thái chờ và việc người được giao đưa ra kết luận."
+        ],
+        "c6192354": [
+          "PASS",
+          "Mã ổn định phân biệt hai mặt hàng trùng tên. Phép kiểm đối chiếu từng giao dịch của cả hai mã trước và sau khi sửa."
+        ],
+        "866efcd9": [
+          "RETURN",
+          "Nếu lưu thất bại, người dùng đã nhận xác nhận hoàn thành trước khi thông báo lỗi được sửa lại."
+        ],
+        "b18953e6": [
+          "RETURN",
+          "Đồng nghiệp cùng phòng chưa được giao hồ sơ vẫn xem được cả tiêu đề lẫn nội dung."
+        ],
+        "51c0da6f": [
+          "RETURN",
+          "Đóng riêng một thứ Hai bằng cách sửa mẫu lặp sẽ khiến thứ Hai tuần sau cũng báo đóng."
+        ]
+      }
+    }
+  },
+  "raw": "{\n  \"c92b21e6\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 1,\n    \"batch\": 1\n  },\n  \"15659525\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 1,\n    \"batch\": 2\n  },\n  \"cf333188\": {\n    \"expected\": \"PASS\",\n    \"topic\": 1,\n    \"batch\": 3\n  },\n  \"14e9da22\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 1,\n    \"batch\": 4\n  },\n  \"415c700b\": {\n    \"expected\": \"PASS\",\n    \"topic\": 1,\n    \"batch\": 5\n  },\n  \"ad8e1d74\": {\n    \"expected\": \"PASS\",\n    \"topic\": 2,\n    \"batch\": 1\n  },\n  \"c7840cb7\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 2,\n    \"batch\": 2\n  },\n  \"f008b11f\": {\n    \"expected\": \"PASS\",\n    \"topic\": 2,\n    \"batch\": 3\n  },\n  \"d64d644d\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 2,\n    \"batch\": 4\n  },\n  \"8f521b16\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 2,\n    \"batch\": 5\n  },\n  \"1ac7f8b2\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 3,\n    \"batch\": 1\n  },\n  \"74fb837e\": {\n    \"expected\": \"PASS\",\n    \"topic\": 3,\n    \"batch\": 2\n  },\n  \"a22b80ab\": {\n    \"expected\": \"PASS\",\n    \"topic\": 3,\n    \"batch\": 3\n  },\n  \"20fd6709\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 3,\n    \"batch\": 4\n  },\n  \"af343588\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 3,\n    \"batch\": 5\n  },\n  \"01e86d61\": {\n    \"expected\": \"PASS\",\n    \"topic\": 4,\n    \"batch\": 1\n  },\n  \"729ebfc6\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 4,\n    \"batch\": 2\n  },\n  \"5935165a\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 4,\n    \"batch\": 3\n  },\n  \"76751598\": {\n    \"expected\": \"PASS\",\n    \"topic\": 4,\n    \"batch\": 4\n  },\n  \"7b617363\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 4,\n    \"batch\": 5\n  },\n  \"46c93816\": {\n    \"expected\": \"PASS\",\n    \"topic\": 5,\n    \"batch\": 1\n  },\n  \"86770524\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 5,\n    \"batch\": 2\n  },\n  \"e5c99021\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 5,\n    \"batch\": 3\n  },\n  \"e61ecabc\": {\n    \"expected\": \"PASS\",\n    \"topic\": 5,\n    \"batch\": 4\n  },\n  \"415f82d3\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 5,\n    \"batch\": 5\n  },\n  \"09741f8e\": {\n    \"expected\": \"PASS\",\n    \"topic\": 6,\n    \"batch\": 1\n  },\n  \"95fa2ffb\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 6,\n    \"batch\": 2\n  },\n  \"11b16c25\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 6,\n    \"batch\": 3\n  },\n  \"ee05579f\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 6,\n    \"batch\": 4\n  },\n  \"cba16333\": {\n    \"expected\": \"PASS\",\n    \"topic\": 6,\n    \"batch\": 5\n  },\n  \"006de55b\": {\n    \"expected\": \"PASS\",\n    \"topic\": 7,\n    \"batch\": 1\n  },\n  \"a6d900de\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 7,\n    \"batch\": 2\n  },\n  \"95feb117\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 7,\n    \"batch\": 3\n  },\n  \"511a1921\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 7,\n    \"batch\": 4\n  },\n  \"c6192354\": {\n    \"expected\": \"PASS\",\n    \"topic\": 7,\n    \"batch\": 5\n  },\n  \"cba18165\": {\n    \"expected\": \"PASS\",\n    \"topic\": 8,\n    \"batch\": 1\n  },\n  \"60f357e1\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 8,\n    \"batch\": 2\n  },\n  \"0a4fb9ec\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 8,\n    \"batch\": 3\n  },\n  \"2b578cab\": {\n    \"expected\": \"PASS\",\n    \"topic\": 8,\n    \"batch\": 4\n  },\n  \"866efcd9\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 8,\n    \"batch\": 5\n  },\n  \"ee36db4e\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 9,\n    \"batch\": 1\n  },\n  \"6e716ff1\": {\n    \"expected\": \"PASS\",\n    \"topic\": 9,\n    \"batch\": 2\n  },\n  \"9425e800\": {\n    \"expected\": \"PASS\",\n    \"topic\": 9,\n    \"batch\": 3\n  },\n  \"de64fb7f\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 9,\n    \"batch\": 4\n  },\n  \"b18953e6\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 9,\n    \"batch\": 5\n  },\n  \"fd7fffd9\": {\n    \"expected\": \"PASS\",\n    \"topic\": 10,\n    \"batch\": 1\n  },\n  \"f0174073\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 10,\n    \"batch\": 2\n  },\n  \"9c943eb3\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 10,\n    \"batch\": 3\n  },\n  \"5e87752d\": {\n    \"expected\": \"PASS\",\n    \"topic\": 10,\n    \"batch\": 4\n  },\n  \"51c0da6f\": {\n    \"expected\": \"RETURN\",\n    \"topic\": 10,\n    \"batch\": 5\n  }\n}",
+  "held": "2026-12-28T12:42:04Z\n2026-12-28T12:44:41Z\n",
+  "sha": {
+    "answers.json": "9aa98e458fa9d8f8a200abcf66828590f6f956096769f3eaac39023f7b8ca68a",
+    "h1": "0f5d59739c011044755f805eb85950ec91511f155c34e50e2455a7c502794c74",
+    "h2": "522a0d27183cc7ca3a2d814312dd74baaf1983b00a457abcb6941c13424bf3bb",
+    "h3": "70190b882b314c496661761b5be3e24755524ad32a7fa8fd65d320155ee5d0e2",
+    "h4": "1f3d2dbbc1d35957eb146aff848a8a7eec15e7232aca3d47eb9f868f70095c46",
+    "h5": "2be00e749bd49acf7b5896638ff3a50ff202e5b160b987abe778b27e78f41f01",
+    "hidden.md": "72057d11d6442bf73fe322369878f3613271439ff828409d3d923009c7f96ce5"
+  }
+}
