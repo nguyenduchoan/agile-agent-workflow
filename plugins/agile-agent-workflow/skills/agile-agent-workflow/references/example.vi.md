@@ -35,14 +35,17 @@ Chỉ người có thẩm quyền mới được giải phóng chỗ đã giữ.
 
 ### BA.example
 
+[scenario] slotA Lan chọn ca 10 giờ còn trống và nhận một mã đối chiếu.
 Lan đã nhận mã hẹn 10 giờ. Mai chọn cùng nhân viên, cùng giờ thì phải chọn lại vì chỗ đã thuộc về Lan.
 
 ### BA.exception
 
+[variant] slotB Cùng yêu cầu nhưng bị mất phản hồi sau khi lưu.
 Nếu chính yêu cầu cũ của Lan đến lại sau mất mạng, phải trả mã cũ. Báo hết chỗ có thể khiến Lan đặt thêm ca.
 
 ### BA.capabilities
 
+[loss] Chỉ ghi giờ sẽ gộp hai thợ, phải giữ định danh thợ khi đổi lịch.
 [coverage] Lễ tân kiểm tra ca từ mở lịch đến đối soát, dừng nhận khi hai nguồn khác nhau hoặc thiếu ca.
 [interruption] Khi mất phản hồi, tìm mã cũ trước khi lập yêu cầu mới.
 [inverse] Hai người đặt cùng giờ không thể nhận chung một mã, một khách gửi lại cũng không nên nhận hai mã.
@@ -63,7 +66,7 @@ Chi phí xây thấp, dễ quay về điện thoại nhưng phụ thuộc ca tr�
 ### BA.signals
 
 [cost] Giả sử lễ tân mất 4 phút mỗi cuộc gọi, phải chuẩn bị 30 phút mỗi tuần.
-[value] Nếu còn 1 phút hỗ trợ mỗi lượt, 10 lượt mỗi tuần mới bù công chuẩn bị, chưa kể xây dựng.
+[value] K*(F*d-M)>=C với K tuần, F lượt/tuần, d phút tiết kiệm/lượt, M công tuần và C công đầu tính bằng phút. Nếu còn 1 phút hỗ trợ mỗi lượt, 10 lượt mỗi tuần mới bù công chuẩn bị, chưa kể xây dựng.
 [switch] Đo tại quầy trong một tuần, nếu ít lượt hơn thì giữ điện thoại.
 
 Đo thời gian phản hồi và xem cách ghi lịch tại quầy. Nếu lịch rời rạc thì ưu tiên duyệt tay.
@@ -102,6 +105,7 @@ còn chỗ. Kết quả cần quan sát là khách tự đặt được và lễ
 
 ### BA.scope
 
+[priority] Ưu tiên cam kết đúng lịch, cần lịch chung trước, thử ghi sổ với hai khách trước khi xây.
 Tổng thể gồm mở khung giờ, chọn dịch vụ, đặt, thay đổi, đến tiệm và xử lý vắng mặt.
 Đợt này dùng giờ mở sẵn cho một người, một loại dịch vụ 30 phút, khách chọn và xác nhận,
 lễ tân đọc lịch. Đổi hoặc hủy qua điện thoại theo quy trình cũ. Đưa tự hủy vào lượt tiếp nếu
@@ -109,6 +113,7 @@ lễ tân mất thời gian xử lý thay đổi. Chưa thu cọc, nhắn SMS ho
 
 ### BA.decisions
 
+[risk] A1 VALUE | Quầy cập nhật ngay | Chỉ suy từ luồng giả lập | Hai khách cùng có hẹn | Đối chiếu một buổi với sổ | Chuyển sang chờ xác nhận | Chủ tiệm
 Theo kịch bản, chủ tiệm xác nhận một nguồn lịch và khách được chốt ngay. Giả định màn hình
 lễ tân đã có đăng nhập. SA phải kiểm tra khi vào dự án thật. Dùng dữ liệu giả khi demo.
 Nếu lễ tân vẫn ghi sổ riêng, dừng xác nhận ngay và hỏi lại phương án duyệt thủ công.
@@ -116,11 +121,12 @@ Nếu lễ tân vẫn ghi sổ riêng, dừng xác nhận ngay và hỏi lại p
 ### BA.flow
 
 Khách xem giờ trống → chọn 10:00 → nhập thông tin liên hệ → xác nhận. Chọn giờ chưa giữ chỗ.
-Khi lưu thành công, khách thấy mã hẹn và lễ tân thấy đúng một lịch. Nếu giờ vừa kín, khách chọn
+Khi lưu thành công, khách thấy mã hẹn và lễ tân thấy đúng một lịch. Ca slotA dùng để đối chiếu. Nếu giờ vừa kín, khách chọn
 giờ khác và xác nhận lại. Nếu mất phản hồi, khách kiểm tra lại cùng yêu cầu trước khi đặt mới.
 
 ### BA.rules
 
+[contract] R1 AC-1 slotA {"before":{"rows":0,"staff":1},"after":{"rows":1,"staff":1},"keep":["staff"],"forbid":{"rows":2}}
 [rule] R1 ASSUMED AC-1 Khách chỉ nhận mã sau khi quầy có lịch hẹn tương ứng.
 
 | Quy tắc | Điều kiện và hành động | Kết quả quan sát được |
@@ -164,7 +170,7 @@ Giả định này của bài tập phải được kiểm tra. Hủy qua điệ
 
 ### BA.criteria
 
-- [ ] AC-1 Với ca 10:00 trống, khách xác nhận thì nhận một mã và lễ tân thấy đúng một lịch.
+- [ ] AC-1 Với ca 10:00 trống, khách xác nhận thì nhận một mã và lễ tân thấy đúng một lịch. Ca slotA dùng để đối chiếu.
 - [ ] AC-2 Khi hai khách xác nhận cùng ca, chỉ một người nhận lịch. Người còn lại có thể chọn lại, không lộ thông tin khách khác.
 - [ ] AC-3 Khi đã lưu nhưng mất phản hồi, gửi lại cùng yêu cầu trả đúng mã cũ và vẫn chỉ có một lịch.
 - [ ] AC-4 Khi đổi giờ nhưng dùng lại mã yêu cầu cũ, hệ thống từ chối và giữ nguyên lịch ban đầu.
@@ -172,11 +178,12 @@ Giả định này của bài tập phải được kiểm tra. Hủy qua điệ
 ### SA.challenge
 
 [claim] Việc giữ chỗ ngay có đáng công cập nhật không?
-[counter] Lễ tân vừa nhận hẹn điện thoại nhưng bảng giờ vẫn báo trống.
+[counter] A1 Lễ tân vừa nhận hẹn điện thoại nhưng bảng giờ vẫn báo trống.
 [impact] Khách đi đến tiệm dù không còn thợ.
-[test] Dùng sổ quầy và gửi mã thủ công rồi đo công tiếp nhận.
+[test] AC-1 Dùng sổ quầy và gửi mã thủ công rồi đo công tiếp nhận.
 [decision] Nếu công gửi mã thấp hơn công đồng bộ thì hoãn tự động hóa.
-[alignment] R1 AC-1 MATCH Chỉ báo có hẹn khi quầy thấy lịch, nút chọn ca chưa xác nhận.
+[alignment] R1 AC-1 MATCH slotA {"rows": 1, "staff": 1}
+Chỉ báo có hẹn khi quầy thấy lịch, nút chọn ca chưa xác nhận.
 
 Nếu khách chỉ muốn biết lịch trống, quy trình giữ chỗ có thể thừa. Thử cho lễ tân công bố
 các giờ trống trên một bảng và ghi nhận số lượt vẫn phải gọi lại để xác nhận. Nếu khách

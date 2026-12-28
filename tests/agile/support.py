@@ -104,3 +104,10 @@ class GitCase(unittest.TestCase):
         if commit:
             self.commit(self.root, "policy change")
         return policy
+
+
+FIRST_SA = """[goal] Confirm the right reservation
+[candidate] Use a shared booking desk
+[cheaper] Try a single paper register
+[lockin] Records merge without distinct staff
+[reverse] Review if desk never confirms"""

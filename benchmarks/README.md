@@ -1,10 +1,20 @@
 # Thử nghiệm Agile Agent Workflow
 
+## Bản 2.6
+
+[Báo cáo chấm mù](v26/REPORT.vi.md) · [Thang chấm](v26/rubric.md) · [Bản ghi](v26/mvp) · [Lỗi nhỏ](v26/clock)
+
+Chạy `python3 -B benchmarks/replay.py --version 2.6` để thử lại hai bài. Hai lệnh
+`python3 -B benchmarks/v26/semantic.py` và `python3 -B benchmarks/v26/route_check.py`
+đối chiếu bộ kiểm tra hiện tại với commit `69ac7e8c` của bản 2.5. Dùng bản sao Git có lịch sử.
+Xem lệnh tái tính điểm trong báo cáo. Không đưa tập hồ sơ, kết quả, thang chấm hay ví dụ sản phẩm
+vào ngữ cảnh của các vai thực hiện.
+
 ## Bản 2.5
 
 [Báo cáo và lệnh kiểm tra](v25/REPORT.vi.md) · [Bài MVP](v25/mvp) · [Bài sửa lỗi](v25/clock) · [Đọc độc lập](v25/samples) · [Thang chấm](v25/rubric.md)
 
-Lệnh `python3 -B benchmarks/replay.py` dùng hồ sơ 2.5. Để phát lại 2.4 hoặc so bộ phân luồng,
+Lệnh `python3 -B benchmarks/replay.py --version 2.5` dùng hồ sơ 2.5. Để phát lại 2.4 hoặc so bộ phân luồng,
 cần có commit gốc `7465f709` trong bản sao Git. Bản cũ giữ biểu mẫu và logic chuyển vai đã dùng
 khi chạy. Các chương trình phát lại không gọi agent.
 

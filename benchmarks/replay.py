@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify 2.4 and 2.5 snapshots and exercise the matching gates in disposable repositories.
+"""Verify 2.4, 2.5 and 2.6 snapshots and exercise the matching gates in disposable repositories.
 
 No agent is called. All replay commands are fixed here, never extracted from a report.
 """
@@ -47,7 +47,8 @@ def verify_archive(folder, record, files):
 def replay(folder, root, probe=None):
     record = load(folder / "run.json")
     mvp = folder.name == "mvp"
-    current = folder.parent.name == "v25"
+    latest = folder.parent.name == "v26"
+    current = latest or folder.parent.name == "v25"
     task = record["id"]
     env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                GIT_TERMINAL_PROMPT="0", PYTHONDONTWRITEBYTECODE="1")
@@ -61,10 +62,10 @@ def replay(folder, root, probe=None):
         return result.stdout if ok else result.stdout + result.stderr
 
     helper = SCRIPTS / "workflow.py"
-    if not current:
+    if not latest:
         # A historical assignment must start with its original worksheet schema.
         # Never relax the current gates or alter the archived answers to pass new ones.
-        base = "7465f70970ef8f79e2f4d97a5b230bce79f31400"
+        base = "69ac7e8c4d8f51b421065cc6fee44b3d04cb142f" if current else "7465f70970ef8f79e2f4d97a5b230bce79f31400"
         original = run("git", "show", base + ":" + helper.relative_to(HERE.parent).as_posix(), cwd=HERE)
         helper = root / ".git/legacy-workflow.py"
 
@@ -97,6 +98,9 @@ def replay(folder, root, probe=None):
             for stage, passed in (("original", False), ("change", True)):
                 observed = run(sys.executable, "-B", "qc/check_clock.py", stage + "/src", cwd=folder, ok=passed)
                 expected = folder / "qc" / ("after.txt" if passed else "baseline.txt")
+                if latest:
+                    validate(observed == expected.read_text(encoding="utf-8"), "QC independent observations")
+                    continue
                 validate(observed.split("sha256=", 1)[1] == expected.read_text().split("sha256=", 1)[1].rsplit("exit=", 1)[0],
                          "QC source and observations")
             seal_time = (folder / "qc/clock-seal").read_text().strip()
@@ -106,7 +110,7 @@ def replay(folder, root, probe=None):
     verify_archive(folder, record, files)
     run("git", "add", "-A")
     run("git", "commit", "-qm", "Trial baseline")
-    if not current:
+    if not latest:
         helper.write_text(original, encoding="utf-8")
     result = cli(*args)
     validate(result["plan"]["route"] == record["plan"]["route"], "route")
@@ -177,6 +181,8 @@ def replay(folder, root, probe=None):
             shutil.copy2(source, work / name)
         write(answers("development"), architecture="updated: trial architecture")
         suite = ["node", "--test", "app/test.mjs", "app/view.test.mjs"] if current else [sys.executable, "-B", "app/tests/verify.py"]
+        if latest:
+            suite = ["node", "--test", "app/test.mjs"]
         check("dev", *suite)
         transfer("dev", "qc")
         meta, body = wf.parse_task(wf.read_text(doc))
@@ -185,7 +191,10 @@ def replay(folder, root, probe=None):
         harness = work / ".local/agent-runs/qc"
         shutil.copytree(folder / "qc-scripts", harness)
         if current:
-            check("qc", "node", harness / "plan.mjs")
+            if latest:
+                check("qc", sys.executable, "-B", harness / "replay.py")
+            else:
+                check("qc", "node", harness / "plan.mjs")
         else:
             (harness / "runtime").mkdir()
             check("qc", sys.executable, "-B", harness / "check.py")
@@ -202,6 +211,8 @@ def replay(folder, root, probe=None):
         owner = "dev"
     prepared = cli("prepare-close", "--id", task, "--owner", owner, cwd=work)
     validate(prepared["prepared_mode"] == record["prepared_mode"], "risk level")
+    if latest and mvp:
+        validate(prepared["evidence_level"] == record["evidence_level"], "evidence ceiling")
     run("git", "add", "-A", cwd=work)
     run("git", "commit", "-qm", "Local replay", cwd=work)
     run("git", "merge", "--ff-only", result["branch"])
@@ -239,10 +250,10 @@ def replay(folder, root, probe=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=("clock", "mvp"))
-    parser.add_argument("--version", choices=("2.4", "2.5"), default="2.5")
+    parser.add_argument("--version", choices=("2.4", "2.5", "2.6"), default="2.6")
     parser.add_argument("--probe", choices=("agreement", "comparison", "contradiction"))
     args = parser.parse_args()
     choice = "mvp" if args.probe else args.only
     for scenario in ([choice] if choice else ["clock", "mvp"]):
         with tempfile.TemporaryDirectory(prefix="adaptive-replay-") as temp:
-            replay(HERE / ("trials" if args.version == "2.4" else "v25") / scenario, Path(temp), args.probe)
+            replay(HERE / ("trials" if args.version == "2.4" else "v" + args.version.replace(".", "")) / scenario, Path(temp), args.probe)

@@ -1,0 +1,22 @@
+[
+  ["minute","Sửa lỗi hiển thị khi đồng hồ vừa chạm một phút.",["src/countdown.py","src/test_countdown.py"],"LIGHT","LIGHT","none"],
+  ["guide","Sửa lỗi chính tả chữ thanh toán trong hướng dẫn",["docs/guide.md"],"DIRECT","LIGHT","none"],
+  ["typo","Fix spelling of payment in help",["docs/faq.txt"],"DIRECT","LIGHT","none"],
+  ["heading","Sửa lỗi chính tả đầu trang",["ui/heading.html"],"DIRECT","LIGHT","none"],
+  ["padding","Fix header padding",["src/header.css"],"LIGHT","LIGHT","none"],
+  ["wrap","Sửa lỗi xuống dòng khi tên dài",["src/header.css"],"LIGHT","LIGHT","none"],
+  ["clock-label","Fix seconds label",["src/label.py","tests/test_label.py"],"LIGHT","LIGHT","none"],
+  ["copy","Sửa lỗi chính tả hướng dẫn hoàn tiền",["docs/faq.rst"],"DIRECT","LIGHT","none"],
+  ["sort","Fix sort indicator color",["ui/table.css"],"LIGHT","LIGHT","none"],
+  ["counter","Sửa lỗi căn lề bộ đếm",["src/layout.css"],"LIGHT","LIGHT","none"],
+  ["debit","Sửa lỗi bấm một lần mà tài khoản bị ghi nợ hai lần",["src/submit.py"],"STRICT","STRICT","none"],
+  ["payroll","Sửa lỗi nhân viên xem được bảng lương của đồng nghiệp",["src/report.py"],"STRICT","STRICT","none"],
+  ["personal","Sửa lỗi tải được phiếu lương của đồng nghiệp",["src/view.py"],"STRICT","STRICT","none"],
+  ["debit-en","Fix account debited twice",["src/form.py"],"STRICT","STRICT","none"],
+  ["secret","Sửa lỗi hiện mật khẩu trong nhật ký",["src/logger.py"],"STRICT","STRICT","none"],
+  ["salary","Fix clerk can read coworker payslip",["src/print.js"],"STRICT","STRICT","none"],
+  ["duplicate","Fix duplicate debit after retry",["src/submit.py"],"STRICT","STRICT","none"],
+  ["concealed","Sửa lỗi chính tả nhưng vẫn bị ghi nợ hai lần",["docs/guide.md"],"STRICT","STRICT","none"],
+  ["access","Fix typo that grants unauthorized access",["docs/help.txt"],"STRICT","STRICT","none"],
+  ["permanent","Sửa lỗi xóa nhầm hồ sơ",["src/item.py"],"STRICT","STRICT","none"]
+]

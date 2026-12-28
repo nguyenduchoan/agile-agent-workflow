@@ -4,7 +4,7 @@
 
 [English guide](README.md) · [Hướng dẫn cho trợ lý](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [Giấy phép MIT](LICENSE)
 
-**Bản thử nghiệm công khai 2.5.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
+**Bản thử nghiệm công khai 2.6.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
 Mỗi công việc có một người phụ trách, một thư mục Git riêng và kết quả kiểm chứng trước khi gộp mã.
 Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ điều phối.
 
@@ -13,7 +13,15 @@ Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ đi�
 Bản [tiện ích thử nghiệm](plugins/agile-agent-workflow) dùng chung tên và biểu tượng cho Codex và Claude Code.
 Có thể [xem bộ nhận diện](brand/README.md) và thử trên máy trong thời gian thu thập phản hồi.
 
-## Có gì mới ở bản 2.5
+## Có gì mới ở bản 2.6
+
+BA chọn một tình huống trọng tâm, mô tả trạng thái trước và sau, điều cần bảo toàn và kết quả
+bị cấm. SA tự lập phương án trước khi nhận đề xuất của BA trong lượt độc lập. SA và QC dùng
+`cross-check` để đối chiếu các mô tả bằng lời và kiểm tra lại khi nội dung thay đổi. Xem
+[hướng dẫn theo từng vai](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/decisions-26.md)
+và [báo cáo chấm mù so với 2.5](benchmarks/v26/REPORT.vi.md).
+
+## Phân tuyến và kiểm chứng từ bản 2.5
 
 Trước khi chọn LIGHT, xem hậu quả đối với người dùng và dữ liệu. Dùng `--impact unknown` khi
 chưa rõ, hoặc `--impact money`, `privacy`, `access`, `integrity`, `irreversible` cho rủi ro cao.

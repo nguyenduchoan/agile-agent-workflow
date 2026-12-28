@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Sổ gia phả · Bản thử cục bộ</title>
+  <link rel="icon" href="tree.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <h1><img src="tree.svg" alt="" width="44" height="44">Sổ gia phả</h1>
+      <div class="limits">
+        <strong>Chỉ dùng dữ liệu giả</strong>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4 0v-4"/></svg>Lưu trên máy này</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Hãy bật JavaScript và mở lại trang để sử dụng sổ gia phả.</noscript>
+    <p role="alert" id="fatal" hidden>Không đọc được bản lưu. Đã khóa chỉnh sửa để tránh ghi đè. Hãy kiểm tra quyền lưu trữ, phiên bản và nội dung bản lưu trước khi mở lại.</p>
+    <div id="workspace" hidden>
+      <aside>
+        <form id="add" class="panel" autocomplete="off">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2m3-14v6m-3-3h6"/></svg>Thêm người</h2>
+          <label for="name">Họ và tên</label>
+          <input id="name" placeholder="Nhập họ và tên" aria-required="true">
+          <label for="code">Mã phiếu</label>
+          <input id="code" placeholder="A" aria-required="true" spellcheck="false" aria-describedby="hint">
+          <p class="hint" id="hint">Mỗi người cần một mã riêng, kể cả khi trùng tên.</p>
+          <button class="primary" type="submit"><span aria-hidden="true">+</span>Thêm người</button>
+          <p role="status" id="addNotice" class="notice"></p>
+        </form>
+        <section class="panel directory">
+          <div class="heading">
+            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2m1-18a4 4 0 0 1 0 8m1 3a6 6 0 0 1 4 6v1"/></svg>Thành viên</h2>
+            <span id="count" class="total"></span>
+          </div>
+          <div id="people"></div>
+        </section>
+      </aside>
+      <div class="branch">
+        <form id="connect" class="panel" autocomplete="off">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-4-2 3-3a4.3 4.3 0 0 1 6 6l-3 3m-4 4-3 3a4.3 4.3 0 0 1-6-6l3-3"/></svg>Nối quan hệ</h2>
+          <fieldset id="chooser">
+            <div><label for="parent">Cha/mẹ</label><select id="parent"></select></div>
+            <span aria-hidden="true">→</span>
+            <div><label for="child">Con</label><select id="child"></select></div>
+            <button type="submit" class="primary">Nối quan hệ</button>
+          </fieldset>
+          <p class="hint" id="needTwo">Thêm ít nhất hai người để bắt đầu nối.</p>
+          <p role="status" id="linkNotice" class="notice"></p>
+        </form>
+        <section class="panel chart">
+          <div class="heading">
+            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>Sơ đồ gia đình</h2>
+            <span id="linkCount" class="total"></span>
+          </div>
+          <div id="empty">
+            <h3>Bắt đầu từ một người</h3>
+            <p>Nhập tên và mã trên phiếu giả vào mục “Thêm người”. Sau khi nối cha/mẹ với con, bạn có thể chọn từng người để lần theo các đời.</p>
+          </div>
+          <div id="profile" hidden>
+            <p class="hint">Chọn tên để xem đời kế tiếp. Mã phiếu nằm trong ngoặc.</p>
+            <div class="diagram">
+              <h4>Cha/mẹ</h4>
+              <div class="group" id="parents"></div>
+              <h3 id="current" tabindex="-1"></h3>
+              <div class="group" id="children"></div>
+              <h4>Con</h4>
+            </div>
+            <button type="button" id="remove">Xóa hồ sơ đang xem</button>
+          </div>
+          <p role="status" id="profileNotice" class="notice"></p>
+        </section>
+      </div>
+    </div>
+    <footer>Dùng một thẻ và cùng địa chỉ trong trình duyệt này. Ai dùng chung hồ sơ trình duyệt cũng có thể xem và sửa sổ. Hãy giữ phiếu gốc vì xóa dữ liệu trình duyệt sẽ làm mất bản lưu.</footer>
+  </main>
+</body>
+</html>

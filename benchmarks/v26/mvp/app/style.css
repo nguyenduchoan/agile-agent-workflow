@@ -1,0 +1,102 @@
+:root {
+  --ink: #172f28;
+  --pine: #155847;
+  --line: #dbe2db;
+  --soft: #e9f2ec;
+  --subtle: #53665e;
+  --rust: #9a3824;
+  --paper: #fffefa;
+  --serif: Georgia, 'Times New Roman', serif;
+  font: 16px/1.5 Arial, sans-serif;
+  color: var(--ink);
+  background: #f4f5ef;
+}
+* { box-sizing: border-box }
+[hidden] { display:none !important }
+body, h1, h2, h3, h4, p { margin: 0 }
+button, input, select { font: inherit; color: inherit; background: none }
+button { border: 0; cursor: pointer; padding: 0; overflow-wrap: anywhere }
+button:disabled, select:disabled { cursor: not-allowed }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #af732e; outline-offset: 2px }
+svg { width: 21px; height: 21px; stroke: var(--pine); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none }
+.wrap { width: min(1160px, 92%); margin-inline: auto }
+header { border-bottom: 1px solid var(--line); background: var(--paper) }
+.bar, .heading { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.bar { padding-block: 21px }
+h1, h2, .limits, .limits span { display:flex; align-items:center; gap: 10px }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2 }
+h1 { font-size: 32px; color: #113e30; letter-spacing: -.7px }
+h2 { font-size: 23px }
+.limits { color: var(--subtle); gap: 20px; font-size: 14px }
+.limits span { gap: 7px }
+.limits svg { width: 18px; height: 18px }
+.limits strong { font-weight: normal; color: #7a4615; padding: 6px 13px; border-radius: 20px; background: #fff0d9 }
+main { padding-block: 32px }
+#workspace { display: grid; grid-template-columns: minmax(290px, 31%) minmax(0,1fr); gap: 24px }
+aside, .branch { display: flex; flex-direction: column; gap: 22px; min-width: 0 }
+.panel { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); padding: 24px; box-shadow: 0 4px 12px #17382405 }
+label { display: block; font-size: 14px; font-weight: 600; margin: 18px 0 6px }
+input, select { width: 100%; border-radius: 9px; border: 1px solid #bccbc2; padding: 0 12px; height: 45px; background: white }
+input::placeholder { color: #737e79 }
+.primary { height: 45px; padding: 0 20px; display: flex; align-items:center; justify-content: center; gap: 8px; background: var(--pine); color: white; font-weight: 600; font-size: 15px; border-radius: 9px }
+.primary:hover:enabled { background: #0c4436 }
+.primary:disabled { background: #dce5de; color: #52655c }
+#add .primary { width: 100%; margin-top: 20px }
+.primary span { font-size: 22px; font-weight: 400 }
+.hint, .unknown, footer, #people:empty::before { font-size: 14px; color: var(--subtle) }
+.hint { margin-top: 9px }
+.notice { color: var(--pine); font-size: 15px; margin-top: 14px; font-weight:600; overflow-wrap: anywhere }
+.notice:empty { display: none }
+.error, #fatal { color: var(--rust) }
+.total { background: var(--soft); color: var(--pine); text-align:center; padding: 3px 11px; border-radius: 20px; font-size: 14px; font-weight: 600 }
+.directory { flex: 1 }
+#people { margin-top: 18px; max-height: 380px; overflow: auto; padding: 4px }
+#people:empty::before { content: 'Chưa có thành viên.' }
+.person { position:relative; display: block; padding: 12px 32px 12px 14px; width: 100%; border-radius: 9px; text-align:left; font-weight:600 }
+.person::after { content: '›'; position: absolute; right: 13px; top: calc(50% - 15px); font-size: 20px; color: #699587 }
+.person:hover, .visit:hover { background: #f2f6f3 }
+.person[aria-current=true] { color: #104838; background: var(--soft) }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto; align-items: end; gap: 12px; min-width: 0 }
+fieldset span { font-size: 24px; line-height: 45px; color: #718579 }
+.chart { display: flex; flex-direction: column; flex: 1; overflow: hidden }
+#empty { background: url('hills.svg') center bottom / 100% auto no-repeat; text-align: center; margin: 0 -24px -24px; padding: 48px 26px clamp(145px, 15vw, 205px); flex: 1 }
+#empty h3 { font-size: clamp(24px, 3vw, 32px); color: #17493d }
+#empty p { margin: 12px auto 0; max-width: 415px; color: var(--subtle) }
+.diagram { margin-top: 20px; background: radial-gradient(circle,#e2e9de 1px,transparent 1px) 0 0 / 18px 18px, #f6f8f3; border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-align: center }
+h4 { color: #53685c; font-size: 14px; font-weight: 600 }
+.group { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-block: 7px }
+.relative { display: flex; align-items: stretch; background: white; border-radius: 10px; border: 1px solid #a8c1b5; box-shadow: 0 3px 7px #204d360b; min-width:0 }
+.visit { color: var(--pine); font-weight:600; padding: 10px 15px; border-radius: 10px 0 0 10px }
+.unlink, #remove { color: var(--rust); font-size: 14px }
+.unlink { border-left: 1px solid var(--line); min-width: 46px }
+.unlink:hover, #remove:hover { text-decoration: underline }
+#remove { display:block; margin: 14px 0 0 auto; padding: 6px }
+#current { position: relative; width: fit-content; margin: 26px auto; padding: 12px 28px; color: white; border-radius: 12px; background: var(--pine); font-size: 23px; outline: 0; overflow-wrap: anywhere }
+#current::before, #current::after { content:''; position:absolute; left: 50%; height:26px; width:2px; background: #9bb4a3 }
+#current::before { bottom: 100% }
+#current::after { top: 100% }
+footer { margin: 24px auto 0; text-align:center; max-width: 830px; font-size: 13px }
+@media (max-width: 1020px) {
+  fieldset { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) }
+  fieldset button { grid-column: 1 / -1 }
+  #workspace { gap: 18px }
+}
+@media (max-width: 780px) {
+  .bar { padding-block: 15px; flex-wrap:wrap }
+  .limits { gap: 10px; font-size: 13px; flex-wrap: wrap }
+  .limits strong { padding: 4px 9px }
+  main { padding-block: 18px }
+  #workspace { display: flex; flex-direction: column }
+  .panel { padding: 18px }
+  #empty { margin: 0 -18px -18px; padding: 38px 22px 29vw }
+  aside, .branch { gap: 18px }
+  #people { max-height: 210px }
+}
+@media (max-width: 460px) {
+  fieldset { display: block }
+  fieldset span { display: none }
+  fieldset button { margin-top: 16px; width: 100% }
+  h2 { font-size: 21px }
+  .total { font-size: 13px }
+  .diagram { padding: 15px 8px }
+}

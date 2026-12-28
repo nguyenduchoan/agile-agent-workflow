@@ -80,3 +80,11 @@ Use `extend --id ID --owner OWNER --impact privacy` when a new consequence appea
 paths do not change. This invalidates earlier checks. Review the new minimum, inspect any wider
 effects and re-verify. For a new product, keep discovery independent of risk. For a local defect
 with known behavior, stop after focused regression and verification unless new evidence raises risk.
+
+## Reassess misleading titles
+
+A copy change confined to documentation can take DIRECT even when it names a monetary concept.
+An actual debit, disclosure or other high consequence still takes STRICT. Check the operation,
+affected data and rollback path. Always escalate for newly discovered risk. A name alone cannot
+demonstrate harmlessness. Never create MVP paperwork for a cosmetic fix. Use DELTA for changes
+to an existing rule, retaining only the affected rule, counterexample and regression evidence.

@@ -1,0 +1,13 @@
+{
+  "state": "PENDING_REVIEW",
+  "action": "ADD",
+  "previous": null,
+  "entries": {
+    "DOI": {
+      "statement": "Xét từng người theo mã riêng trên phiếu. Cho phép nối qua hai người trùng tên khác mã nếu không tạo đường quay về chính người đó. Sau khi lưu phải lần đúng từng mã qua cả hai chiều.",
+      "status": "ASSUMED",
+      "revisit": "Nếu cần bàn giao sang máy khác, lưu nguồn, dùng dữ liệu thật hoặc cho nhiều người xem, phải xem lại mô hình và cách phục hồi. Trước mọi sử dụng thật, gia đình phải chọn người phụ trách, thống nhất quyền ghi, xem, phản đối và quy trình sửa, rút thông tin. Đợt này không có quyết định cho phép công bố.",
+      "source": "mvp BA.rules AC-2 review 46fdb7ab1b3f20f48c4967c619d550873b30d0540c3b9499e3765caff03394da"
+    }
+  }
+}

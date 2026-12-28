@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover - native Windows
     fcntl = None
     import msvcrt
 
-__version__ = "2.5.0"
+__version__ = "2.6.0"
 
 SKILL_NAME = "agile-agent-workflow"
 LEGACY_SKILL_NAME = "agile-software-delivery"
@@ -678,8 +678,8 @@ def delivery_body(milestone, language):
     for role in ROLES:
         lines.append("## " + role + " · " + milestone)
         if role == "BA" and milestone == "MVP":
-            lines.append(("Phase 1 · Run domain-discovery after BA.signals, before editing the proposal.",
-                          "Bước 1 · Chạy domain-discovery sau BA.signals, trước khi viết đề xuất.")[index])
+            lines.append(("Read references/decisions-26.md. Phase 1 · Run domain-discovery after BA.signals, before editing the proposal.",
+                          "Đọc references/decisions-26.md. Bước 1 · Chạy domain-discovery sau BA.signals, trước khi viết đề xuất.")[index])
         for name, prompts in delivery_fields(milestone).items():
             if milestone == "MVP" and role == "BA" and name == "BA.problem":
                 lines.append(("## BA · 2 · MVP proposal", "## BA · 2 · Đề xuất MVP")[index])
@@ -794,6 +794,175 @@ QUALITY = {
 }
 
 
+# The rules here constrain declarations. Reviewers still decide whether the prose and the
+# declared states accurately reflect the problem and what actually ran.
+DECISIONS = {
+    "BA.example": ("[scenario] CASE concrete input and outcome. Give each dataset its own ID.",
+                   "[scenario] CASE dữ kiện và kết quả cụ thể. Mỗi bộ dữ liệu có mã riêng."),
+    "BA.exception": ("[variant] OTHER distinct case, changed condition and reverse error.",
+                     "[variant] OTHER mã ca khác, điều kiện đổi và sai lầm chiều ngược."),
+    "BA.capabilities": ("[loss] indistinguishable states, excluded need and recovery or cost.",
+                        "[loss] trạng thái dễ bị gộp, phần bỏ qua và cách phục hồi hoặc tổn thất."),
+    "BA.signals": ("Start [value] with K*(F*d-M)>=C then explain the units and unknowns.",
+                   "Bắt đầu [value] bằng K*(F*d-M)>=C rồi giải thích đơn vị và phần chưa biết."),
+    "BA.scope": ("[priority] rank importance, prerequisites and first experiment separately.",
+                 "[priority] phân biệt việc quan trọng, phụ thuộc phải làm trước và thứ tự thử."),
+    "BA.decisions": ("One to three [risk] ID LEVEL | assumption | grounds | impact | test | reversal | owner.",
+                     "Một tới ba dòng [risk] ID LEVEL | giả định | căn cứ | hệ quả | phép thử | đảo hướng | người quyết định."),
+    "BA.rules": ("Add [contract] RULE AC-n CASE JSON per decisions-26.md. Name the CASE on the AC line.",
+                 "Thêm [contract] RULE AC-n CASE JSON theo decisions-26.md. Ghi mã CASE trên dòng AC tương ứng."),
+    "SA.challenge": ("Begin [counter] with risk ID and [test] with the pivotal AC. Use [alignment] RULE AC-n MATCH CASE JSON only.",
+                     "Mở đầu [counter] bằng mã rủi ro và [test] bằng AC trọng tâm. Chỉ ghi [alignment] RULE AC-n MATCH CASE JSON."),
+    "DEV.changes": ("Add [implemented] RULE AC-n MATCH CASE JSON with actual state.",
+                    "Thêm [implemented] RULE AC-n MATCH CASE JSON theo kết quả thực thi."),
+    "QC.review": ("Use [observed] RULE AC-n MATCH CASE JSON only. Add [evidence] LEVEL basis and limitations.",
+                  "Chỉ ghi [observed] RULE AC-n MATCH CASE JSON. Thêm [evidence] LEVEL căn cứ và giới hạn."),
+}
+
+
+def one_line(value, tag):
+    value = re.sub(r"<!--.*?(?:-->|\Z)", "", strip_fences(value), flags=re.S)
+    lines = re.findall(r"(?m)^[ \t]*(?:- )?\[" + tag + r"\][ \t]+(.+)$", value)
+    require(len(lines) == 1, "Expected a single [" + tag + "]")
+    return lines[0].strip()
+
+
+def validate_exploration(sections):
+    primary = tagged(sections, "BA.example", "scenario")["scenario"].split()[0]
+    variant = tagged(sections, "BA.exception", "variant")["variant"].split()[0]
+    require(identifier(primary) != identifier(variant), "Distinct discovery scenarios required")
+    tagged(sections, "BA.capabilities", "loss")
+    value = one_line(sections["BA.signals"], "value")
+    formula = value.translate(str.maketrans({"×": "*", "−": "-", "≥": ">=", "≤": "<="}))
+    compact = re.sub(r"\s", "", formula)
+    require(re.match(r"K\s*\*\s*\(\s*F\s*\*\s*d\s*-\s*M\s*\)\s*>=\s*C(?!\w|\s*[-+*/=<>])", formula)
+            and "K*(F*d-M)<" not in compact,
+            "BA.signals [value] use K*(F*d-M)>=C for break-even, define units and unknowns")
+
+
+def assumptions(sections):
+    risks = {}
+    body = re.sub(r"<!--.*?(?:-->|\Z)", "", strip_fences(sections["BA.decisions"]), flags=re.S)
+    for line in re.findall(r"(?m)^[ \t]*(?:- )?\[risk\][ \t]+(.+)$", body):
+        parts = [s.strip() for s in line.split("|")]
+        head = parts[0].split()
+        require(len(head) == 2 and head[1] in ("LOCAL", "DESIGN", "VALUE", "STOP") and len(parts) == 7,
+                "BA.decisions [risk] ID LEVEL | assumption | grounds | impact | test | reversal | owner")
+        key = identifier(head[0])
+        require(key not in risks and all(substantive(x) for x in parts[1:]) and
+                len(set(parts[1:])) == 6, "Distinct risk and evidence required")
+        risks[key] = head[1]
+    require(1 <= len(risks) <= 3, "Identify one to three consequential [risk] assumptions")
+    require("STOP" not in risks.values(), "STOP risk: resolve or remove the affected action before handoff")
+    return risks
+
+
+def unique_object(items):
+    data = dict(items)
+    require(len(data) == len(items), "Duplicate state key")
+    return data
+
+
+def state_map(raw):
+    require(isinstance(raw, dict) and raw and all(ID.fullmatch(k) and (
+        type(v) in (bool, int) or isinstance(v, str) and v.strip() or
+        isinstance(v, list) and all(isinstance(x, str) and x.strip() for x in v))
+        for k, v in raw.items()), "Use a nonempty state map with stable keys and literal values")
+    return raw
+
+
+def read_contract(sections):
+    rule, _, ac, _, _ = pivotal_rule(sections)
+    line = one_line(sections["BA.rules"], "contract").split(maxsplit=3)
+    require(len(line) == 4 and line[:2] == [rule, ac], "BA.rules [contract] rule or AC mismatch")
+    case = identifier(line[2])
+    require(case in {one_line(sections[k], tag).split()[0] for k, tag in
+                     (("BA.example", "scenario"), ("BA.exception", "variant"))}, "Unknown discovery CASE")
+    criterion = next(row for row in sections["BA.criteria"].splitlines()
+                     if re.match(r"^- \[[ xX]\] " + ac + " ", row))
+    require(case in criterion.split(), "Name the contract CASE on its BA.criteria line")
+    facts = json.loads(line[3], object_pairs_hook=unique_object)
+    require(isinstance(facts, dict) and set(facts) == {"before", "after", "keep", "forbid"},
+            "Expected before, after, keep and forbid in [contract]")
+    before, after = (state_map(facts[k]) for k in ("before", "after"))
+    keep, forbid = facts["keep"], state_map(facts["forbid"])
+    require(before.keys() == after.keys() and isinstance(keep, list) and keep and
+            all(isinstance(k, str) and k in before and digest(before[k]) == digest(after[k]) for k in keep),
+            "Missing or changed preserved facts")
+    require(all(k in after and digest(after[k]) != digest(v) for k, v in forbid.items()),
+            "Forbidden outcome declared as success")
+    return rule, ac, case, after
+
+
+def check_consequence(record, sections, proof):
+    validate_exploration(sections)
+    tagged(sections, "BA.scope", "priority")
+    risks = assumptions(sections)
+    rule, ac, case, expected = read_contract(sections)
+    if "SA" in proof:
+        challenge = tagged(sections, "SA.challenge", "counter test decision")
+        high = {key for key, level in risks.items() if level == "VALUE"}
+        require(challenge["counter"].split()[0] in (high or risks) and challenge["test"].split()[0] == ac,
+                "SA.challenge must test a named critical risk and the pivotal AC")
+    for role, field, key in (("SA", "SA.challenge", "alignment"), ("DEV", "DEV.changes", "implemented"),
+                             ("QC", "QC.review", "observed")):
+        if role not in proof:
+            continue
+        line = one_line(sections[field], key).split(maxsplit=4)
+        require(len(line) == 5 and line[:4] == [rule, ac, "MATCH", case],
+                field + " must cite the same rule, AC and CASE")
+        actual = state_map(json.loads(line[4], object_pairs_hook=unique_object))
+        require(digest(actual) == digest(expected), field + " contradicts the BA contract")
+    if "QC" in proof:
+        evidence = tagged(sections, "QC.review", "evidence")["evidence"].split()[0]
+        require(evidence in ("MODEL", "SIMULATED", "BROWSER", "USER"), "Declare evidence level")
+        outcomes = record.get("checks", {}).get("QC", {}).get("outcomes", {})
+        if evidence in ("BROWSER", "USER"):
+            require(outcomes.get("browser", "").startswith("PASS "), "Missing real browser evidence")
+        if evidence == "USER":
+            require(outcomes.get("usability", "").startswith("PASS "), "Missing user observation")
+        if evidence in ("MODEL", "SIMULATED"):
+            require(not any(outcomes.get(k, "").startswith("PASS ") for k in ("browser", "usability", "value")),
+                    "Cannot upgrade simulated results")
+        if outcomes.get("usability", "").startswith("PASS "):
+            require(evidence == "USER", "Usability claims require USER observations")
+        if outcomes.get("value", "").startswith("PASS "):
+            require(evidence == "USER", "Value claims require USER observations")
+            study = [v.strip() for v in one_line(sections["QC.review"], "study").split("|")]
+            require(len(study) == 6 and all(ID.fullmatch(v) for v in study[:3])
+                    and len({v.casefold() for v in study[:3]}) == 3
+                    and all(substantive(v) for v in study[3:]) and len(set(study[3:])) == 3,
+                    "Use distinct study participants and record baseline, result and limitations")
+        return evidence
+
+
+def reading(sections, role):
+    # Bind free-text checks to what the reviewer actually saw, excluding the signature
+    # itself and checkboxes that are ticked later. Never infer meaning from a digest.
+    fields = {}
+    for key, text in sections.items():
+        if key.split(".")[0] in ROLES[:ROLES.index(role) + 1]:
+            if key == ("SA.challenge" if role == "SA" else "QC.review"):
+                text = re.sub(r"(?m)^[ \t]*(?:- )?\[audit\].*$", "", text).strip()
+            fields[key] = re.sub(r"(?m)^- \[[xX]\] (AC-)", "- [ ] " + r"\1", text)
+    return dict(token=digest([role, fields])[:16], fields=fields)
+
+
+def require_reading(record, sections, role):
+    if not (record.get("independent") and record.get("quality_version") == 26):
+        return
+    key = "SA.challenge" if role == "SA" else "QC.review"
+    parts = [s.strip() for s in one_line(sections[key], "audit").split("|")]
+    require(len(parts) == 4 and parts[0] == reading(sections, role)["token"] and
+            len(set(parts[1:])) == 3 and all(len(set(x.casefold().split())) >= 4 for x in parts[1:]),
+            "Repeat cross-check and record [audit] TOKEN | discrepancy | independent comparison | resolution")
+
+
+for _field, _extra in DECISIONS.items():
+    QUALITY[_field] = tuple((old + " " + new).strip()
+                            for old, new in zip(QUALITY.get(_field, ("", "")), _extra))
+
+
 def quality_prompt(key, language):
     index = int(language == "vi")
     return (" One line per tag. ", " Mỗi nhãn một dòng. ")[index] + QUALITY[key][index]
@@ -853,7 +1022,7 @@ def quality_review(record, sections, proof):
         if role in proof:
             value = tagged(sections, field, key)[key]
             visible = "\n".join(v for k, v in sections.items() if k.startswith(role + "."))
-            require(value.split()[:3] == [name, ac, "MATCH"] and len(value.split()) >= 7
+            require(value.split()[:3] == [name, ac, "MATCH"] and (record.get("quality_version") == 26 or len(value.split()) >= 7)
                     and not re.search(r"\b(?:CONFLICT|MISMATCH|BLOCKER)\b", visible),
                     field + " rule, AC or surface conflict. Return for review")
     if record.get("independent"):
@@ -957,8 +1126,14 @@ def reviewed_delivery(record, metadata, body, through, deciding=False):
             require(all(value != answer for field, value in other.items() if field != key),
                     t("delivery_fields", fields=key))
         proof["SA"] = digest([proof["SA"], answers])
-    if discovery and record.get("quality_version") == 25:
-        quality_review(record, delivery_sections(body), proof)
+    if discovery and record.get("quality_version") in (25, 26):
+        sections = delivery_sections(body)
+        quality_review(record, sections, proof)
+        if record["quality_version"] == 26:
+            check_consequence(record, sections, proof)
+            for role in ("SA", "QC"):
+                if role in proof:
+                    require_reading(record, sections, role)
     for role in ROLES[:ROLES.index(record["role"])]:
         require(record["reviewed"].get(role) == proof[role], t("delivery_changed", role=role))
     if business and "SA" in proof and not deciding:
@@ -1359,19 +1534,28 @@ def classify(title, scopes, policy, intent="auto", mode=None, milestone=None, ki
         level = highest_mode(level, "STANDARD")
         reasons.append("integration or uncertainty")
     # A single innocuous-looking path or a 'typo' label cannot cancel an observable consequence.
+    copy_only = (intent == "trivial" and matches(r"typo|spelling|chính tả") and scopes and
+                 all(re.search(r"\.(?:md|rst|txt)$", p, re.I) for p in scopes))
     for reason, pattern in (
         ("high consequence", r"data loss|mất dữ liệu|migration|di chuyển dữ liệu|security|authorization|"
          r"phân quyền|authentication|xác thực|public api|bảo mật|rollback|xóa nhầm|xoá nhầm|ghi đè|"
          r"permanent(?:ly)? delet(?:e|ed|ion)|corrupt(?:s|ed|ion)?|không thể khôi phục|vĩnh viễn"),
-        ("money", r"trừ tiền|thu tiền|trừ phí|tính phí|thanh toán|hoàn tiền|chuyển tiền|sai số dư|trừ hai lần|"
+        ("transaction", r"ghi nợ|khấu trừ|tài khoản bị trừ|trừ tiền|thu tiền|trừ phí|tính phí|"
+         r"bị (?:thanh toán|hoàn tiền)|(?:thanh toán|hoàn tiền).{0,30}(?:hai lần|2 lần|sai|nhầm)|"
+         r"chuyển tiền|sai số dư|trừ hai lần|duplicate (?:payment|charge|debit)|debited twice"),
+        ("money", r"thanh toán|hoàn tiền|payments?|billing"),
+        ("charge error",
          r"double (?:charge|debit)|charged? twice|charged? (?:two|2) times|refunds?|payouts?|overcharged?"),
+        ("disclosure", r"(?:xem|nhìn|thấy|đọc|mở|tải|sửa|truy cập|hiện|lộ|gửi).{0,90}"
+         r"(?:đồng nghiệp|bảng lương|phiếu lương|mật khẩu|hồ sơ lương)|"
+         r"(?:view|see|read|access|show|export|expose)\w*.{0,80}(?:coworker|colleague|payroll|payslip|password)"),
         ("privacy or access", r"riêng tư|dữ liệu cá nhân|hồ sơ riêng|rò rỉ|trái phép|vượt quyền|lộ (?:dữ liệu|thông tin)|"
          r"(?:thấy|đọc|xem|sửa|tải|nhận|hiện|lấy|gửi|truy cập).{0,90}"
          r"(?:người|khách|tài khoản|đơn vị|nhóm|công ty|người dùng|khách hàng) khác|"
          r"(?:người|khách|user|tài khoản) a .{0,80}(?:người|khách|user|tài khoản) b|"
          r"(?:see|sees|view|read|edit|download|access|receives?|show|shows).{0,80}(?:another|other user|someone else|private)|"
          r"cross tenant|unauthorized|data leak|without permission|access control")):
-        if matches(pattern):
+        if matches(pattern) and not (copy_only and reason == "money"):
             reasons.append(reason)
             level = "STRICT"
     if milestone == "PROD" or set(impacts) - {"limited", "unknown"}:
@@ -1438,6 +1622,8 @@ def receipts(args, milestone):
         item = json.loads(read_text(path))
         require(isinstance(item, dict) and item == seal(role, item["owner"], item["brief"],
                                                        path.with_name("first.md")), "Invalid receipt " + role)
+        if role == "SA":
+            tagged({"first": read_text(path.with_name("first.md"))}, "first", "goal candidate cheaper lockin reverse")
         notes[role] = item
     ba, sa = notes["BA"], notes["SA"]
     require(ba["brief"] == sa["brief"] and ba["owner"] == args.owner and
@@ -2101,7 +2287,7 @@ class Workflow:
             record["reviewed"] = {}
             record["business_review"] = {"decision": "PENDING"}
             if milestone == "MVP":
-                record["quality_version"] = 25
+                record["quality_version"] = 26
                 record["domain_discovery"] = []
                 record["initial_proposal"] = proposal_digest(delivery_sections(body))
         add_event(record, args.command, owner=args.owner)
@@ -2225,8 +2411,10 @@ class Workflow:
         self.scope_check(record)
         sections = delivery_sections(body)
         discovery_evidence(sections)
-        if record.get("quality_version") == 25:
+        if record.get("quality_version") in (25, 26):
             discovery_quality(sections)
+            if record["quality_version"] == 26:
+                validate_exploration(sections)
         if record.get("independent"):
             require(record["owner"] == record["independent"]["BA"]["owner"], "Independent BA required")
             require(sections["BA.brief"] == record["independent"]["BA"]["brief"], "Brief differs from first read")
@@ -2239,9 +2427,16 @@ class Workflow:
             add_event(record, "domain-discovery", owner=args.owner, revision=len(history))
         return public(record)
 
+    def cross_check(self, args, data):
+        record = self.owned(data, args.id, args.owner)
+        role = record.get("role")
+        require(record.get("quality_version") == 26 and role in ("SA", "QC"), "Review as SA or QC")
+        _, body = parse_task(read_text(managed_path(self.root, self.document(args.id))))
+        return reading(delivery_sections(body), role)
+
     def qc_plan(self, args, data):
         record = self.owned(data, args.id, args.owner)
-        require(record.get("quality_version") == 25 and record.get("independent")
+        require(record.get("quality_version") in (25, 26) and record.get("independent")
                 and record["role"] == "SA" and record["status"] == "in_progress",
                 "Use qc-plan after independent BA handoff, before business-review")
         path = managed_path(self.root, self.document(args.id))
@@ -2294,7 +2489,7 @@ class Workflow:
             require(not FAILED_RESULT.search(reason) and not re.search(r"\bBLOCKER\b", reason), t("br_args"))
             self.scope_check(record)
             proof = reviewed_delivery(record, metadata, body, "SA", deciding=True)
-            if record.get("quality_version") == 25:
+            if record.get("quality_version") in (25, 26):
                 require(len(set(re.findall(r"\w+", reason.casefold()))) >= 6,
                         "Explain the business-review decision with concrete evidence")
             review["digest"] = business_digest(metadata, proof)
@@ -2457,7 +2652,9 @@ class Workflow:
             record["plan"] = classify(metadata["title"], record["scope"], self.policy,
                                       record["plan"]["intent"], level, record.get("milestone"),
                                       impacts=record["plan"].get("impacts", []))
-        if record.get("quality_version") == 25 and "domain_discovery" in record:
+        if record.get("quality_version") in (25, 26) and "domain_discovery" in record:
+            if record["quality_version"] == 26:
+                record["evidence_level"] = one_line(delivery_sections(body)["QC.review"], "evidence").split()[0]
             record["knowledge_proposal"] = knowledge_candidate(
                 record, delivery_sections(body), knowledge(self.root, self.policy))
         record["prepared_sheet"] = task_text(metadata, body)
@@ -2901,6 +3098,9 @@ def build_parser():
     discovery = commands.add_parser("domain-discovery", help="BA records MVP discovery before proposing scope")
     discovery.add_argument("--id", required=True)
     discovery.add_argument("--owner", required=True)
+    cross = commands.add_parser("cross-check", help="read the handoff and get a token for semantic review")
+    cross.add_argument("--id", required=True)
+    cross.add_argument("--owner", required=True)
     plan = commands.add_parser("qc-plan", help="export BA-only input or seal QC cases before independent MVP review")
     plan.add_argument("--id", required=True)
     plan.add_argument("--owner", required=True)
@@ -2974,7 +3174,7 @@ def main(argv=None):
             print(delivery_body(args.milestone, args.lang or _language[0]), end="")
             return 0
         needs_policy = args.command in ("route", "knowledge", "verify", "reopen", "adopt", "extend",
-                                        "domain-discovery", "qc-plan", "business-review", "handoff", "prepare-close", "close") or \
+                                        "domain-discovery", "cross-check", "qc-plan", "business-review", "handoff", "prepare-close", "close") or \
             (args.command == "check" and bool(args.id))
         workflow = Workflow(args.repo, policy_required=needs_policy)
         if workflow.policy and not os.environ.get("AGILE_LANG"):
@@ -3080,6 +3280,8 @@ def main(argv=None):
                 output = workflow.extend(args, data)
             elif args.command == "domain-discovery":
                 output = workflow.domain_discovery(args, data)
+            elif args.command == "cross-check":
+                output = workflow.cross_check(args, data)
             elif args.command == "qc-plan":
                 output = workflow.qc_plan(args, data)
             elif args.command == "business-review":

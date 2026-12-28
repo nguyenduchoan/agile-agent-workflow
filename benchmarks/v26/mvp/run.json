@@ -1,0 +1,223 @@
+{
+  "id": "mvp",
+  "title": "Tôi muốn làm một trang web gia phả",
+  "owner": "qc",
+  "branch": "feature/mvp",
+  "target": "refs/heads/main",
+  "status": "done",
+  "scope": [
+    "app",
+    "docs/agile/architecture"
+  ],
+  "depends_on": [],
+  "validation": "QC gia phả AC-1 đến AC-7, HTTP, DOM mô phỏng và lưu qua tiến trình Node PASS",
+  "architecture": "updated: docs/agile/architecture/overview.md mô tả trang tĩnh, kho cục bộ, giới hạn và lệnh kiểm tra.",
+  "milestone": "MVP",
+  "role": "QC",
+  "mode": "STANDARD",
+  "base": "main",
+  "base_oid": "2ff4af6191a0c829f0d4e389d40f9bfc6a06effd",
+  "created_at": "2026-12-28T03:04:26Z",
+  "checks": {
+    "DEV": {
+      "result": "PASS",
+      "source": "340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928",
+      "owner": "dev",
+      "scope": [
+        "app",
+        "docs/agile/architecture"
+      ],
+      "validation": "Gia phả AC-1 đến AC-7, lỗi lưu và vòng qua nhánh phụ trên DOM mô phỏng PASS",
+      "at": "2026-12-28T08:37:58Z",
+      "outcomes": {
+        "browser": "NOT_RUN",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      },
+      "method": "command"
+    },
+    "QC": {
+      "result": "PASS",
+      "source": "340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928",
+      "owner": "qc",
+      "scope": [
+        "app",
+        "docs/agile/architecture"
+      ],
+      "validation": "QC gia phả AC-1 đến AC-7, HTTP, DOM mô phỏng và lưu qua tiến trình Node PASS",
+      "at": "2026-12-28T08:41:13Z",
+      "outcomes": {
+        "browser": "NOT_RUN",
+        "usability": "NOT_RUN",
+        "value": "NOT_VALIDATED",
+        "approval": "PENDING"
+      },
+      "method": "command"
+    }
+  },
+  "plan": {
+    "intent": "product",
+    "route": "DISCOVERY",
+    "mode": "STANDARD",
+    "discovery": "full",
+    "roles": [
+      "BA",
+      "SA",
+      "DEV",
+      "QC"
+    ],
+    "milestone": "MVP",
+    "reasons": [
+      "multiple implementation paths"
+    ],
+    "impacts": []
+  },
+  "required_outcomes": [],
+  "independent": {
+    "BA": {
+      "role": "BA",
+      "owner": "ba",
+      "brief": "Tôi muốn làm một trang web gia phả",
+      "sha256": "785b7ffbacff6b7d366ba38987d9450501479bd25d20e5d468d6e23a63a7c576"
+    },
+    "SA": {
+      "role": "SA",
+      "owner": "sa",
+      "brief": "Tôi muốn làm một trang web gia phả",
+      "sha256": "6941594e289c27448e85ec0bdc699a52a6646121f3ee8e29e072e7f365fde74a"
+    }
+  },
+  "challenge": [
+    "SA.challenge",
+    "SA.comparison"
+  ],
+  "reviewed": {
+    "BA": "278f2885c289a2799579418d3feec02a60211ec71ea549c30192bcf2f0d55412",
+    "SA": "22e20635f45bf4ba5e82bede79a4e83871fc5f305159bfeef5c463b8ec23fdf9",
+    "DEV": "2fda6faf74331a6141a4e0a9148ce55560f974f1300cdf99498f8f24da695401"
+  },
+  "business_review": {
+    "decision": "PASS",
+    "owner": "sa",
+    "reason": "Có thể tự lập nhánh giả từ trống, phân biệt hai An theo mã, chặn vòng, sửa từng cặp và tra lại cả hai chiều sau mở lại trong phạm vi một máy.",
+    "at": "2026-12-28T03:10:31Z",
+    "digest": "46fdb7ab1b3f20f48c4967c619d550873b30d0540c3b9499e3765caff03394da"
+  },
+  "quality_version": 26,
+  "events": [
+    {
+      "at": "2026-12-28T03:04:26Z",
+      "event": "start",
+      "owner": "ba"
+    },
+    {
+      "at": "2026-12-28T03:06:06Z",
+      "event": "domain-discovery",
+      "owner": "ba",
+      "revision": 1
+    },
+    {
+      "at": "2026-12-28T03:07:51Z",
+      "event": "handoff",
+      "owner": "ba",
+      "to": "sa",
+      "from_role": "BA",
+      "to_role": "SA"
+    },
+    {
+      "at": "2026-12-28T03:08:16Z",
+      "event": "qc-plan",
+      "owner": "qc",
+      "sha256": "ef7fe282140f70cae85f6d3f39dd32e15d8201e9323adb947b9b8a50e671f0f2",
+      "ba": "278f2885c289a2799579418d3feec02a60211ec71ea549c30192bcf2f0d55412"
+    },
+    {
+      "at": "2026-12-28T03:10:31Z",
+      "event": "business-review",
+      "decision": "PASS",
+      "owner": "sa",
+      "reason": "Có thể tự lập nhánh giả từ trống, phân biệt hai An theo mã, chặn vòng, sửa từng cặp và tra lại cả hai chiều sau mở lại trong phạm vi một máy."
+    },
+    {
+      "at": "2026-12-28T03:10:31Z",
+      "event": "handoff",
+      "owner": "sa",
+      "to": "dev",
+      "from_role": "SA",
+      "to_role": "DEV"
+    },
+    {
+      "at": "2026-12-28T08:37:58Z",
+      "event": "verify",
+      "role": "DEV",
+      "owner": "dev",
+      "result": "PASS",
+      "source": "340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928"
+    },
+    {
+      "at": "2026-12-28T08:38:02Z",
+      "event": "handoff",
+      "owner": "dev",
+      "to": "qc",
+      "from_role": "DEV",
+      "to_role": "QC"
+    },
+    {
+      "at": "2026-12-28T08:41:13Z",
+      "event": "verify",
+      "role": "QC",
+      "owner": "qc",
+      "result": "PASS",
+      "source": "340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928"
+    },
+    {
+      "at": "2026-12-28T08:41:33Z",
+      "event": "prepare-close",
+      "owner": "qc"
+    },
+    {
+      "at": "2026-12-28T08:41:43Z",
+      "event": "close",
+      "owner": "qc",
+      "integration": "ancestry"
+    }
+  ],
+  "qc_plan": {
+    "owner": "qc",
+    "ba": "278f2885c289a2799579418d3feec02a60211ec71ea549c30192bcf2f0d55412",
+    "at": "2026-12-28T03:08:16Z",
+    "sha256": "ef7fe282140f70cae85f6d3f39dd32e15d8201e9323adb947b9b8a50e671f0f2",
+    "negative": "AC-3",
+    "revision": 1
+  },
+  "developer_source": "340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928",
+  "evidence_level": "SIMULATED",
+  "knowledge_proposal": {
+    "state": "PENDING_REVIEW",
+    "action": "ADD",
+    "previous": null,
+    "entries": {
+      "DOI": {
+        "statement": "Xét từng người theo mã riêng trên phiếu. Cho phép nối qua hai người trùng tên khác mã nếu không tạo đường quay về chính người đó. Sau khi lưu phải lần đúng từng mã qua cả hai chiều.",
+        "status": "ASSUMED",
+        "revisit": "Nếu cần bàn giao sang máy khác, lưu nguồn, dùng dữ liệu thật hoặc cho nhiều người xem, phải xem lại mô hình và cách phục hồi. Trước mọi sử dụng thật, gia đình phải chọn người phụ trách, thống nhất quyền ghi, xem, phản đối và quy trình sửa, rút thông tin. Đợt này không có quyết định cho phép công bố.",
+        "source": "mvp BA.rules AC-2 review 46fdb7ab1b3f20f48c4967c619d550873b30d0540c3b9499e3765caff03394da"
+      }
+    }
+  },
+  "prepared_source": "340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928",
+  "outcomes": {
+    "technical": "PASS",
+    "browser": "NOT_RUN",
+    "usability": "NOT_RUN",
+    "value": "NOT_VALIDATED",
+    "approval": "PENDING"
+  },
+  "prepared_mode": "STANDARD",
+  "prepared_at": "2026-12-28T08:41:33Z",
+  "head": "a9b1d936abb64480e66e67801763c07220ac925a",
+  "integrated_at": "a9b1d936abb64480e66e67801763c07220ac925a",
+  "integration": "ancestry",
+  "closed_at": "2026-12-28T08:41:43Z"
+}

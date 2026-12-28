@@ -5,6 +5,7 @@ assets/logo.png
 assets/mark.svg
 references/adaptive.md
 references/business-review.md
+references/decisions-26.md
 references/decisions.md
 references/delivery.md
 references/discovery.md

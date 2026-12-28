@@ -1,5 +1,12 @@
 # Changelog
 
+## Agile Agent Workflow 2.6.0 - Unreleased
+
+- Link discovery, risk decisions, preserved state and forbidden results to independent SA and QC review.
+- Require separate initial SA proposals, signed cross-checks and explicit evidence limits on independent MVPs.
+- Improve routing of understated consequences and documentation fixes. Keep local fixes small.
+- Add a preregistered comparison with two blinded graders and repeatable negative controls.
+
 ## Agile Agent Workflow 2.5.0 - Unreleased
 
 - Route by consequence, sensitive paths and declared impacts, retaining one-Dev local fixes.

@@ -1,0 +1,368 @@
+{
+  "versions": {
+    "25": {
+      "mvp": {
+        "route": "DISCOVERY",
+        "roles": [
+          "BA",
+          "SA",
+          "DEV",
+          "QC"
+        ],
+        "seconds_since_start": {
+          "domain-discovery": [
+            91
+          ],
+          "qc-plan": [
+            269
+          ],
+          "business-review": [
+            373
+          ],
+          "prepare-close": [
+            1158
+          ],
+          "close": [
+            1168
+          ]
+        },
+        "handoff_intervals_s": [
+          [
+            "ba",
+            "sa",
+            201
+          ],
+          [
+            "sa",
+            "dev",
+            172
+          ],
+          [
+            "dev",
+            "qc",
+            532
+          ]
+        ],
+        "last_owner_to_prepare_s": 253,
+        "handoffs": 3,
+        "returns": [],
+        "verified": [
+          [
+            "DEV",
+            "PASS"
+          ],
+          [
+            "QC",
+            "PASS"
+          ]
+        ],
+        "text": {
+          "ba_first": {
+            "chars": 3108,
+            "utf8_bytes": 4170,
+            "lexical_units": 790
+          },
+          "sa_first": {
+            "chars": 2437,
+            "utf8_bytes": 3242,
+            "lexical_units": 606
+          },
+          "ba": {
+            "chars": 16058,
+            "utf8_bytes": 21263,
+            "lexical_units": 4217
+          },
+          "sa": {
+            "chars": 8321,
+            "utf8_bytes": 11012,
+            "lexical_units": 2197
+          },
+          "dev": {
+            "chars": 1823,
+            "utf8_bytes": 2225,
+            "lexical_units": 549
+          },
+          "qc": {
+            "chars": 3867,
+            "utf8_bytes": 4996,
+            "lexical_units": 1076
+          }
+        },
+        "provider_usage": null
+      },
+      "clock": {
+        "route": "LIGHT",
+        "roles": [
+          "DEV"
+        ],
+        "seconds_since_start": {
+          "prepare-close": [
+            42
+          ],
+          "close": [
+            133
+          ]
+        },
+        "handoff_intervals_s": [],
+        "last_owner_to_prepare_s": 42,
+        "handoffs": 0,
+        "returns": [],
+        "verified": [
+          [
+            "DEV",
+            "PASS"
+          ],
+          [
+            "DEV",
+            "PASS"
+          ]
+        ],
+        "text": {},
+        "provider_usage": null
+      }
+    },
+    "26": {
+      "mvp": {
+        "route": "DISCOVERY",
+        "roles": [
+          "BA",
+          "SA",
+          "DEV",
+          "QC"
+        ],
+        "seconds_since_start": {
+          "domain-discovery": [
+            100
+          ],
+          "qc-plan": [
+            230
+          ],
+          "business-review": [
+            365
+          ],
+          "prepare-close": [
+            20227
+          ],
+          "close": [
+            20237
+          ]
+        },
+        "handoff_intervals_s": [
+          [
+            "ba",
+            "sa",
+            205
+          ],
+          [
+            "sa",
+            "dev",
+            160
+          ],
+          [
+            "dev",
+            "qc",
+            19651
+          ]
+        ],
+        "last_owner_to_prepare_s": 211,
+        "handoffs": 3,
+        "returns": [],
+        "verified": [
+          [
+            "DEV",
+            "PASS"
+          ],
+          [
+            "QC",
+            "PASS"
+          ]
+        ],
+        "text": {
+          "ba_first": {
+            "chars": 2683,
+            "utf8_bytes": 3563,
+            "lexical_units": 696
+          },
+          "sa_first": {
+            "chars": 1090,
+            "utf8_bytes": 1449,
+            "lexical_units": 274
+          },
+          "ba": {
+            "chars": 16019,
+            "utf8_bytes": 21107,
+            "lexical_units": 4359
+          },
+          "sa": {
+            "chars": 9990,
+            "utf8_bytes": 13125,
+            "lexical_units": 2742
+          },
+          "dev": {
+            "chars": 2012,
+            "utf8_bytes": 2488,
+            "lexical_units": 666
+          },
+          "qc": {
+            "chars": 3477,
+            "utf8_bytes": 4465,
+            "lexical_units": 1056
+          }
+        },
+        "provider_usage": null
+      },
+      "clock": {
+        "route": "LIGHT",
+        "roles": [
+          "DEV"
+        ],
+        "seconds_since_start": {
+          "prepare-close": [
+            38
+          ],
+          "close": [
+            46
+          ]
+        },
+        "handoff_intervals_s": [],
+        "last_owner_to_prepare_s": 38,
+        "handoffs": 0,
+        "returns": [],
+        "verified": [
+          [
+            "DEV",
+            "PASS"
+          ]
+        ],
+        "text": {},
+        "provider_usage": null
+      }
+    }
+  },
+  "short": {
+    "PASS": 18,
+    "RETURN": 1
+  },
+  "scores": {
+    "25": {
+      "BA": {
+        "j1": {
+          "levels": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "score": 100.0
+        },
+        "j2": {
+          "levels": [
+            4,
+            4,
+            3,
+            4,
+            3,
+            4,
+            4,
+            3
+          ],
+          "score": 92.5
+        },
+        "mean": 96.25
+      },
+      "SA": {
+        "j1": {
+          "levels": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3
+          ],
+          "score": 95.0
+        },
+        "j2": {
+          "levels": [
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3
+          ],
+          "score": 91.25
+        },
+        "mean": 93.125
+      }
+    },
+    "26": {
+      "BA": {
+        "j1": {
+          "levels": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "score": 100.0
+        },
+        "j2": {
+          "levels": [
+            4,
+            4,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "score": 97.5
+        },
+        "mean": 98.75
+      },
+      "SA": {
+        "j1": {
+          "levels": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "score": 96.25
+        },
+        "j2": {
+          "levels": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "score": 96.25
+        },
+        "mean": 96.25
+      }
+    }
+  }
+}

@@ -28,7 +28,17 @@ directories containing first.md. Pass `--ba-note DIR1/receipt.json --sa-note DIR
 to start with --milestone MVP in a neutral checkout. The coordinator runs start, then grants
 each author only their authorized inputs. Archive both notes, receipts and assignment instructions.
 
-## Independent QC in 2.5
+## Decision checks in 2.6
+
+Follow [decision checks](decisions-26.md). Supply [first-read instructions](first-read.md) in
+each private space. SA signs an independent goal, candidate, cheaper test, lock-in risk and
+disconfirmation. Without a qualified first pass, start will reject the pair of receipts.
+SA before PASS and QC after testing each read `cross-check` and sign their own comparison.
+Keep the blind evaluator separate. Predeclare the weights, evidence boundaries and disagreement
+rule. Strip version, identity and downstream results before scoring. Give graders reversed order,
+seal both scorecards and review disagreements before revealing the mapping. Retain ties.
+
+## Independent QC since 2.5
 
 Use [the first-read instructions](first-read.md) for each separate first pass. After BA hands
 off, the coordinator runs the following in the task worktree. Keep QC in a separate directory.

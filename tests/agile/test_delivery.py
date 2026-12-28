@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from .support import SKILL, workflow
+from .support import FIRST_SA, SKILL, workflow
 from .test_workflow import WorkflowCase
 
 
@@ -52,9 +52,11 @@ class DeliveryTest(WorkflowCase):
             "BA.operations": "Desk reconciles missing appointments. Pause on the first duplicate.",
             "SA.resilience": "Disable new bookings, retain reads, verify the booking count after restore.",
             "QC.readiness": "Alert and recovery exercise on synthetic records showed identical counts.",
-            "DEV.changes": "src/a.py covers AC-1 AC-2 AC-3 AC-4 using the slot fixture.",
+            "DEV.changes": "src/a.py covers AC-1 AC-2 AC-3 AC-4 using the slot fixture.\n"
+                           '[implemented] R1 AC-1 MATCH slotA {"rows": 1, "staff": 1}',
             "QC.business": "AC-3 lost reply replayed. Desk shows one row with the original code.",
-            "QC.review": "[observed] R1 AC-1 MATCH Tested a second device. The original reservation stayed visible to staff.",
+            "QC.review": ('[observed] R1 AC-1 MATCH slotA {"rows": 1, "staff": 1}\n'
+                          '[evidence] MODEL One fixture checked with no browser'),
             "QC.results": "- AC-1 PASS created one row\n- AC-2 PASS conflict hid customer data\n"
                           "- AC-3 PASS same identifier\n- AC-4 PASS changed time rejected",
         })
@@ -555,11 +557,17 @@ class DeliveryTest(WorkflowCase):
         self.assertIn("AC-1", draft["entries"]["R1"]["source"])
         self.assertFalse((self.work / "docs/agile/architecture/domain.json").exists())
 
+    def audit(self, field):
+        view = json.loads(self.cli("cross-check", "--id", "t1", "--owner", self.owner, cwd=self.work).stdout)
+        text = view["fields"][field]
+        self.replace(text, text + "\n[audit] " + view["token"] + " | Could confirm twice on retry"
+                     " | Checked identical input against desk count | One row after both actions")
+
     def test_independent_plan_is_early_bound_and_must_be_replayed(self):
         receipts = []
         for role, owner in (("BA", "agent-a"), ("SA", "sa")):
             directory = self.base / role
-            self.write(directory, "first.md", role + " independent read")
+            self.write(directory, "first.md", FIRST_SA if role == "SA" else "Independent read")
             self.cli("seal", "--directory", str(directory), "--role", role, "--owner", owner,
                      "--brief", workflow.delivery_sections(example())["BA.brief"])
             receipts += ["--" + role.lower() + "-note", directory / "receipt.json"]
@@ -592,6 +600,8 @@ class DeliveryTest(WorkflowCase):
         self.replace(comparison, "Hai bên đã trao đổi và đi đến thống nhất.")
         self.assertIn("SA.comparison", self.decision(ok=False))
         self.replace("Hai bên đã trao đổi và đi đến thống nhất.", comparison)
+        self.assertIn("audit", self.decision(ok=False))
+        self.audit("SA.challenge")
         self.decision()
         self.route("DEV", owner="qc", ok=False)
         self.route("DEV", owner="dev")
@@ -602,6 +612,10 @@ class DeliveryTest(WorkflowCase):
         self.replace("[observed]", "[pretest] AC-3 Only one confirmation appeared\n[observed]")
         self.prepare(ok=False)
         self.replace("[pretest] AC-3", "[pretest] AC-2")
+        self.audit("QC.review")
+        self.replace("created one row", "created two rows")
+        self.assertIn("cross-check", self.prepare(ok=False).stderr)
+        self.replace("created two rows", "created one row")
         self.prepare()
 
     def test_in_flight_24_mvp_has_no_retroactive_format_requirements(self):

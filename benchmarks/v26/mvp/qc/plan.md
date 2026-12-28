@@ -1,0 +1,3 @@
+[positive] AC-2 Với An (A), Bình (B), An (C) và chỉ A → B, lưu B → C rồi mở lại. Phải còn đúng ba người và hai cặp A → B, B → C, lần lên từ C qua B tới A và xuống từ A qua B tới C đều thấy đúng tên kèm mã.
+[negative] AC-3 Với An (A) → Bình (B) và An (C) đứng riêng, thử B → A phải bị chặn vì tạo vòng. Mở lại vẫn chỉ có A → B, đổi sang B → C phải lưu được. Thử C → A rồi C → C đều bị chặn và giữ nguyên hai cặp.
+[oracle] Đóng thẻ rồi mở lại cùng địa chỉ trong cùng hồ sơ trình duyệt. Đối chiếu danh sách cha/mẹ và con trực tiếp của từng mã với các cặp dự kiến trên giấy ở từng bước. Nếu đảo chiều, gộp hai An hoặc mất cặp cũ thì đánh trượt dù báo thành công và số cặp đúng.

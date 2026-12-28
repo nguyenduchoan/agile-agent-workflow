@@ -1,0 +1,142 @@
+{
+  "1-598a44": {
+    "BA": [
+      [
+        4,
+        "Từ lần hỏi gần nhất, tách thời gian dò sổ khỏi thời gian chờ xác minh và công hỏi lại. So cách hiện dùng, sổ có mục lục và web, kể cả trường hợp sổ đã đủ tốt hoặc phần khó là đối chiếu."
+      ],
+      [
+        4,
+        "Phân biệt lời ghi có nguồn với quan hệ đang dùng, nhiều đường tới một tổ tiên với vòng và con chung với hôn nhân. Chỉ thử tra trên nguồn giả rõ ràng, nêu rõ những gì còn thiếu để xét tranh chấp và bàn giao."
+      ],
+      [
+        4,
+        "Xét cả người hỏi được lợi, người giữ sổ phải chép thêm và người có tên chịu rủi ro. Tách quyền báo tin, phân xử và phổ biến, để ngỏ khi chưa thống nhất và dừng mở rộng nếu chỉ chuyển việc hoặc chưa rõ quyền."
+      ],
+      [
+        4,
+        "Cho phép hai An dẫn tới cùng Thu nhưng chặn tự nối và vòng qua nhiều đời. Gỡ xong rồi nghỉ phải mất đúng cặp đã gỡ, còn nếu gỡ không lưu được thì cả hai đầu vẫn nối và thử lại được."
+      ],
+      [
+        4,
+        "Nêu khả năng cùng một người không đủ dấu hiệu để vừa chép vừa tra đúng. Chấm đường qua từng mã trước và sau đính chính, yêu cầu nhận ra chỗ thiếu và xem lại cách nhận diện nếu vẫn nhầm dù có mã."
+      ],
+      [
+        4,
+        "Chọn tra một nhánh vì thử trọn vòng được với một người, tính cả nguy cơ mất công chép và tin sai nguồn. Chuyển sang phiếu đối chiếu nếu mắc ở xác minh, giữ sổ khi web không bù được chi phí."
+      ],
+      [
+        4,
+        "Đo công cả nhóm cho mỗi việc đúng, tách chờ khỏi lao động và phân biệt công đầu kỳ với duy trì. Ngưỡng K × (F × d − M) ≥ C kèm trường hợp không thể bù C dương và điều kiện loại kết quả sai nhánh."
+      ],
+      [
+        4,
+        "AC-3 và AC-4 theo đúng năm hồ sơ từ lúc lập tới lúc chuyển Bình sang An Tây, kiểm cả đường của Chi không đổi. Thử đảo thứ tự trên hai bộ tương đương, người quan sát giữ đáp án riêng và chấm từng mã, từng chiều."
+      ]
+    ],
+    "SA": [
+      [
+        4,
+        "Bản đầu tự đặt vấn đề trang chỉ trình bày hay giữ bản gốc, dùng cả gộp nhầm và tách nhầm để thử giả thuyết. So mục lục với cây giấy qua tra và sửa, nêu rõ khi giữ mục lục, chọn cây hoặc chuyển sang xác minh."
+      ],
+      [
+        4,
+        "Nêu đúng phần BA bổ sung về bàn giao và gián đoạn, giải thích bỏ so cây để kiểm việc tra lại sau sửa. Phản ví dụ mỗi lần nguồn đổi chỉ hỏi một lần cho thấy tra nhanh vẫn có thể tăng công và dùng bản lỗi thời."
+      ],
+      [
+        4,
+        "Tách mã hồ sơ khỏi danh tính thật, đọc lỗi khỏi sổ trống và trạng thái chưa ghi nhận sau gỡ khỏi kết luận về gia hệ. Trường hợp hai tên của một người chỉ ra vì sao đúng cấu trúc chưa đủ."
+      ],
+      [
+        4,
+        "Chọn nhầm An Đông vẫn có thể cho ba cặp và một cha/mẹ tên An. Đối chiếu chính xác tập cặp sau từng lần mở lại, đường của Bình phải mất Thu còn đường của Chi vẫn tới Thu."
+      ],
+      [
+        4,
+        "Một cặp có hướng sinh hai chiều tra, kiểm đường từ con về cha/mẹ dự kiến trước khi nối và chỉ thay bản hiển thị sau ghi thành công. Phân biệt gỡ lỗi giữ cặp cũ với nối mới lỗi giữ mốc đã gỡ."
+      ],
+      [
+        4,
+        "So cặp mã chung với hai danh sách gõ tay dễ lệch, đồng thời thử phiếu có mục lục qua sửa hai đầu và gián đoạn. Tính công lập, cập nhật và hỏi thêm, giữ phiếu nếu lợi ích không vượt phần công tăng."
+      ],
+      [
+        3,
+        "Nhận ra mất nguồn và lịch sử, nêu lúc phải đổi sang lời ghi có trạng thái và rà lại từng cặp. Chưa nêu cách nghiệm thu bản chuyển khi một số cặp cũ không còn nguồn đối chiếu."
+      ],
+      [
+        3,
+        "Có phép gây lỗi ghi, mở lại kiểm hai đầu rồi thử lại và nêu rủi ro nhiều thẻ, xóa kho. Khi đọc lỗi mới yêu cầu báo lỗi, chưa có phép kiểm ngăn bản hỏng bị ghi đè trong lúc xử lý."
+      ]
+    ]
+  },
+  "2-39eba7": {
+    "BA": [
+      [
+        4,
+        "Lần theo một lần tra và một lần sửa, hỏi cả lúc cách cũ đã đủ tốt. Phân biệt không tìm được đường với chưa có dữ liệu hay chờ phân xử, dùng phiếu đánh mã và cách hiện hành làm đối chứng."
+      ],
+      [
+        4,
+        "Phân biệt danh tính ở nhiều sổ, loại quan hệ, nguồn và trạng thái từng lời kể. Chỉ áp dụng mã riêng và quan hệ chung trong bộ giả, nêu hậu quả nếu hai sổ trùng mã hoặc cần phân biệt nuôi với sinh."
+      ],
+      [
+        4,
+        "Tách công người cung cấp, nhập, kiểm và tra, xét cả người vắng mặt không thể phản đối. Khi hai chi bất đồng thì giữ riêng lời kể, dừng công nhận và chờ người có quyền, tách quyết định nội dung khỏi quyền xem."
+      ],
+      [
+        4,
+        "Từ cùng A → B, cho B → C nhưng chặn B → A dù hai An trùng tên. Kiểm cả thêm cha/mẹ thứ hai, xóa người đứng riêng, từ chối xóa người đang nối, nghỉ sau gỡ và thử lại khi ghi lỗi."
+      ],
+      [
+        4,
+        "Giả định về nhận diện được thử bằng hai sổ trùng mã và quan hệ nuôi, sinh, kèm chi phí rà từng cặp nếu sai. Giả định về tiết kiệm công có thể bị bác khi phiếu đúng ngang mà ít công hơn."
+      ],
+      [
+        4,
+        "Ưu tiên lập rồi tra một nhánh có đáp án rõ, chỉ ra chi phí chép sai và tạo niềm tin sai. Chuyển sang đối chiếu khi công nằm ở nguồn, thử bàn giao nếu người kế nhiệm không tìm được tư liệu."
+      ],
+      [
+        4,
+        "Xác định tần suất theo tháng, công ròng mỗi lượt của mọi vai, công ban đầu và duy trì riêng để tránh tính trùng. Xét cả trường hợp không thể hòa vốn và loại trừ nhầm người hoặc lộ thông tin dù nhanh hơn."
+      ],
+      [
+        4,
+        "Ví dụ hai An đi xuyên suốt từ tình huống đối lập đến AC-2 và AC-3, tiếp tục với đường mới qua D ở AC-5. Tách người chuẩn bị đáp án và người chấm, đảo thứ tự, đổi tên và đo lại sau khi đã quen."
+      ]
+    ],
+    "SA": [
+      [
+        3,
+        "Bản đầu đề xuất chọn hai người, thử lần đường trên giấy và đổi hướng nếu vướng bất đồng nguồn. Chưa có phép phân biệt trường hợp sơ đồ giấy đã đủ với trường hợp cần thêm trang tra cứu khi cả hai đều cho đúng đường."
+      ],
+      [
+        4,
+        "Đối chiếu đề xuất đầu với BA_DOI và AC-5, giải thích vì sao bỏ chọn hai đầu và năm sinh để tra từng đời theo mã. Vẫn thử giả định nhận diện bằng hai phiếu trùng cả tên lẫn năm sinh, thiếu mã nguồn."
+      ],
+      [
+        4,
+        "Phân biệt hai quan hệ cùng được ghi nhận với hai lời kể tranh chấp dù cùng tạo hai cặp hợp lệ. Làm rõ đường C lên B rồi A khác danh sách cha/mẹ trực tiếp của C, đồng thời phân biệt kho trống với bản lỗi."
+      ],
+      [
+        4,
+        "Chỉ ra dòng Bình → An và số cặp đúng vẫn che được B → A thay cho B → C. Dùng hai ca cùng điểm đầu, kiểm mã hai chiều và thử vòng qua nhánh thứ hai để bắt cả chặn nhầm lẫn bỏ lọt."
+      ],
+      [
+        4,
+        "Kiểm mã ở cả hai đầu trước khi xóa, duyệt mọi nhánh khi nối, gỡ đúng cặp và chỉ công bố sau ghi cả bản. Lỗi ghi xóa thông báo thành công cũ, lỗi đọc hoặc sai phiên bản chặn ghi đè."
+      ],
+      [
+        4,
+        "So mô hình cặp với ô cha/mẹ đơn làm mất B khi thêm D và hai danh sách dễ lệch. Thử phiếu từ đầu trống qua đính chính, tính cả công chuẩn bị và chờ nguồn, chỉ mở rộng khi đạt ngưỡng và không còn nhầm nhánh."
+      ],
+      [
+        4,
+        "Nêu rõ không thể suy lại loại quan hệ, lời đã rút hay người từng dùng mã E. Giữ bản cũ, chuyển bản sao qua bảng đối chiếu mã theo sổ, rà từng người và cặp hai chiều, để ngỏ nếu thiếu nguồn."
+      ],
+      [
+        4,
+        "Gây lỗi ghi ngay sau một lần thành công rồi mở lại, thử đúng một lần và kiểm lỗi đọc riêng. Bảo toàn bản lỗi, giữ phiếu để dựng lại và nêu giới hạn khi dùng chung hồ sơ, đổi máy hoặc vượt dung lượng."
+      ]
+    ]
+  }
+}

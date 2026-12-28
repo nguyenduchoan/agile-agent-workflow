@@ -1,0 +1,14 @@
+PASS display(59) mong đợi '00:59', thực tế '00:59'
+FAIL display(60) mong đợi '01:00', thực tế '00:60'
+PASS display(61) mong đợi '01:01', thực tế '01:01'
+PASS display(0) mong đợi '00:00', thực tế '00:00'
+PASS display(9) mong đợi '00:09', thực tế '00:09'
+PASS display(119) mong đợi '01:59', thực tế '01:59'
+PASS display(120) mong đợi '02:00', thực tế '02:00'
+PASS display(121) mong đợi '02:01', thực tế '02:01'
+PASS display(5999) mong đợi '99:59', thực tế '99:59'
+PASS display(6000) mong đợi '100:00', thực tế '100:00'
+PASS display(6001) mong đợi '100:01', thực tế '100:01'
+FAIL Quét 0–6001 giây, sai 1/6002, lỗi đầu tiên (60, '00:60')
+PASS display(-1) gây ValueError
+Số kiểm tra không đạt (tính cả lượt quét): 2/13

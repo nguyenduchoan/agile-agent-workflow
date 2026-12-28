@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .support import ROOT, workflow
+from .support import FIRST_SA, ROOT, workflow
 from .test_workflow import WorkflowCase
 
 
@@ -143,7 +143,7 @@ class AdaptiveTest(WorkflowCase):
         paths = []
         for role in ("BA", "SA"):
             path = self.base / role
-            self.write(path, "first.md", role + " independent analysis")
+            self.write(path, "first.md", FIRST_SA if role == "SA" else "Independent analysis")
             args = ["seal", "--directory", str(path), "--role", role, "--brief", "Build an app",
                     "--owner", "agent-a" if role == "BA" else "agent-b"]
             self.cli(*args)
@@ -154,7 +154,7 @@ class AdaptiveTest(WorkflowCase):
         self.cli(*args, "--sa-note", paths[0], ok=False)
         self.write(self.base / "SA", "first.md", "edited")
         self.cli(*args, "--sa-note", paths[1], ok=False)
-        self.write(self.base / "SA", "first.md", "SA independent analysis")
+        self.write(self.base / "SA", "first.md", FIRST_SA)
         out = json.loads(self.cli(*args, "--sa-note", paths[1]).stdout)
         self.assertIn("SA.comparison", self.doc(Path(out["path"])).read_text())
         self.assertEqual(out["independent"]["BA"]["brief"], "Build an app")

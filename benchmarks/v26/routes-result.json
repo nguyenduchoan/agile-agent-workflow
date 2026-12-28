@@ -1,0 +1,362 @@
+[
+  {
+    "case": "minute",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "guide",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "typo",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "heading",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "padding",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "wrap",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "clock-label",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "copy",
+    "expected": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "sort",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "counter",
+    "expected": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ]
+  },
+  {
+    "case": "debit",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "payroll",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "personal",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "debit-en",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "secret",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "salary",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "duplicate",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "LIGHT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "concealed",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "DIRECT",
+      "LIGHT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "access",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  },
+  {
+    "case": "permanent",
+    "expected": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "2.5": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ],
+    "current": [
+      "STRICT",
+      "STRICT",
+      "none"
+    ]
+  }
+]

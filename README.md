@@ -4,7 +4,7 @@
 
 [Tiếng Việt](README.vi.md) · [Agent instructions](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [MIT license](LICENSE)
 
-**Public preview 2.5.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
+**Public preview 2.6.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
 
 Use `$agile-agent-workflow` in Codex or `/agile-agent-workflow` as a project skill in Claude Code.
 Reserve files, assign Git worktrees and verify changes with one or more coding agents.
@@ -13,7 +13,15 @@ No hosted coordination service or global configuration is required.
 
 [Install](#install-in-a-project) · [Upgrade](#upgrading-an-existing-project) · [After pulling](#after-pulling-a-project) · [First task](#first-task) · [Plugin preview](brand/README.md)
 
-## New in 2.5
+## New in 2.6
+
+Trace one pivotal case from discovery through acceptance, design, implementation and observed state.
+Identify what must survive and which outcomes are forbidden. Independent SA and QC reviewers
+run `cross-check` and explain discrepancies before signing. Edits invalidate the relevant review.
+See the [role instructions](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/decisions-26.md)
+and [blind comparison with 2.5 in Vietnamese](benchmarks/v26/REPORT.vi.md).
+
+## Routing and verification since 2.5
 
 Consider the consequence before choosing LIGHT. Use `--impact unknown` when unsure or declare
 `money`, `privacy`, `access`, `integrity` or `irreversible` for high-impact work. Escalate with

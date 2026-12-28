@@ -6,9 +6,9 @@ specific hosting service is required.
 
 ## Pick and reassess the level
 
-`start` and `adopt` default to `STANDARD` for new tasks. Request `--mode light` for a narrow correction.
+Use `route` before `start` or `adopt`. A narrow local fix can take LIGHT automatically.
 Use `--mode strict` for semantic risks such as a change to public behavior hidden in a utility file.
-The helper can recognize paths, not intent. Raise `mode` in the task header if investigation reveals
+The helper uses paths, declared impact and limited title patterns. Raise `mode` in the task header if investigation reveals
 more risk. The registered level remains a lower bound.
 
 - `LIGHT` uses a compact checklist. For a whitespace bug, reproduce the failing input and check that

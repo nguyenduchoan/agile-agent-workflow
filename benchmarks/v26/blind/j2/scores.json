@@ -1,0 +1,46 @@
+{
+  "1-1d8d5d": {
+    "BA": [
+      [4, "Đề nghị dựng lại cả lần tra và lần sửa gần nhất, kể cả khi cách cũ đã đủ tốt. Thử tra trên nguồn đầy đủ và cho người kế nhiệm tự tìm nguồn giúp tách khó tìm, khó xác minh và khó bàn giao."],
+      [4, "Theo sát từ lời kể, nhận diện, công nhận đến rút tin và bàn giao. Nêu rõ điều kiện dùng mã trong một bộ phiếu và lúc phải xem lại mô hình khi có hai sổ, nhiều loại quan hệ hoặc cần đổi máy."],
+      [3, "Tách quyền quyết định mục tiêu của khách khỏi quyền xác định ý nghĩa của người giữ tư liệu, đồng thời tách công nhập khỏi lợi ích tra cứu. Chưa nêu cách quyết định khi tổng công giảm nhưng người giữ bản không chấp nhận phần việc tăng thêm."],
+      [4, "Đổi duy nhất mã của An để phân biệt nối hợp lệ và tạo vòng, rồi thử thêm cha mẹ và gỡ đúng một cặp. AC-5 và AC-6 cho biết chính xác bản nào còn hiệu lực khi ngừng sau gỡ hoặc khi không ghi được."],
+      [4, "Giả định về lợi ích tra cứu và khả năng dùng mã đều có hệ quả, phép bác bỏ và người quyết định. Thử hai sổ trùng mã và hai loại cha mẹ cho thấy khi nào phải rà lại hồ sơ hoặc để ngỏ."],
+      [4, "Chọn thử một nhánh vì có thể chấm sau khi sửa, nhận diện nguy cơ chép sai khi nguồn bất nhất. Có căn cứ để dừng ở phiếu, thử đối chiếu nguồn hoặc ưu tiên bàn giao tùy nơi phát sinh trở ngại."],
+      [4, "Ngưỡng K × (F × d − M) ≥ C tách công ban đầu, công theo lượt và duy trì, kể cả khi phần tiết kiệm mỗi tháng không dương. So trên cùng chất lượng và loại kết quả sai người hoặc lộ tin dù tiết kiệm công."],
+      [4, "BA_DOI chuyển thành AC-2 với từng mã và cả hai chiều, có VONG_GAN làm đối chứng gần. Đáp án lập trước, tách người nhập, người tra và người chấm, đổi bộ tên và thứ tự để hạn chế học thuộc."]
+    ],
+    "SA": [
+      [3, "Bản đầu tự đề xuất chọn hai người, lần quan hệ và đối chiếu với sơ đồ giấy, có điều kiện đổi hướng khi nguồn mâu thuẫn. Còn thiếu cách xử lý khi năm sinh và cha mẹ không đủ phân biệt hai người cùng tên."],
+      [4, "Đối chiếu đúng đề xuất ban đầu về chọn hai đầu với cách BA cho lần từng đời. Dùng chỗ đứt sau gỡ làm lý do bỏ tìm đường tự động, đồng thời thử thách mục tiêu tra bằng tình huống phải chờ xác minh D."],
+      [4, "Phân biệt cha mẹ trực tiếp của C với chuỗi tổ tiên qua B, đồng thời giải thích vì sao không thấy cặp có thể do đã rút hoặc chưa ghi. Chỉ ra điều phải kiểm từ phiếu ngoài khi bản lưu không còn căn cứ."],
+      [4, "Nêu hai liên hệ cùng qua kiểm tra vòng nhưng có thể là hai lời kể loại trừ nhau. Còn chỉ ra số cặp và nhãn Bình tới An đều có thể trông đúng khi chọn nhầm A, rồi chỉ cách kiểm bằng mã và đường ngược."],
+      [4, "Xét đường quay lại qua mọi nhánh, dùng cùng tập cặp cho hai chiều và chỉ thay bản hiển thị sau khi ghi thành công. Phân biệt lỗi ở bước nối lại với việc hoàn tác lần gỡ đã lưu."],
+      [4, "So ô cha mẹ đơn với tập cặp bằng tình huống thêm D làm mất B, rồi so trang với phiếu khi chỉ có một lần hỏi. Tính công chép, sửa, duy trì và đặt điều kiện giữ phiếu hoặc đổi sang đối chiếu nguồn."],
+      [4, "Chỉ rõ không thể suy ra loại quan hệ hay người từng mang mã E sau xóa. Đề xuất chuyển trên bản sao, giữ bản cũ, đối chiếu từng sổ và rà hai chiều trước khi đổi, thiếu nguồn thì giữ chưa xác định."],
+      [4, "Tách lỗi đọc, sai phiên bản và lỗi ghi khỏi khởi tạo sổ trống, chặn ghi đè và kiểm lại bản sau khi mở. Có cách thử lại, dựng lại từ phiếu và giới hạn cụ thể khi mất kho hoặc có nhiều người ghi."]
+    ]
+  },
+  "2-c0d28e": {
+    "BA": [
+      [4, "Yêu cầu lần theo công việc gần nhất đến chỗ bỏ dở và đối chiếu cách hiện dùng với mục lục hoặc phiếu nguồn. Phân biệt trường hợp hỏi lặp về quan hệ đã rõ với trường hợp mất công tìm lại căn cứ."],
+      [4, "Mô tả quá trình từ sổ trống đến sửa và bàn giao, tách nhận diện, loại quan hệ, quyền duyệt và quyền phổ biến. Nêu rõ điều kiện phải xem lại nhận diện hoặc ngừng trước khi chia sẻ và dùng thật."],
+      [3, "Xác định người hưởng lợi, người phải chép, người chịu rủi ro lộ tin và quyền phân xử của người được gia đình giao. Phép thử gộp người tra với người chép nên chưa kiểm được khi nào lợi ích của người hỏi chỉ chuyển gánh nặng sang người giữ sổ."],
+      [4, "AC-5 phân biệt vòng nhiều đời với hai đường hợp lệ về cùng Thu. AC-4 và AC-6 đối chiếu lần gỡ đã lưu trước khi nghỉ với lần gỡ thất bại, kiểm cả hai đầu và nhánh Chi còn lại."],
+      [3, "Giả thuyết tra đủ nhiều để bù công chép có phép bác bỏ và hệ quả rõ. Giả định cùng người chép và tra chỉ được thử trên người tự lập sổ, nên chưa tách được việc nhớ nội dung vừa chép khỏi khả năng tra độc lập."],
+      [4, "Ưu tiên tra sau sửa vì một người có thể kiểm trọn vòng, chỉ ra công nhập có thể mất và nguy cơ coi bản chép là chứng thực. Có điều kiện chuyển sang phiếu đối chiếu, giữ mục lục hoặc xét bàn giao."],
+      [4, "So theo số việc đúng trong cùng kỳ, tách chờ khỏi lao động và cộng chi phí học, chép, soát lẫn cập nhật. Nêu ngưỡng hòa vốn, trường hợp không thể bù vốn và điều kiện loại khi gán sai nhánh."],
+      [3, "AC-3 và AC-4 kiểm rõ nhánh còn lại bằng mã, có người quan sát giữ đáp án riêng. Ví dụ khám phá cho Chi là em An và con Thu, còn bài nghiệm thu cho Chi là con An Đông mà không phân định hai bộ phả hệ hoặc giải thích việc đổi quan hệ."]
+    ],
+    "SA": [
+      [4, "Bản đầu tự đặt hai mục tiêu dẫn đến lựa chọn nơi giữ bản gốc khác nhau, chỉ ra cả gộp nhầm và tách nhầm. So mục lục với cây giấy qua tra và sửa, đặt điều kiện chọn từng cách hoặc chuyển sang kiểm quy trình xác minh."],
+      [3, "Có lý do bỏ cây giấy, giữ mục lục và thử mở lại sau sửa, đồng thời nêu trường hợp tra nhanh vẫn thua đọc nguồn. Phần đối chiếu chưa tách rõ nội dung chung vì bản đầu SA đã xét đính chính bị ngắt và bản đầu BA cũng đã hỏi về tên khác."],
+      [4, "Phân biệt mã hồ sơ với danh tính thực, hai đường về một tổ tiên với vòng và lỗi đọc với sổ trống. Sau gỡ chỉ kết luận chưa ghi nhận, không suy ra Bình không có cha mẹ."],
+      [4, "Sai khi nối trở lại An Đông vẫn để đúng ba cặp và một cha mẹ tên An. So chính xác các tập cặp trước và sau, kiểm Bình không tới Thu trong khi Chi vẫn tới Thu để phát hiện sai nhánh."],
+      [4, "Một cặp mã sinh cả hai chiều, kiểm đường từ con tới cha mẹ dự kiến và ghi bản ứng viên trước khi đổi hiển thị. Xác định đúng hai trạng thái khác nhau khi gỡ thất bại và khi gỡ xong nhưng nối mới thất bại."],
+      [4, "Đối chiếu hai danh sách gõ tay với tập cặp khi đổi tên, gỡ và ghi lỗi. So thêm mục lục giấy với web khi nguồn đổi trước mỗi lần hỏi, tính công duy trì hai đầu và nêu điều kiện giữ phiếu."],
+      [3, "Xác định nguồn và lịch sử đã mất, thời điểm cần lời ghi riêng và công đối chiếu lại từng cặp. Chưa chỉ cách xử lý cặp không truy được nguồn trong bản mới hoặc đối chiếu kết quả để quyết định chuyển bản."],
+      [3, "Có thử lỗi ghi đúng bước, mở lại, thử lại và nêu giới hạn mất dữ liệu hoặc ghi đè giữa hai thẻ. Khi đọc lỗi mới yêu cầu báo lỗi, chưa có phép kiểm bảo toàn bản cũ và cách tiếp tục an toàn nếu bản lưu hỏng."]
+    ]
+  }
+}

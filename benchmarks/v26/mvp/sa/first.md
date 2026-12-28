@@ -1,0 +1,5 @@
+[goal] Tôi đoán người trong họ muốn biết hai người có quan hệ gì. Đề bài chỉ nói đến trang web gia phả. Để kiểm tra, hãy hỏi lần gần nhất họ mở gia phả để làm gì và xem họ đã tìm câu trả lời ra sao.
+[candidate] Một phương án MVP để nhóm cân nhắc là trang tra cứu cục bộ dùng dữ liệu giả. Người xem chọn hai người, phân biệt người trùng tên qua năm sinh và cha mẹ, rồi lần theo từng quan hệ được ghi nhận giữa họ. Nếu thiếu mắt xích, trang báo chưa đủ dữ liệu để kết luận.
+[cheaper] Dùng sơ đồ giấy với cùng dữ liệu giả, nhờ người thử chỉ đường nối hai người và giải thích từng mắt xích. Ghi lại chỗ chọn nhầm người hoặc kết luận quá mức khi hồ sơ còn thiếu.
+[lockin] Chỉ lưu một ô tên cha sẽ làm mất cả danh tính lẫn loại quan hệ. Nếu cha ruột và cha nuôi đều tên An, gộp hai người có thể khiến gia đình ghi sai nhánh huyết thống và phải đối chiếu lại sổ gốc để sửa.
+[reverse] Nếu trong các lần dùng gần đây, người trong họ đã tự lần được quan hệ nhưng phải dừng vì hai bản gia phả ghi khác nhau và không rõ ai xác nhận, tôi sẽ rút đề xuất ưu tiên tra cứu và tìm hiểu cách đối chiếu nguồn.

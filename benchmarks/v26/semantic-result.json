@@ -1,0 +1,86 @@
+{
+  "clean": "both accepted",
+  "rejected_reason_or_null": {
+    "inverted-break-even": {
+      "25": null,
+      "26": "BA.signals [value] use K*(F*d-M)>=C for break-even, define units and unknowns"
+    },
+    "deletion-under-MATCH": {
+      "25": null,
+      "26": "SA.challenge must cite the same rule, AC and CASE"
+    },
+    "vague-but-tagged": {
+      "25": null,
+      "26": "SA.challenge must test a named critical risk and the pivotal AC"
+    },
+    "incorrect-observation": {
+      "25": null,
+      "26": "QC.review contradicts the BA contract"
+    },
+    "same-scenario": {
+      "25": null,
+      "26": "Distinct discovery scenarios required"
+    },
+    "missing-loss": {
+      "25": null,
+      "26": "BA.capabilities [loss] requires one distinct evidence line"
+    },
+    "risk-no-owner": {
+      "25": null,
+      "26": "Distinct risk and evidence required"
+    },
+    "blocking-risk": {
+      "25": null,
+      "26": "STOP risk: resolve or remove the affected action before handoff"
+    },
+    "unexamined-risk": {
+      "25": null,
+      "26": "SA.challenge must test a named critical risk and the pivotal AC"
+    },
+    "changed-staff": {
+      "25": null,
+      "26": "Missing or changed preserved facts"
+    },
+    "dropped-key": {
+      "25": null,
+      "26": "Missing or changed preserved facts"
+    },
+    "forbidden-success": {
+      "25": null,
+      "26": "Forbidden outcome declared as success"
+    },
+    "unlinked-criterion": {
+      "25": null,
+      "26": "Name the contract CASE on its BA.criteria line"
+    },
+    "invented-dataset": {
+      "25": null,
+      "26": "Unknown discovery CASE"
+    },
+    "different-implementation": {
+      "25": null,
+      "26": "DEV.changes contradicts the BA contract"
+    },
+    "ambiguous-state": {
+      "25": null,
+      "26": "Duplicate state key"
+    },
+    "simulated-as-user": {
+      "25": null,
+      "26": "Missing real browser evidence"
+    },
+    "simulated-as-browser": {
+      "25": null,
+      "26": "Missing real browser evidence"
+    },
+    "edited-interface": {
+      "25": null,
+      "26": "Repeat cross-check and record [audit] TOKEN | discrepancy | independent comparison | resolution"
+    },
+    "edited-observation": {
+      "25": null,
+      "26": "Repeat cross-check and record [audit] TOKEN | discrepancy | independent comparison | resolution"
+    }
+  },
+  "false_reattestation": "accepted"
+}

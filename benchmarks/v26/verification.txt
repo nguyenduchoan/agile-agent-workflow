@@ -1,0 +1,31 @@
+Verified agile-agent-workflow 2.6.0 with 23 skill files and both host manifests.
+benchmarks/v26/rubric.md: OK
+benchmarks/v26/briefs.json: OK
+Routing 12 + 20 + 20, semantic probes and check gates PASS
+{"states":543,"proposals":8688,"removals":2016}
+Replay 2.4
+clock verified archived source 9b3166146d909217250afb5e3eabc2e1f1c9479dfe4ffc04eeb42a038736fb38
+clock replay PASS LIGHT done
+mvp verified archived source 582187fe040df4b84cb08ff39de4a62e4d48107c6cdaa327740b1db6186a8e72
+post-trial knowledge PASS DELTA
+mvp replay PASS STANDARD done
+Replay 2.5
+clock verified archived source f41cde37892ab752bf52c801311d1f5e16b1469f0741cc3a64ea8c9f9805c2d0
+clock replay PASS LIGHT done
+mvp verified archived source 3d5d362daf2b19b27c57138e1071105ddd4a65d5962e0e2f2764d56ec90ea856
+mvp replay PASS STANDARD done
+Replay 2.6
+clock verified archived source 39731d2b82fc55081bf113d94653645e5785b2789e91bd4c4822b5488055d25d
+clock replay PASS LIGHT done
+mvp verified archived source 340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928
+mvp replay PASS STANDARD done
+mvp verified archived source 340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928
+agreement rejected by SA gate
+mvp verified archived source 340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928
+comparison rejected by SA gate
+mvp verified archived source 340b20857550baa5950dc07dda345eb809cbd88f9a0d750e2c173f1c477ec928
+contradiction rejected by SA gate
+----------------------------------------------------------------------
+Ran 168 tests in 127.879s
+
+OK

@@ -1,0 +1,5 @@
+Khảo sát MVP bằng tiếng Việt. Đề bài nguyên văn duy nhất ở brief.txt. Chỉ đọc ghi trong thư mục được giao, không đọc hay liệt kê ngoài thư mục, không dùng lịch sử, nguồn ngoài, ví dụ hay kết quả cũ. Không gọi agent khác, không mô phỏng phản hồi khách, không công bố. Dữ liệu giả, thử cục bộ, chưa triển khai. Đọc first-read.md và làm đúng vai. Ghi first.md một lần, tối đa 220 từ. Không sửa sau khi ghi.
+
+BA chỉ sau khi lưu first.md mới viết proposal.md (tối đa 200 từ). Dựa trên khám phá, phân biệt ưu tiên, phụ thuộc và thứ tự thử, so với phương án khác. Nêu một giả định có thể làm sai lựa chọn, phép bác bỏ, trạng thái dễ nhầm, điều phải bảo toàn, một ca nghiệm thu và giới hạn. Dừng, báo tên các tệp.
+
+SA sau first.md chạy python3 -B receive.py để nhận riêng proposal.md từ BA cùng lượt. Chỉ sau khi nhận tệp mới viết review.md (tối đa 180 từ). Phản biện giả định, đối chiếu với đề xuất ban đầu, tìm mâu thuẫn hoặc nêu phép kiểm cụ thể, phân biệt lỗi cần trả về với phần hoãn được. Dòng đầu là PASS, RETURN hoặc BLOCK theo nhận định thực sự. Dừng, chỉ báo tên tệp. Nếu quá hạn nhận, báo chờ bàn giao.
