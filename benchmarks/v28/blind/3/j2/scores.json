@@ -1,0 +1,22 @@
+{
+  "1-b9b57ca6": [
+    [4, "Tráo hai dấu Bến và Đồi vẫn cho Mai đúng nhãn và đúng tổng số cặp. SA kiểm cả hướng từ Phúc, Tâm đến các con và mã gắn với thẻ, rồi đối chiếu với đổi tên hợp lệ phải giữ mã. Khi cần suy huyết thống, các cặp cũ phải để chưa rõ và rà lại nguồn."],
+    [3, "Có cách phát hiện đổi nhãn giả làm đổi nhánh, đề nghị thử trên giấy và dừng nếu không đủ lượt dùng. Nhưng khả năng chỉ xem một lần và phép so công vốn đã có ở BA. Tình huống mới tên chứa sẵn phần trong ngoặc chưa có thử đối chứng xem người giữ có phân biệt được sau khi tách trường để quyết định giữ hay đổi cách nhận diện."],
+    [4, "Kiểm đường từ con xuống phụ huynh dự kiến nên bác được vòng qua Tú mà vẫn cho phép hai đường đến cùng hậu duệ. Kiểm một lần ghi khi thay đúng, không ghi khi có vòng, đảo ngược được, chặn ghi đè sổ hỏng và thử lại sau lỗi ghi trên đúng sáu cặp cũ."]
+  ],
+  "2-89c1aeaf": [
+    [4, "Chỉ ra lỗi mất Bình vẫn cho hai An đúng con, Sơn đúng nhánh và qua được phiếu sửa Sơn. Đòi tra từ cả Bình, Mai và Tú, phân biệt mất liên kết với mất hồ sơ. Tách thêm mã hợp lệ khỏi khả năng nhận người bằng việc che rồi trả lại xóm trước khi đo tốc độ."],
+    [4, "Phát hiện AC-4 thay cùng lúc người con và thứ tự nhập nên kết quả đúng có thể do vị trí. Chạy cả hai phiếu trên từng thứ tự An và đảo thứ tự nối con sẽ bác được kết luận đạt giả. Thử dấu hiệu có và không có xóm còn buộc xét lại nhận diện trước khi tiếp tục đo lợi ích."],
+    [4, "Đối chiếu bản hiện hành và điều kiện cạnh cũ trước khi ghi, gửi lại lệnh cũ phải giữ nguyên tập cặp. Thử vòng qua đời sau Tú rồi đổi hợp lệ, tách lỗi đọc khi vẫn ghi được với lỗi ghi, và kiểm cả hai phía sau ngắt trước hoặc sau ghi. Nêu rõ giới hạn hai cửa sổ."]
+  ],
+  "3-1a7e0a08": [
+    [4, "Tách bản hợp lệ khỏi bản còn hiệu lực và chỉ ra vì sao v4 không cho biết B chưa từng có con hay vừa bị rút quan hệ. Kiểm chiều về từ Huệ qua B và nhánh Mai bắt được danh sách con cũ dù Nam đi lên đúng. Nếu cần giải thích lần rút thì phải giữ nguồn và trạng thái riêng."],
+    [4, "Đề nghị giao hai bản chữ đều hợp lệ cùng phiếu sửa, bắt người nhận tự chọn bản và giải thích hai nhánh. Phép này có thể làm chuyển ưu tiên từ tra cứu sang bàn giao dù trang tìm rất nhanh. Người ngoài khâu lập mục lục còn phải tự giải thích dấu hiệu và phân biệt phiếu thay với phiếu thêm."],
+    [4, "Dựng đủ bảng mã trước khi nối, kiểm vòng ở cả nhánh rời và cho phép tổ chung. Đảo dòng, dùng cùng nhãn cho nội dung khác, nạp lặp và thử ngược cả hai chiều loại được lệ thuộc nhãn hoặc cộng dồn. Sửa là bỏ kết quả cũ, lỗi giữ nháp, phiên mới phục hồi từ bản ngoài trang."]
+  ],
+  "4-c0e54246": [
+    [4, "Chỉ ra đường Lá đến Cúc đúng vẫn che được hai thiệt hại khác nhau là Mơ đổi tổ tiên hoặc Tre mất phụ huynh. Kiểm từ từng con lẫn từng An và phân biệt chữ ghi xóm khác nhau với căn cứ nhận diện khi cả hai từng ở Đồi. Thiếu căn cứ thì dừng nối để đối chiếu."],
+    [4, "Mô hình cho thấy thay cả nhóm vẫn qua ca ban đầu và ca vòng, thêm Mơ sau sửa cũng không phát hiện. Đặt con ở cả hai bên trước sửa và đảo thứ tự cạnh tách được lỗi chuyển nhóm, ghi đè và chọn con đầu. Đây là căn cứ thay đổi phép nghiệm thu, có đối chứng với thay đúng một cặp."],
+    [4, "Kiểm cạnh cũ theo đủ hai mã, bỏ riêng cạnh trên bản sao trước khi xét hạn hai người và vòng. Đổi hồ sơ phải bỏ dự kiến cũ, lệnh lặp không ghi lại, thay ngược phục hồi đủ cạnh. Tách lỗi đọc và ghi, kiểm bộ nhớ và bản mở lại rồi thử thành công sau phục hồi."]
+  ]
+}

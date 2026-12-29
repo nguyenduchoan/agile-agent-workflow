@@ -113,6 +113,8 @@ lễ tân mất thời gian xử lý thay đổi. Chưa thu cọc, nhắn SMS ho
 
 ### BA.decisions
 
+[depends] A1 | Chỉ A1 chi phối xác nhận tức thì | Quầy nhập lại khi rớt mạng, khách đợi xác minh, chủ kiểm sổ mỗi ngày | Quầy ngừng nhận khi phát hiện trùng
+
 [risk] A1 VALUE | Quầy cập nhật ngay | Chỉ suy từ luồng giả lập | Hai khách cùng có hẹn | Đối chiếu một buổi với sổ | Chuyển sang chờ xác nhận | Chủ tiệm
 Theo kịch bản, chủ tiệm xác nhận một nguồn lịch và khách được chốt ngay. Giả định màn hình
 lễ tân đã có đăng nhập. SA phải kiểm tra khi vào dự án thật. Dùng dữ liệu giả khi demo.
@@ -120,11 +122,15 @@ Nếu lễ tân vẫn ghi sổ riêng, dừng xác nhận ngay và hỏi lại p
 
 ### BA.flow
 
+[resume] AC-3 | Khách chưa gửi yêu cầu | Đã giữ chỗ nhưng mất phản hồi | Ca sau tìm mã yêu cầu trong sổ | Nếu không rõ thì dừng và nhờ chủ tiệm đối chiếu
+
 Khách xem giờ trống → chọn 10:00 → nhập thông tin liên hệ → xác nhận. Chọn giờ chưa giữ chỗ.
 Khi lưu thành công, khách thấy mã hẹn và lễ tân thấy đúng một lịch. Ca slotA dùng để đối chiếu. Nếu giờ vừa kín, khách chọn
 giờ khác và xác nhận lại. Nếu mất phản hồi, khách kiểm tra lại cùng yêu cầu trước khi đặt mới.
 
 ### BA.rules
+
+[effects] {"change":["rows"],"preserve":["staff"],"failure":{"rows":0,"staff":1}}
 
 [contract] R1 AC-1 slotA {"before":{"rows":0,"staff":1},"after":{"rows":1,"staff":1},"keep":["staff"],"forbid":{"rows":2}}
 [rule] R1 ASSUMED AC-1 Khách chỉ nhận mã sau khi quầy có lịch hẹn tương ứng.
@@ -177,6 +183,9 @@ Giả định này của bài tập phải được kiểm tra. Hủy qua điệ
 
 ### SA.challenge
 
+[mutation] AC-1 | Thêm hai dòng dù chỉ báo một mã | So số dòng trước và sau xác nhận | Hai dòng loại phương án này
+[wrong-state] {"rows":2,"staff":1}
+
 [claim] Việc giữ chỗ ngay có đáng công cập nhật không?
 [counter] A1 Lễ tân vừa nhận hẹn điện thoại nhưng bảng giờ vẫn báo trống.
 [impact] Khách đi đến tiệm dù không còn thợ.
@@ -216,6 +225,8 @@ trước khi trả lỗi hết chỗ. Không tiết lộ khách đã đặt. L�
 Nếu dùng dự án có sẵn, cần đối chiếu đường ghi lịch và kiểm thử hiện tại trước khi chốt thiết kế.
 
 ### SA.checks
+
+[combine] AC-2 | Mỗi chỗ chỉ có một khách | Gửi lại giữ nguyên mã cũ | Khách khác thử đặt trước lần gửi lại | Người cũ giữ mã, người mới không thấy thông tin
 
 1. AC-1 kiểm tra giao dịch tạo lịch và truy vấn của lễ tân cùng trả một mã.
 2. AC-2 cho hai phiên ghi đồng thời, đếm đúng một dòng và kiểm tra thông báo không có dữ liệu cá nhân.

@@ -1,0 +1,28 @@
+Verified agile-agent-workflow 2.8.0 with 25 skill files and both host manifests.
+Ran 177 tests in 163.782s
+
+OK
+v27 retest
+c1 PASS
+c2 PASS
+c3 PASS
+g1 PASS
+g2 PASS
+g3 PASS
+v27 routes
+  "routes": {
+    "2.6": 29,
+    "current": 40
+  }
+}
+v28 calibration
+a missed [] unnecessary []
+b missed [] unnecessary []
+blind missed [] unnecessary []
+PASS 9 RETURN 9
+clock verified archived source 9c7d0443c104bb43e49740be3a0813618e40f1ed1562e07be341e414657ae7f9
+clock {'prepare_s': 45.0, 'close_s': 134.0, 'mode': 'LIGHT', 'handoffs': 0, 'discovery': 0, 'worksheet_words': 258, 'tokens': None}
+mvp verified archived source 371bd4d82677379dbbf3c6931436b8d3e37301d9bddb5518d67c7460f5cdbd14
+mvp {'prepare_s': 1311.0, 'close_s': 1331.0, 'mode': 'STANDARD', 'handoffs': 3, 'discovery': 1, 'worksheet_words': 7781, 'tokens': None, 'qc_returns': 0, 'sa_returns': 0, 'ac': 8}
+All scorecards and trial seals verified
+Replayed both clean baselines, 8 injected faults and the known choice label gap. Output matches mutations.json and probes.txt.

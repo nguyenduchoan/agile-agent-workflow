@@ -14,6 +14,7 @@ references/example.vi.md
 references/first-read.md
 references/independent.md
 references/integration.md
+references/interaction-28.md
 references/lifecycle.md
 references/multi-agent.md
 references/policy.md

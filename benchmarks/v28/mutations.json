@@ -1,0 +1,42 @@
+{
+  "SA": {
+    "Dev": "detected",
+    "QC": "detected",
+    "additional": "detected"
+  },
+  "QC": {
+    "Dev": "detected",
+    "QC": "detected",
+    "additional": "detected"
+  },
+  "destination": {
+    "Dev": "survived",
+    "QC": "survived",
+    "additional": "detected"
+  },
+  "remove": {
+    "Dev": "detected",
+    "QC": "detected",
+    "additional": "survived"
+  },
+  "cycle": {
+    "Dev": "detected",
+    "QC": "detected",
+    "additional": "survived"
+  },
+  "identity": {
+    "Dev": "detected",
+    "QC": "detected",
+    "additional": "detected"
+  },
+  "write": {
+    "Dev": "detected",
+    "QC": "detected",
+    "additional": "survived"
+  },
+  "stale": {
+    "Dev": "detected",
+    "QC": "survived",
+    "additional": "survived"
+  }
+}

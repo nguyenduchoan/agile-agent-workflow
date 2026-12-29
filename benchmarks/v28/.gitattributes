@@ -1,0 +1,2 @@
+# Keep the sealed unittest transcript byte-for-byte.
+clock/qc/baseline.txt whitespace=-blank-at-eol

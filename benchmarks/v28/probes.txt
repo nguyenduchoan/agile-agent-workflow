@@ -1,0 +1,3 @@
+Both sides occupied, unrelated links and round trip PASS
+Two different IDs, option labels: [ 'An · 1970 · Đông · 1980 · Tây', 'An · 1970 · Đông · 1980 · Tây' ]
+GAP identical labels

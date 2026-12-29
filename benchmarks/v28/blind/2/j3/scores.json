@@ -1,0 +1,58 @@
+{
+  "1-07a96b0b": [
+    [
+      4,
+      "Chỉ thay nội dung phiếu đã buộc chọn giữa đổi A sang B và giữ đủ A, B, D. Khi phiếu chỉ ghi Vinh thì dừng. Rút mối của N rồi xác minh lại vẫn giữ được B dù đổi tên và giữ nhánh M của A."
+    ],
+    [
+      4,
+      "Đặt việc tra đúng cạnh nguy cơ mất nguồn khi chuyển giao. Thử riêng tìm lại ghi chú và tra trên giấy có mục lục, đổi hướng nếu mất căn cứ hoặc người giữ sổ không kham nổi dù cả nhóm tiết kiệm phút."
+    ],
+    [
+      4,
+      "Tách trách nhiệm giữ bản chữ khỏi việc mở và tra. Đảo dòng, nạp lại hai lần và đối chiếu cả nhánh Mai bắt được lỗi nối theo vị trí hoặc cộng dồn. Khi bản thay sai phải ẩn nhánh cũ, giữ nháp rồi cho kiểm lại đúng v2."
+    ]
+  ],
+  "2-6b0d68e8": [
+    [
+      4,
+      "Một cặp Tú tới An Đồi làm cùng phiếu đổi của Mai từ hợp lệ thành vòng tổ tiên. Phải giữ nguyên cả bảy cặp rồi thử lại khi gỡ cặp gây vòng. Đổi tên, rút riêng một nối và xử lý hai nguồn bất đồng có hệ quả riêng."
+    ],
+    [
+      4,
+      "So cùng việc tra sau sửa trên thẻ, bản chỉ đọc và sổ tự sửa, đảo thứ tự và giấu đáp án. Dù tra nhanh hơn vẫn dừng nếu công duy trì vượt mức người ghi chấp nhận, chuyển cách làm khi chỉ người soạn cập nhật hoặc cần bàn giao lời kể."
+    ],
+    [
+      3,
+      "Có đối chiếu đủ sáu cặp, đổi ngược, chặn vòng và thử lại khi ghi lỗi. Tuy nhiên AC-5 chỉ thử trước lưu và khi ghi bị từ chối. Bản đã ghi nhưng mất phản hồi, rồi mở gặp lỗi đọc, chưa có phép nghiệm thu ngăn ghi đè sổ cũ dù bài đã nhận ra nguy cơ này."
+    ]
+  ],
+  "3-e92318c4": [
+    [
+      4,
+      "Phân biệt đổi ở Mai làm thay tổ tiên của Tú với đổi ở Sơn phải giữ đường cũ của Tú. Khi lời kể trái nhau thì để hở, khi gián đoạn thì đối chiếu cả hai đầu và ngừng sửa nếu thấy lẫn trạng thái, tránh làm lại mù quáng."
+    ],
+    [
+      3,
+      "Có cách bác bỏ nhu cầu sửa lặp lại và quyền dừng riêng cho người nhập. Tuy nhiên d tính chênh lệch mỗi lượt còn C và M chưa trừ công thiết lập, duy trì phương án giấy. Nếu cả hai đều phải cập nhật mục lục, ngưỡng này có thể loại nhầm phương án ít tốn công hơn."
+    ],
+    [
+      4,
+      "Bàn giao cùng trình duyệt cho người kiểm khi hộp sửa đã biến mất ở cả hai ca đóng trước và sau ghi. Đối chiếu phiếu với Mai, hai An, Sơn và đường từ Tú cho biết làm lại hay dừng. Thử lỗi đọc, lỗi ghi và đổi sang Bình đã có bắt được mất cạnh âm thầm."
+    ]
+  ],
+  "4-618daf9d": [
+    [
+      4,
+      "Giữ nguyên phiếu thay ở Lá, chỉ thêm Lá tới Cúc để biến phép đổi đúng thành vòng ba đời. Kiểm cả việc giữ năm cạnh khi từ chối và chọn lại Mai hợp lệ. Tách rút lời kể, đổi tên và phản đối tiết lộ dù liên hệ đúng."
+    ],
+    [
+      4,
+      "Kiểm dấu hiệu bằng cách che mã và trộn hai thẻ An, tránh nhầm biết mã với nhận đúng người. So chỉ mục và sổ quan hệ theo công từng vai, đổi sang phục hồi nếu cần chứng tích và dừng khi người nhập quá tải dù cả nhóm hòa vốn."
+    ],
+    [
+      3,
+      "Đối chiếu hai chiều, số người và nhánh qua Cúc sau thay, kèm ca vòng và lỗi lưu. Nhưng lúc thay, Đồi chỉ có một con. Cách chuyển mọi con của Đồi sang Bến vẫn qua được vì Mơ chỉ xuất hiện sau khi thay để thử đổi tên."
+    ]
+  ]
+}

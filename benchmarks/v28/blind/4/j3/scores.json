@@ -1,0 +1,42 @@
+{
+  "1-897ee189": [
+    [
+      4,
+      "QC chỉ ra xóa nhầm nối của Sơn vẫn đủ bốn cặp, giữ Bình và vẫn đi từ Tú tới An Tây. Đảo thứ tự nối, đếm Mai riêng ở hai xóm và tra ngược từ Sơn phân biệt được lỗi ấy với đổi đúng. Chặn ghi rồi thử lại buộc hai trạng thái phải khác nhau."
+    ],
+    [
+      4,
+      "Tự tạo hai bản sai mất Bình hoặc mất nối của Sơn, kiểm được cả hai đều trượt. Thử chéo phiếu với thứ tự nhập, thêm hai Mai và kiểm ngay sau lỗi lẫn trong tiến trình mới khi mất thông báo. Phân định rõ kho Node và DOM mô phỏng với phiên trình duyệt thật."
+    ]
+  ],
+  "2-ac4ccbe7": [
+    [
+      3,
+      "Giữ cố định nhãn và thứ tự dòng khi chuyển từ thêm sang thay để lộ danh sách con cũ. Tuy nhiên chỉ thử chiều loại N khỏi A. Cách tái dùng bản cùng nhãn rồi chỉ xóa cặp thừa vẫn đạt ca này, nhưng mở bản thay rồi bản thêm sẽ thiếu N ở A."
+    ],
+    [
+      4,
+      "So nút và đích bấm hai chiều bằng phiếu riêng, kiểm cả lần xóa Xuân và chuyển Cúc giữa p và P cùng nhãn nên bắt được lỗi không bổ sung cạnh mới. Kiểm độc lập 4.096 đồ thị, sửa bản vòng rồi tra lại. Nêu rõ dùng DOM của Dev và chưa xác minh khôi phục biểu mẫu thật."
+    ]
+  ],
+  "3-1b3b9ca4": [
+    [
+      4,
+      "Đối chiếu hai cách dò cùng qua DOI và THEM, thêm Na làm lộ giới hạn hai bước dù vẫn đủ sáu cạnh. Trả lại tiêu chí rồi kiểm cả trường hợp gỡ Na tới Cúc phải đổi được trong khi Lá vẫn có con, loại cách chặn quá rộng."
+    ],
+    [
+      4,
+      "Chạy lại ca Na sau khi sửa tiêu chí, thêm đường qua Rêu và Lá trùng tên. Cắt một đường vẫn phải chặn, cắt hết mới được đổi đúng người. Đối chiếu độc lập trên 443 đồ thị và kiểm từ chuỗi đã lưu, nói rõ giới hạn của việc dựng lại trang mô phỏng."
+    ]
+  ],
+  "4-036afa06": [
+    [
+      4,
+      "Chỉ ra chặn nối lặp vẫn để lọt thay Bến bằng Liên vốn đã có, khiến mất một cặp. Yêu cầu bổ sung kiểm thẳng mô hình dù giao diện lọc, đối chiếu không ghi khi chọn Liên với đúng một lần ghi khi chọn Đồi trên cùng sổ."
+    ],
+    [
+      4,
+      "Kiểm lại ca Liên ở mô hình và giao diện, đọc hai lượt ngược thứ tự rồi so với thẻ và bản lưu. Đổi ngược và sửa nhãn riêng bắt được tráo dấu dù đủ sáu cặp. Đối chứng 16.752 lệnh trên 543 đồ thị và chỉ nhận kết quả trong môi trường mô phỏng."
+    ]
+  ]
+}

@@ -40,6 +40,7 @@ and the approval through handoff. On subsequent returns the existing implementat
     workflow.py qc-review --id ID --owner SA_OWNER --author QC_OWNER --first SA_FIRST_PATH --export
     workflow.py qc-review --id ID --owner SA_OWNER --author QC_OWNER --first SA_FIRST_PATH --file FILE
 
+For a new 2.8 MVP provide cause on every verdict and the [wrong outcome](interaction-28.md) on PASS.
 QC independently tries to refute the promise, reconcile first thoughts with the current account
 and find a wrong implementation that could pass. Return one JSON object. Use token from export,
 ac as one current AC-n, responsible as a role ID. Use four distinct words minimum per field

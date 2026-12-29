@@ -1,0 +1,23 @@
+{
+  "token": "3b1b62aa09fa7f15b608bc64b853040e8d61a57bbdf1162984ab3691095c7959",
+  "ac": "AC-3",
+  "responsible": "SA",
+  "consistent": true,
+  "alternative": "REJECTED",
+  "wrong": "Khi đổi ở Mai, chương trình tìm cặp cần xóa chỉ theo mã An Đông, xóa nhầm An Đông → Sơn rồi thêm An Tây → Mai. Vẫn có sáu người, bốn cặp và đường từ Tú qua Mai tới An Tây cùng Bình. Mai còn cả An Đông, còn Sơn mất phụ huynh.",
+  "distinguish": "Từ hai bản giả chỉ khác thứ tự nối con của An Đông, làm cùng phiếu đổi ở Mai. Sau mỗi lần mở lại, che thông báo và ghi riêng danh sách con của từng An. Chỉ Sơn được xuất hiện ở xóm Đông và chỉ Mai ở xóm Tây. Lần ngược từ Sơn phải gặp đúng An Đông, từ Tú qua Mai phải gặp đúng hai người, không có An Đông. Đối chiếu từng cặp với phiếu kể cả sau khi lặp yêu cầu.",
+  "finding": "Kế hoạch QC và SA cùng kiểm nhánh Sơn. Lỗi ở đây giữ Bình, khác lỗi xóa Bình của SA. Đếm riêng số lần Mai xuất hiện trong hai danh sách con sẽ phát hiện Mai xuất hiện hai lần dù tổng số cặp vẫn đúng. AC-3 loại được lỗi này. Bản đầu của SA dùng năm sinh và cha mẹ đã biết nên chưa tách được hai An cùng năm chưa rõ cha mẹ. Thiết kế hiện tại hiển thị xóm, dùng mã cả hai đầu, suy ra các đời từ cùng tập cặp và khớp cam kết BA.",
+  "resolution": "Chấp nhận thiết kế để triển khai thử cục bộ. Giữ phép đối chiếu hai chiều trên phiếu độc lập. Với AC-6, ép lần ghi đổi ở Mai thất bại, kiểm ngay và sau mở lại rằng An Đông vẫn có cả hai con, An Tây chưa có con, Bình và đường từ Tú còn nguyên. Bỏ lỗi rồi mới thử lại AC-3. Đây là nhận định trước triển khai, chưa có kết quả chạy hay xác nhận nhu cầu sửa lặp lại.",
+  "severity": "CLEAR",
+  "verdict": "PASS",
+  "cause": "other",
+  "wrongState": {
+    "chaMeMai": ["AD", "AT", "B"],
+    "conDong": ["M"],
+    "conTay": ["M"],
+    "doiTrenTu": ["AD", "AT", "B"],
+    "chaMeSon": [],
+    "chaMeTu": ["M"],
+    "nguoi": ["AD", "AT", "B", "M", "S", "T"]
+  }
+}

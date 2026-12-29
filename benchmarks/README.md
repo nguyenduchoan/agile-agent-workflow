@@ -1,5 +1,10 @@
 # Thử nghiệm Agile Agent Workflow
 
+## Bản 2.8
+
+[Báo cáo](v28/REPORT.vi.md) · [Thang chấm](v28/rubric.md) · [Bốn đợt chấm mù](v28/blind.py)
+· [Kiểm chứng](v28/audit.py) · [Đối chứng nhãn](v28/calibrate.py)
+
 ## Bản 2.7
 
 [Báo cáo](v27/REPORT.vi.md) · [Thang chấm hai giai đoạn](v27/rubric.md) · [Bộ chấm](v27/blind.py)

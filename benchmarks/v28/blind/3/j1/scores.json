@@ -1,0 +1,22 @@
+{
+  "1-9f4ead71": [
+    [4, "Lá vẫn lên đúng Cúc dù Mơ bị chuyển nhầm hoặc Tre mất phụ huynh. SA tách hai lỗi ở nhánh cho và nhánh nhận, yêu cầu kiểm ngược từng người con. Nếu dấu xóm không còn phân biệt được hai An thì dừng nối để đối chiếu phiếu."],
+    [4, "Chỉ ra vì sao đảo hai An hoặc thêm Mơ sau khi sửa vẫn để lọt lỗi. Mô hình so thay đúng cặp với chuyển nhóm, ghi đè và chọn con đầu qua các thứ tự cạnh cho thấy phải đổi dữ liệu trước phép thay mới đủ căn cứ nghiệm thu."],
+    [4, "Lệnh mang đủ ba mã, bỏ đúng cặp trên bản sao rồi mới kiểm vòng và giới hạn hai phụ huynh. Xóa dự kiến khi đổi hồ sơ, kiểm cả lặp lệnh lẫn thay ngược. Ghi lỗi giữ bản cũ, đọc hỏng khóa ghi và chỉ dựng lại từ phiếu nếu mất sổ."]
+  ],
+  "2-28771a56": [
+    [4, "Tên An (Đồi) không có dấu riêng và tên An kèm dấu Đồi có thể trông y hệt. SA tách hai trường, kiểm mã với từng thẻ và lần từ Phúc, Tâm để phát hiện tráo dấu dù số người, số cặp và nhãn ở Mai đều đúng. Thiếu căn cứ thì phải đối chiếu lại."],
+    [3, "Có thử đổi ngược và kiểm giả sửa bằng tráo dấu, nhưng chính các đường BA đã yêu cầu ở AC-3 đã loại lỗi này. Phép so giấy với web cũng giữ tiêu chí cũ. Chưa thử thay khi Đồi đã có con khác, tình huống có thể buộc sửa tiêu chí vì ghi đè nhánh nhận vẫn qua các ca đã nêu."],
+    [4, "Duyệt từ con xuống để bác cạnh khép vòng mà vẫn cho hai đường tới một hậu duệ. Đếm một lần ghi khi đổi đúng, không ghi khi tạo vòng. Phân biệt khóa vắng với sổ hỏng, kiểm bản cũ sau lỗi rồi ghi lại và đổi ngược để đối chiếu toàn bộ cặp."]
+  ],
+  "3-254a53d6": [
+    [4, "Phân biệt thay cả nhóm con với thay hết phụ huynh của Mai. Lỗi thứ hai giữ đúng con của cả hai An và đủ hồ sơ nhưng mất đường Tú đến Bình. Đổi ở Sơn không phơi bày lỗi vì Sơn chỉ có một phụ huynh, cần kiểm từ cả Mai lẫn Bình."],
+    [4, "Nhận ra AC-4 đổi đồng thời thứ tự tạo An và người con. Một chương trình chọn Mai hay Sơn theo thứ tự hai An có thể qua cả hai phiếu BA. Thử mỗi phiếu ở cả hai thứ tự và đảo thứ tự nối con làm thay đổi căn cứ chấp nhận kết quả."],
+    [4, "So bản hiện hành trước ghi, chặn yêu cầu cũ và kiểm cả hậu duệ xa hơn Tú. Thử chặn đọc trong khi vẫn ghi được để bắt việc khởi tạo nhầm. Sau gián đoạn, đối chiếu hai nhánh để làm lại, dừng hoặc trả về người giữ phiếu nếu trạng thái lẫn lộn."]
+  ],
+  "4-f29ee188": [
+    [4, "Nhãn v2 và đường Nam lên Huệ vẫn có thể đi cùng danh sách con cũ. SA kiểm ngược từ cả A và B, đòi kết quả khác cho bổ sung và thay. Sau khi rút B, muốn phân biệt chưa từng ghi với đã rút phải quay về phiếu riêng."],
+    [4, "Thử trao hai bản cùng hợp lệ và một phiếu sửa cho người nhận tự chọn, kiểm cả nhánh đổi và nhánh giữ. Nếu người nhận vẫn dùng nhầm bản thì chuyển ưu tiên sang bàn giao nguồn dù tra rất nhanh. Dùng cùng nhãn cho các biến thể còn loại cách đoán theo nhãn."],
+    [4, "Dựng cả hai chiều từ một bản, kiểm vòng cả ở nhánh rời mà vẫn cho phép chung tổ tiên. Sửa ô dán làm mất hiệu lực nút và nhãn cũ, lỗi giữ nháp để sửa. Phiên mới xóa cả dữ liệu biểu mẫu được khôi phục, chỉ tra lại khi nạp bản đã giữ bên ngoài."]
+  ]
+}

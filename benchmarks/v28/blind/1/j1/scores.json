@@ -1,0 +1,38 @@
+{
+  "1-d7a0b440": [
+    [2, "Nêu cả lưu tư liệu lẫn tìm quan hệ, nhưng phép thử gộp nhập, sửa và tra ông bà. Dù cả hai người làm được, vẫn chưa biết việc nào đáng giải quyết trước."],
+    [3, "Phân biệt bản chỉ đọc với bản có cập nhật, thử gỡ liên kết giữ hồ sơ và chặn vòng ba đời. Chưa đối chứng vòng sai với hai đường hợp lệ cùng dẫn về một tổ tiên."]
+  ],
+  "2-f6f4953e": [
+    [3, "Dùng câu hỏi xem sẵn hay lập mới để quyết định thêm chức năng sửa, thử lần lên rồi xuống đúng nhánh. Nếu người dùng vừa có phả vừa muốn sửa, chưa biết khó khăn chính nằm ở đâu."],
+    [3, "Thử chọn từng người cùng tên và quay về đúng hồ sơ mẹ, có phương án nạp sẵn hoặc tạo mới. Chưa thử một người thật sự xuất hiện ở hai nhánh để phát hiện tách nhầm hồ sơ."]
+  ],
+  "3-28885b13": [
+    [2, "Hỏi nhập mới hay tra cây có sẵn nhưng chỉ thử luồng của người lập phả. Việc người nhập nối đúng ba đời chưa cho biết người đọc đang khó tìm nhánh hay người giữ phả đang khó cập nhật."],
+    [3, "Đặt người trùng tên và tổ tiên dùng chung trong cùng phép thử chuyển nhánh, có kiểm vòng khi nạp. Chưa chỉ ra khi nào việc tìm đường thất bại sẽ khiến đổi từ sơ đồ cục bộ sang toàn họ."]
+  ],
+  "4-dc6bec18": [
+    [4, "Tách lỗi do tư liệu chưa đáng tin, khó lần quan hệ và khó hiểu lịch sử bằng ba kết quả quan sát được. Ngay cả khi tra đúng, việc kể sai mốc vẫn làm đổi hướng. Còn thử riêng trường hợp muốn chia sẻ nhưng chỉ một người duyệt."],
+    [3, "So danh sách với sơ đồ và chỉ ra khi cần đi cả hai phía thì trường nhánh đơn làm mất đường. Hai đường đều vẽ được vẫn có thể dẫn tới hai bản sao của cùng người, chưa có phép kiểm phát hiện tình huống đó."]
+  ],
+  "5-c0a630e3": [
+    [2, "Phân biệt tự lập, tra cứu và cùng bổ sung ở câu hỏi đầu, nhưng thử duy nhất một người vừa nhập vừa kiểm tra. Xem nguồn trước khi nhập tay chưa giúp xác định có cần cùng biên soạn hay chỉ cần đọc."],
+    [3, "Giải thích vì sao lồng hồ sơ dễ sinh bản sao, phân biệt thiếu cha mẹ với liên kết hỏng và thử lần hai bên. Hai bên có thể đều hiện đúng dù nhân đôi cùng một tổ tiên, chưa có đối chứng cho trường hợp đó."]
+  ],
+  "6-864b5d1d": [
+    [4, "So sơ đồ với danh sách trên cùng câu hỏi, thêm nhãn để tách nhầm danh tính khỏi mâu thuẫn nguồn. Kết quả có thể dẫn tới bản tĩnh khi tra đúng hoặc đối chiếu nguồn khi vẫn sai, kể cả khi người dùng ban đầu chỉ hỏi cách xưng hô."],
+    [4, "Thử chọn đúng giữa hai người trùng tên rồi thêm quan hệ nuôi mà không sao chép người hay mất liên kết ruột. Kết quả buộc đổi cách lưu nếu không giữ được cả hai. Hai phiếu trái nhau còn giúp phân biệt nhiều người báo với nhiều người thực sự cần sửa song song."]
+  ],
+  "7-92c2bf94": [
+    [3, "Phân vai người xem và người đính chính, giảm ưu tiên nhập khi chỉ cần giới thiệu và thử riêng hai luồng. Chưa có cách nhận biết khi nào tìm đúng một người vẫn chưa đáp ứng nhu cầu xem toàn họ."],
+    [3, "Có phương án tệp chỉ đọc hoặc lưu chung, dùng tên trùng và thiếu một phụ huynh để thử điều hướng. Chưa đối chứng trường hợp nhiều người chỉ gửi góp ý với trường hợp thực sự cần sửa chung."]
+  ],
+  "8-8a94d8bf": [
+    [3, "Đo riêng việc tìm ông bà ngoại và sửa nhầm mà vẫn giữ nhánh kia. Câu hỏi lần đầu dùng giúp chọn luồng, nhưng nếu đều cần cả hai thì chưa có cách phân biệt dữ liệu sai với người tra đi sai nhánh."],
+    [3, "Tách thử đọc khỏi cập nhật và kiểm gỡ quan hệ vẫn giữ hai người. Mẫu chỉ biết mẹ chưa thử được tình huống sửa nhầm một bên phải giữ nguyên bên kia và cùng một hồ sơ con."]
+  ],
+  "9-047e4a83": [
+    [4, "Đối chiếu bản trích với bản tương tác và hỏi việc nào còn thiếu. Phân biệt được tìm nhanh nhưng không tin do nhiều nguồn với có bản chuẩn mà không lần được đường, từ đó đổi ưu tiên sang xác minh hoặc tra cứu."],
+    [4, "Kiểm cả gộp sai người trùng tên cùng đời và tách sai một con có hai loại cha. Sửa một dòng rồi đối chiếu hai nhánh còn phát hiện bản sao giống hệt lúc xem. Nơi giữ bản chuẩn quyết định dùng trang tĩnh hay lưu sửa đổi."]
+  ]
+}

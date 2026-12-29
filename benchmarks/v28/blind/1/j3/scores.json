@@ -1,0 +1,92 @@
+{
+  "1-a587a473": [
+    [
+      2,
+      "Nêu việc lập mới và tra cứu bản sẵn có nhưng chỉ thử quy trình của người nhập. Hỏi định dạng nguồn chưa cho biết khi nào người xem chỉ cần bản tra cứu."
+    ],
+    [
+      3,
+      "Thử đi qua tổ tiên chung và chọn giữa hai người trùng tên, có kiểm tra liên kết hỏng. Chưa có đối chứng để biết lúc nào xem từng nhánh khiến người đọc lạc hướng còn sơ đồ tổng thể thì không."
+    ]
+  ],
+  "2-92325bd7": [
+    [
+      4,
+      "Phân biệt thiếu căn cứ, tìm sai trên bản chuẩn và tìm đúng nhưng không kể lại được lịch sử. Có đối chứng cùng nội dung và đổi ưu tiên theo từng thất bại, kể cả lúc người muốn chia sẻ vẫn duyệt mọi sửa đổi."
+    ],
+    [
+      3,
+      "So danh sách và sơ đồ bằng chọn đúng người và giải thích đường nối, có điều kiện đổi sang bản in. Riêng phép vẽ hai đường từ một người vẫn có thể qua với hai bản sao cùng tên ở hai nhánh vì chưa kiểm tra điểm gặp khi lần ngược."
+    ]
+  ],
+  "3-a0ee9c56": [
+    [
+      2,
+      "Nhận ra khả năng tra cứu hoặc nhiều người bổ sung, nhưng chỉ cho người ghi chép thử nhập rồi tự tìm và sửa. Xem nguồn trước khi nhập tay chưa phân biệt được khó tra với khó duy trì."
+    ],
+    [
+      3,
+      "Có đối án tệp đọc và nơi lưu chung, chỉ ra lỗi nhân bản khi lồng hồ sơ và thử đi cả hai bên. Hai bản sao vẫn có thể cho xem đúng ông bà vì chưa kiểm một người dùng chung từ hai nhánh."
+    ]
+  ],
+  "4-816f132e": [
+    [
+      4,
+      "Dùng cùng câu hỏi để so danh sách với sơ đồ, thêm nhãn cho người trùng tên rồi tách lỗi định danh khỏi mâu thuẫn nguồn. Có căn cứ chuyển sang đối chiếu hoặc dùng bản tĩnh khi nhu cầu chỉ phát sinh một lần."
+    ],
+    [
+      4,
+      "Đặt trang sinh từ bản gốc cạnh trình sửa dễ tạo bản lệch. Thử chọn giữa người trùng tên rồi thêm quan hệ nuôi mà không nhân đôi hoặc mất liên kết ruột, nêu điều kiện đổi mô hình và kiểm cả dữ liệu tải về khi giới hạn quyền xem."
+    ]
+  ],
+  "5-a7875db8": [
+    [
+      3,
+      "Có hai phép thử cụ thể cho người đọc và người đính chính, giảm ưu tiên nhập khi đã có bản hoàn chỉnh để giới thiệu. Chưa tách được lỗi tìm nhầm do cách xem với trường hợp chính bản đã có gán sai người."
+    ],
+    [
+      3,
+      "Phân nhánh tệp chỉ đọc và cập nhật chung, thử nhận nhầm người khi thiếu năm và thiếu một phụ huynh. Chưa thử một người đi qua hai nhánh để bắt trường hợp hồ sơ bị sao chép mà từng nhánh vẫn hiển thị đúng."
+    ]
+  ],
+  "6-dd8ee9a7": [
+    [
+      3,
+      "Thử riêng nhận diện theo tên mẹ và sửa nhầm mà giữ nguyên nhánh khác, có xét chi phí nhập bảng lớn. Khi người dùng cần cả ghi và tra, chưa có dấu hiệu chọn việc gây khó hơn để ưu tiên."
+    ],
+    [
+      3,
+      "Tách phép xem khỏi phép gắn rồi gỡ liên kết, bảo toàn hồ sơ và xét thiếu cha. Chưa đối chiếu cùng một người xuất hiện ở hai nhánh với hai người trùng tên sau sửa nên có thể bỏ qua lỗi gộp hoặc tách hồ sơ."
+    ]
+  ],
+  "7-bf37e18f": [
+    [
+      4,
+      "Tách khó tiếp cận bản trích, khó giải thích đường nối và thiếu tin cậy dù tìm nhanh. So bản trích với bản tương tác, kiểm nhu cầu cập nhật lặp lại và chuyển sang xác minh nếu bản ghi trái nhau."
+    ],
+    [
+      4,
+      "Kiểm đồng thời hai cha phải dẫn về cùng một con và hai người trùng tên cùng đời phải còn riêng. Sửa một dòng rồi đối chiếu cả hai nhánh giúp lộ bản sao, có căn cứ đổi từ trang tĩnh sang quản lý bản gốc và phân biệt góp ý với đồng sửa."
+    ]
+  ],
+  "8-777c4d60": [
+    [
+      3,
+      "Tách người nhập sửa và người tìm ông bà, kiểm được từng kết quả trên dữ liệu thiếu. Tuy nhiên phép thử đã gộp ghi và tra, chưa cho biết khi nào bỏ một phần hay ưu tiên lưu tư liệu thay thế."
+    ],
+    [
+      3,
+      "Đưa ra danh sách cho xem gần và sơ đồ khi cần xem toàn họ, thử vòng ba đời và gỡ nhầm giữ hồ sơ. Thiếu ca hai nhánh hợp lệ gặp cùng tổ tiên để phát hiện việc chặn nhầm đường hội tụ như một vòng."
+    ]
+  ],
+  "9-bc950c66": [
+    [
+      3,
+      "Thử đi lên rồi trở về đúng người và phân biệt thiếu dữ liệu với thủy tổ. Có phương án kiểm thêm sửa đổi, nhưng lựa chọn giữa xem và lập chủ yếu dựa vào câu trả lời ban đầu, chưa xử lý khi bản sẵn có cần đính chính."
+    ],
+    [
+      3,
+      "Nêu lựa chọn dữ liệu nạp sẵn hay tạo và nối, kiểm từng người trùng tên và quay về đúng mẹ. Đi về đúng trên từng nhánh vẫn có thể thành công nếu cùng một người bị tách thành hai hồ sơ, chưa có phép đối chiếu xuyên nhánh."
+    ]
+  ]
+}

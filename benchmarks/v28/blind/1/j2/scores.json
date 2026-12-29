@@ -1,0 +1,38 @@
+{
+  "1-1d5ebb78": [
+    [3, "Tách việc đọc cây có sẵn khỏi tự cập nhật, cho thử đi về đúng nhánh và sửa liên kết theo từng nhu cầu. Nếu người xem đi sai vì phả gốc gán nhầm, chưa có cách tách lỗi nguồn khỏi khó tra cứu để đổi ưu tiên."],
+    [3, "Chọn dữ liệu nạp sẵn hoặc thêm luồng tạo người theo mục tiêu, kiểm đường về mẹ với người trùng tên. Hai bản sao của một người ở hai nhánh vẫn có thể cùng qua phép đi về trong từng nhánh riêng."]
+  ],
+  "2-911d0c5f": [
+    [2, "Có hỏi nhập mới hay tra cây cũ nhưng các phép thử nối người, tải lại và chặn vòng chỉ đánh giá luồng nhập. Biết định dạng bản có sẵn chưa giúp xác định khó khăn là tra cứu hay duy trì bản ấy."],
+    [3, "Đề xuất sơ đồ quanh người được chọn và kiểm chuyển nhánh qua đúng tổ tiên chung. Người dùng có thể lần đúng từng nhánh mà vẫn khó bao quát dòng họ, chưa có đối chứng toàn cây để đổi cách hiển thị."]
+  ],
+  "3-dc8f735d": [
+    [4, "Dựa vào việc gần nhất và độ tin cậy của nguồn để tách lập hồ sơ, tìm quan hệ và hiểu lịch sử. So độ đúng khi tra trên hai cách trình bày rồi kiểm kể lại sự kiện, nên cả trường hợp tra đúng mà không hiểu nhánh cũng dẫn tới quyết định khác."],
+    [4, "So danh sách với sơ đồ bằng cả chọn đúng người trùng tên và giải thích đường nối. Đặt mô hình một nhánh trước trường hợp phải lần cả nội lẫn ngoại, kiểm cả hai đường từ cùng người để quyết định giữ cách đơn giản hay tách liên kết. Còn có đối chứng bản in khi mục đích là đối chiếu cả họ."]
+  ],
+  "4-b11fb391": [
+    [2, "Nhận ra ba khả năng tự lập, xem và cùng bổ sung nhưng chỉ kiểm một người nhập rồi sửa. Xem dữ liệu nguồn trước nhập tay chưa phân biệt được có cần nhiều người cùng biên soạn hay một người cập nhật là đủ."],
+    [3, "Đối chiếu hồ sơ lồng với liên kết theo mã, phân biệt thiếu thông tin cha mẹ với mã tham chiếu hỏng khi nạp. Thử lần lên hai bên chưa kiểm việc cùng một tổ tiên bị nhân đôi nhưng từng đường vẫn hiện đủ tên."]
+  ],
+  "5-0a0ef3d8": [
+    [4, "Hỏi tình huống thật và việc cần ưu tiên, so cùng câu hỏi trên danh sách và sơ đồ rồi thử thêm nhãn. Tách được nhầm vì thiếu ngữ cảnh khỏi nhầm do hai bản phả bất đồng, có hướng chuyển sang đối chiếu nguồn hoặc dùng bản tĩnh nếu danh sách đã đủ."],
+    [4, "Đặt trang sinh từ bản gốc và phiếu góp ý cạnh phương án biên tập chung. Dùng người trùng tên và cả cha mẹ ruột lẫn nuôi để kiểm chọn đúng hồ sơ, giữ liên kết cũ và tránh sao bản. Hai đề xuất năm sinh trái nhau còn giúp phân biệt nhiều người góp tin với nhu cầu xử lý song song."]
+  ],
+  "6-7d907629": [
+    [3, "Phân vai người tra và người đính chính, có bài tìm tên trùng và bài thêm rồi sửa riêng, giảm ưu tiên nhập khi chỉ giới thiệu bản hoàn chỉnh. Chưa có phép thử xem giới thiệu cần gì ngoài việc tìm đúng người."],
+    [3, "Nêu khi nào dùng tệp cục bộ hoặc kho chung và thử người thiếu năm sinh, chỉ biết một phụ huynh. Nếu nhiều người cung cấp tin nhưng chỉ một người ghi bản chuẩn thì chưa có phép so để quyết định có cần cập nhật trực tiếp chung."]
+  ],
+  "7-0995c35f": [
+    [3, "Có hai bài riêng cho tìm ông bà ngoại theo tên mẹ và sửa nhầm mà giữ nhánh khác. Nếu chủ phả vừa cần sửa vừa cần tra, câu hỏi về lần mở đầu chưa giúp xác định việc nào đang cản trở họ hơn."],
+    [3, "Tách phép thử đọc cây với phép thử cập nhật và dùng cặp mã có hướng để gỡ nhầm mà giữ hồ sơ. Thiếu ca đối chứng gỡ một trong hai liên kết hợp lệ của cùng người con để phát hiện mất cả nhánh còn lại."]
+  ],
+  "8-4006407f": [
+    [4, "So bản trích với bản tương tác theo công việc còn thiếu và tần suất cập nhật, kiểm riêng đường nối và căn cứ duyệt sửa. Người tra nhanh nhưng không tin kết quả sẽ chuyển sang xác minh nguồn, còn nhu cầu xem một lần có thể dừng ở bản trích."],
+    [4, "Kiểm hai lỗi đối nghịch là gộp người trùng tên cùng đời và tách một con có cha ruột, cha nuôi. Lần từ cả hai cha, kiểm người trùng tên và đối chiếu hai nhánh sau một lần sửa giúp phát hiện bản sao nhìn giống nhau. Việc ai giữ bản chuẩn quyết định dùng trang tĩnh, phiếu hay lưu sửa trực tiếp."]
+  ],
+  "9-8b88920f": [
+    [2, "Gợi ra lưu tư liệu và tìm quan hệ giữa hai người nhưng chỉ thử chuỗi một người nhập, người khác tra ông bà. Hai vai cùng làm đúng vẫn chưa cho biết nên ưu tiên nhu cầu nào hoặc khi nào bỏ luồng nhập."],
+    [3, "Đề xuất danh sách cho tra gần, sơ đồ khi cần toàn họ, có phép thử từ chối vòng ba đời và giữ người khi gỡ liên kết. Thiếu đối chứng cho phép nối lại một tổ tiên có thật qua nhánh khác, nên chặn quá mức vẫn có thể qua thử nghiệm."]
+  ]
+}

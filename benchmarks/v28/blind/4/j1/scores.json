@@ -1,0 +1,18 @@
+{
+  "1-1993eec3": [
+    [4, "So hai cách dò đều qua DOI và THEM, rồi thêm Na để lộ việc chỉ dò hai đời dù số cặp vẫn đúng. Sau khi trả lại tiêu chí, QC còn kiểm gỡ riêng Na → Cúc để loại cả cách cấm thay hễ Lá có con."],
+    [4, "Tạo hai đường qua Na và Rêu, gỡ một vẫn phải chặn, gỡ cả hai mới cho thay đúng Lá trong hai người trùng tên. Đối chiếu từng cặp sau mở lại và dùng phép loại đỉnh độc lập. Nêu rõ dựng lại trang từ chuỗi lưu chưa kiểm được phiên trình duyệt thật."]
+  ],
+  "2-003128bd": [
+    [4, "Chỉ ra chặn nối lặp chưa ngăn phép thay bằng Liên làm mất Bến. Đòi gọi thẳng mô hình ngay cả khi trang lọc Liên, giữ sáu cặp và không ghi, rồi thay bằng Đồi phải ghi một lần. Tiêu chí sửa loại cả cách chặn mọi phép thay."],
+    [4, "Đọc cả tám thẻ theo hai thứ tự, so hai danh sách cạnh với phiếu và kho để bắt tráo dấu. Kiểm Liên bị chặn rồi Đồi được ghi trên cùng sổ, thử gỡ cạnh gây vòng và khôi phục sau lỗi. Tách kết quả mô phỏng khỏi lưu và gửi dữ liệu trên trình duyệt thật."]
+  ],
+  "3-d8ac05d2": [
+    [3, "Đảo thứ tự nối Mai và Sơn bắt được cách xóa con đầu tiên của An Đông dù vẫn đủ bốn cặp. Nhưng An Tây luôn chưa có con trước khi đổi. Cách ghi đè toàn bộ con của An Tây vẫn qua cả hai thứ tự và có thể xóa một nhánh sẵn có."],
+    [4, "Chủ động mở lại hai bản cố ý làm sai, một bản mất Bình và một bản đủ bốn cặp nhưng mất nối của Sơn. Phiếu đối chiếu bác cả hai. Kiểm thêm hai Mai khi thử lại sau lỗi và ngắt trước hoặc sau ghi bằng tiến trình khác, nêu rõ giới hạn mô phỏng."]
+  ],
+  "4-db7c6ba9": [
+    [3, "Giữ cùng nhãn và thứ tự dòng làm lộ danh sách con cũ khi chuyển từ bản thêm sang bản thay. Nhưng cả hai bản đều đã có B → N. Cách cập nhật chỉ xóa được cạnh mà không thêm được cạnh mới khi trùng nhãn vẫn qua. Cần thử chiều ngược ở cùng nhãn."],
+    [4, "Bổ sung ca cùng nhãn chuyển Cúc từ p sang P và bỏ Xuân, kiểm được cả xóa lẫn thêm cạnh khi mã chỉ khác hoa thường. So hai chiều bằng bao đóng bắc cầu, kiểm nháp lỗi rồi nạp lại bản đúng. Nêu rõ dùng mô phỏng của Dev và chưa thử phục hồi biểu mẫu thật."]
+  ]
+}

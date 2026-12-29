@@ -4,7 +4,7 @@
 
 [English guide](README.md) · [Hướng dẫn cho trợ lý](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [Giấy phép MIT](LICENSE)
 
-**Bản thử nghiệm công khai 2.7.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
+**Bản thử nghiệm công khai 2.8.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
 Mỗi công việc có một người phụ trách, một thư mục Git riêng và kết quả kiểm chứng trước khi gộp mã.
 Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ điều phối.
 
@@ -12,6 +12,15 @@ Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ đi�
 
 Bản [tiện ích thử nghiệm](plugins/agile-agent-workflow) dùng chung tên và biểu tượng cho Codex và Claude Code.
 Có thể [xem bộ nhận diện](brand/README.md) và thử trên máy trong thời gian thu thập phản hồi.
+
+## Có gì mới ở bản 2.8
+
+BA xác định ảnh hưởng gián tiếp, trạng thái khi ghi lỗi và cách người khác tiếp tục việc dở dang.
+SA và QC thử hai kết quả sai trước Dev. QC kiểm tra lại sau khi nhận mã. Lệnh `lessons` chỉ tổng hợp
+số lần trả lại và câu hỏi kiểm tra dùng chung. Lỗi nhỏ vẫn đi theo luồng gọn.
+
+[Hướng dẫn](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/interaction-28.md)
+· [Chấm mù bốn đợt và đối chiếu 2.7](benchmarks/v28/REPORT.vi.md)
 
 ## Có gì mới ở bản 2.7
 

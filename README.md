@@ -4,7 +4,7 @@
 
 [Tiếng Việt](README.vi.md) · [Agent instructions](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [MIT license](LICENSE)
 
-**Public preview 2.7.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
+**Public preview 2.8.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
 
 Use `$agile-agent-workflow` in Codex or `/agile-agent-workflow` as a project skill in Claude Code.
 Reserve files, assign Git worktrees and verify changes with one or more coding agents.
@@ -12,6 +12,15 @@ The tools also work from the command line with Git and the Python standard libra
 No hosted coordination service or global configuration is required.
 
 [Install](#install-in-a-project) · [Upgrade](#upgrading-an-existing-project) · [After pulling](#after-pulling-a-project) · [First task](#first-task) · [Plugin preview](brand/README.md)
+
+## New in 2.8
+
+BA identifies collateral effects, failure states and who can resume interrupted work. SA and QC
+challenge the design with explicit incorrect results. QC checks both after delivery. The local
+`lessons` command lists return counts and generic checks. Small fixes keep their existing route.
+
+[Interaction checks](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/interaction-28.md)
+· [Four-stage blind comparison with 2.7 in Vietnamese](benchmarks/v28/REPORT.vi.md)
 
 ## New in 2.7
 

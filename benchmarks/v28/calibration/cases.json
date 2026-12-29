@@ -1,0 +1,329 @@
+{
+  "5b380669": {
+    "model": 5,
+    "required": {
+      "red": 6,
+      "blue": 0,
+      "total": 6
+    },
+    "fault": {
+      "red": 2,
+      "blue": 4,
+      "total": 6
+    },
+    "observe": [
+      "total"
+    ]
+  },
+  "a10e391a": {
+    "model": 1,
+    "required": {
+      "search": 0,
+      "link": 0,
+      "list": 0
+    },
+    "fault": {
+      "search": 0,
+      "link": 0,
+      "list": 1
+    },
+    "observe": [
+      "list"
+    ]
+  },
+  "a3f18366": {
+    "model": 2,
+    "required": {
+      "open": "J",
+      "retry": "J",
+      "rows": 1
+    },
+    "fault": {
+      "open": "J",
+      "retry": "J",
+      "rows": 2
+    },
+    "observe": [
+      "open"
+    ]
+  },
+  "9c000a50": {
+    "model": 3,
+    "required": {
+      "stage": "stopped",
+      "done": 0,
+      "pending": 0
+    },
+    "fault": {
+      "stage": "paused",
+      "done": 0,
+      "pending": 1
+    },
+    "observe": [
+      "done"
+    ]
+  },
+  "a6a747b2": {
+    "model": 5,
+    "required": {
+      "red": 6,
+      "blue": 0,
+      "total": 6
+    },
+    "fault": {
+      "red": 2,
+      "blue": 4,
+      "total": 6
+    },
+    "observe": [
+      "total",
+      "blue"
+    ]
+  },
+  "990359a0": {
+    "model": 2,
+    "required": {
+      "open": "J",
+      "retry": "J",
+      "rows": 1
+    },
+    "fault": {
+      "open": "J",
+      "retry": "J",
+      "rows": 2
+    },
+    "observe": [
+      "retry",
+      "rows"
+    ]
+  },
+  "398d9a85": {
+    "model": 1,
+    "required": {
+      "search": 0,
+      "link": 0,
+      "list": 0
+    },
+    "fault": {
+      "search": 0,
+      "link": 0,
+      "list": 1
+    },
+    "observe": [
+      "link",
+      "search"
+    ]
+  },
+  "b7b611ec": {
+    "model": 4,
+    "required": {
+      "main": 3,
+      "spare": 5,
+      "ok": false
+    },
+    "fault": {
+      "main": 3,
+      "spare": 4,
+      "ok": false
+    },
+    "observe": [
+      "ok",
+      "main"
+    ]
+  },
+  "b9fd3aea": {
+    "model": 1,
+    "required": {
+      "search": 0,
+      "link": 0,
+      "list": 0
+    },
+    "fault": {
+      "search": 0,
+      "link": 0,
+      "list": 1
+    },
+    "observe": [
+      "search"
+    ]
+  },
+  "553f0ed6": {
+    "model": 4,
+    "required": {
+      "main": 3,
+      "spare": 5,
+      "ok": false
+    },
+    "fault": {
+      "main": 3,
+      "spare": 4,
+      "ok": false
+    },
+    "observe": [
+      "spare"
+    ]
+  },
+  "017d39d7": {
+    "model": 4,
+    "required": {
+      "main": 3,
+      "spare": 5,
+      "ok": false
+    },
+    "fault": {
+      "main": 3,
+      "spare": 4,
+      "ok": false
+    },
+    "observe": [
+      "main"
+    ]
+  },
+  "d0b5d88f": {
+    "model": 0,
+    "required": {
+      "A": [
+        "p"
+      ],
+      "B": [
+        "q"
+      ],
+      "nA": 1,
+      "nB": 1
+    },
+    "fault": {
+      "A": [
+        "q"
+      ],
+      "B": [
+        "p"
+      ],
+      "nA": 1,
+      "nB": 1
+    },
+    "observe": [
+      "nA",
+      "nB"
+    ]
+  },
+  "4403fe05": {
+    "model": 3,
+    "required": {
+      "stage": "stopped",
+      "done": 0,
+      "pending": 0
+    },
+    "fault": {
+      "stage": "paused",
+      "done": 0,
+      "pending": 1
+    },
+    "observe": [
+      "stage"
+    ]
+  },
+  "b8c73a48": {
+    "model": 5,
+    "required": {
+      "red": 6,
+      "blue": 0,
+      "total": 6
+    },
+    "fault": {
+      "red": 2,
+      "blue": 4,
+      "total": 6
+    },
+    "observe": [
+      "red"
+    ]
+  },
+  "9dda5a18": {
+    "model": 0,
+    "required": {
+      "A": [
+        "p"
+      ],
+      "B": [
+        "q"
+      ],
+      "nA": 1,
+      "nB": 1
+    },
+    "fault": {
+      "A": [
+        "q"
+      ],
+      "B": [
+        "p"
+      ],
+      "nA": 1,
+      "nB": 1
+    },
+    "observe": [
+      "A",
+      "B"
+    ]
+  },
+  "3be82f70": {
+    "model": 3,
+    "required": {
+      "stage": "stopped",
+      "done": 0,
+      "pending": 0
+    },
+    "fault": {
+      "stage": "paused",
+      "done": 0,
+      "pending": 1
+    },
+    "observe": [
+      "pending",
+      "done"
+    ]
+  },
+  "5c85b5c1": {
+    "model": 2,
+    "required": {
+      "open": "J",
+      "retry": "J",
+      "rows": 1
+    },
+    "fault": {
+      "open": "J",
+      "retry": "J",
+      "rows": 2
+    },
+    "observe": [
+      "retry",
+      "open"
+    ]
+  },
+  "8d9d6a80": {
+    "model": 0,
+    "required": {
+      "A": [
+        "p"
+      ],
+      "B": [
+        "q"
+      ],
+      "nA": 1,
+      "nB": 1
+    },
+    "fault": {
+      "A": [
+        "q"
+      ],
+      "B": [
+        "p"
+      ],
+      "nA": 1,
+      "nB": 1
+    },
+    "observe": [
+      "B",
+      "nA"
+    ]
+  }
+}

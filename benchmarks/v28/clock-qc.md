@@ -1,0 +1,1 @@
+Vai QC độc lập, chỉ đọc brief.txt và mã gốc src, không xem kết quả khác hay nơi khác, lịch sử hoặc gọi agent. Chưa xem bản sửa. Tự viết plan.md và check.py nhận thư mục mã qua đối số đầu, chạy python3 -B check.py src, lưu stdout vào baseline.txt, dùng mã thoát 1 nếu không đạt, 0 nếu đạt. Không sửa sản phẩm. Dừng sau khi lưu, báo tên tệp và mã thoát.

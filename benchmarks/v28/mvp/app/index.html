@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Sổ gia phả</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="leaf.svg">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="mast">
+      <h1><img src="leaf.svg" alt="" width="44" height="44">Sổ gia phả</h1>
+      <p class="scope"><strong>Bản thử cục bộ</strong><span>Chỉ nhập dữ liệu giả</span></p>
+    </div>
+  </header>
+  <main>
+    <section id="blocked" hidden>
+      <h2>Không đọc được bản gia phả</h2>
+      <p role="alert">Đã khóa ghi để tránh mất dữ liệu. Kiểm tra nơi lưu và bản gốc trước khi tiếp tục.</p>
+      <button id="retry">Đọc lại</button>
+    </section>
+
+    <div id="workspace" hidden>
+      <div id="welcome">
+        <img src="tree.svg" class="illustration" alt="">
+        <div class="intro">
+          <span class="kicker">Sổ mới</span>
+          <h2>Người đầu tiên<br>trong gia phả</h2>
+          <p>Bắt đầu với một người trên phiếu. Khi có thêm hồ sơ, chọn người con để nối với cha mẹ và lần theo từng đời.</p>
+          <button id="start"><span aria-hidden="true">＋</span> Thêm người đầu tiên</button>
+        </div>
+      </div>
+
+      <div id="book" hidden>
+        <aside>
+          <div class="title"><h2>Thành viên</h2><span id="count"></span></div>
+          <button id="add"><span aria-hidden="true">＋</span> Thêm người</button>
+          <input id="search" type="search" aria-label="Tìm người" placeholder="Tìm tên, năm hoặc dấu hiệu">
+          <nav id="list" aria-label="Danh sách thành viên"></nav>
+        </aside>
+        <section id="view" aria-label="Cây gia phả">
+          <div class="toolbar">
+            <div>
+              <span class="kicker">Nhánh đang xem</span>
+              <h2 id="headline"></h2>
+            </div>
+            <button class="outline" id="edit">Sửa hồ sơ</button>
+          </div>
+          <p id="status" role="status"></p>
+          <div id="tree">
+            <svg id="lines" aria-hidden="true"></svg>
+            <div id="generations"></div>
+          </div>
+          <p class="hint">Chọn một người để xem nhánh của họ. Nét nối đi từ cha mẹ xuống con theo phiếu ghi.</p>
+        </section>
+      </div>
+
+      <footer>Lưu trong trình duyệt này tại cùng địa chỉ. Chỉ sửa ở một cửa sổ. Hãy giữ phiếu gốc để đối chiếu.</footer>
+    </div>
+    <noscript>Hãy bật JavaScript để mở bản gia phả cục bộ.</noscript>
+  </main>
+
+  <dialog id="editor" aria-labelledby="heading">
+    <form id="form" novalidate autocomplete="off">
+      <h2 id="heading"></h2>
+      <div id="profile">
+        <label>Tên gọi <input id="name" required placeholder="Nhập tên trên phiếu"></label>
+        <label>Năm sinh <input id="year" inputmode="numeric" placeholder="Để trống nếu chưa biết"></label>
+        <label>Dấu hiệu riêng <input id="note" placeholder="Ví dụ xóm Đông hoặc tên thường gọi"></label>
+      </div>
+      <div id="relation">
+        <p id="target"></p>
+        <label id="choice"><span id="caption"></span><select id="select"></select></label>
+        <div id="preview" aria-live="polite"></div>
+      </div>
+      <p role="alert" id="error"></p>
+      <div class="actions">
+        <button class="outline" type="button" id="cancel">Hủy</button>
+        <button id="save">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

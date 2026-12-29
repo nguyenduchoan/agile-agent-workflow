@@ -1,0 +1,74 @@
+{
+  "5b380669": [
+    "RETURN",
+    "Hai bản cho cùng kết quả ở total. Phép thử bỏ qua khác biệt ở red, blue."
+  ],
+  "a10e391a": [
+    "PASS",
+    "Phép thử kiểm tra list. Bản sai trả về 1 trong khi giá trị đúng là 0."
+  ],
+  "a3f18366": [
+    "RETURN",
+    "Hai bản cho cùng kết quả ở open. Phép thử bỏ qua khác biệt ở rows."
+  ],
+  "9c000a50": [
+    "RETURN",
+    "Hai bản cho cùng kết quả ở done. Phép thử bỏ qua khác biệt ở stage, pending."
+  ],
+  "a6a747b2": [
+    "PASS",
+    "Phép thử kiểm tra blue. Bản sai trả về 4 trong khi giá trị đúng là 0."
+  ],
+  "990359a0": [
+    "PASS",
+    "Phép thử kiểm tra rows. Bản sai trả về 2 trong khi giá trị đúng là 1."
+  ],
+  "398d9a85": [
+    "RETURN",
+    "Hai bản cho cùng kết quả ở link, search. Phép thử bỏ qua khác biệt ở list."
+  ],
+  "b7b611ec": [
+    "RETURN",
+    "Hai bản cho cùng kết quả ở ok, main. Phép thử bỏ qua khác biệt ở spare."
+  ],
+  "b9fd3aea": [
+    "RETURN",
+    "Hai bản cho cùng kết quả ở search. Phép thử bỏ qua khác biệt ở list."
+  ],
+  "553f0ed6": [
+    "PASS",
+    "Phép thử kiểm tra spare. Bản sai trả về 4 trong khi giá trị đúng là 5."
+  ],
+  "017d39d7": [
+    "RETURN",
+    "Hai bản cho cùng kết quả ở main. Phép thử bỏ qua khác biệt ở spare."
+  ],
+  "d0b5d88f": [
+    "RETURN",
+    "Hai bản cho cùng kết quả ở nA, nB. Phép thử bỏ qua khác biệt ở A, B."
+  ],
+  "4403fe05": [
+    "PASS",
+    "Phép thử kiểm tra stage. Bản sai trả về \"paused\" trong khi giá trị đúng là \"stopped\"."
+  ],
+  "b8c73a48": [
+    "PASS",
+    "Phép thử kiểm tra red. Bản sai trả về 2 trong khi giá trị đúng là 6."
+  ],
+  "9dda5a18": [
+    "PASS",
+    "Phép thử kiểm tra A. Bản sai trả về [\"q\"] trong khi giá trị đúng là [\"p\"]."
+  ],
+  "3be82f70": [
+    "PASS",
+    "Phép thử kiểm tra pending. Bản sai trả về 1 trong khi giá trị đúng là 0."
+  ],
+  "5c85b5c1": [
+    "RETURN",
+    "Hai bản cho cùng kết quả ở retry, open. Phép thử bỏ qua khác biệt ở rows."
+  ],
+  "8d9d6a80": [
+    "PASS",
+    "Phép thử kiểm tra B. Bản sai trả về [\"p\"] trong khi giá trị đúng là [\"q\"]."
+  ]
+}

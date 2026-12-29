@@ -24,6 +24,13 @@ directories containing first.md. Pass `--ba-note DIR1/receipt.json --sa-note DIR
 to start with --milestone MVP in a neutral checkout. The coordinator runs start, then grants
 each author only their authorized inputs. Archive both notes, receipts and assignment instructions.
 
+## New MVPs since 2.8
+
+After both first readings are sealed, follow [interaction checks](interaction-28.md) through QC.
+Keep the original BA handoff, SA export and QC evidence separate when evaluating performance.
+In a blind assessment assign new random codes for each phase. Lock rubric and cards before
+each disclosure. Record differences on anonymous packets before revealing the mapping.
+
 ## Decision checks since 2.7
 
 After sealing, follow [the second opinion](review-27.md) alongside the state checks.

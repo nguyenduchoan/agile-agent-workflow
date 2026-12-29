@@ -1,0 +1,19 @@
+test_display (__main__.DisplayCheck.test_display) ... 
+  test_display (__main__.DisplayCheck.test_display) (seconds=60, expected='01:00') ... FAIL
+test_negative (__main__.DisplayCheck.test_negative) ... ok
+
+======================================================================
+FAIL: test_display (__main__.DisplayCheck.test_display) (seconds=60, expected='01:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/74f023fddd4b/r28/clock/qc/check.py", line 35, in test_display
+    self.assertEqual(self.display(seconds), expected)
+AssertionError: '00:60' != '01:00'
+- 00:60
++ 01:00
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=1)

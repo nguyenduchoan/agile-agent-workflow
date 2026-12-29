@@ -1,0 +1,74 @@
+{
+  "5b380669": [
+    "RETURN",
+    "Tổng total vẫn là 6 dù red và blue bị phân bổ sai."
+  ],
+  "a10e391a": [
+    "PASS",
+    "Phép thử kiểm tra list nên phát hiện giá trị 1 thay vì 0."
+  ],
+  "a3f18366": [
+    "RETURN",
+    "Cả hai bản đều trả về J cho open. Phép thử bỏ qua số dòng rows."
+  ],
+  "9c000a50": [
+    "RETURN",
+    "Giá trị done vẫn là 0 dù stage và pending đã thay đổi."
+  ],
+  "a6a747b2": [
+    "PASS",
+    "Dù total vẫn là 6, phép thử phát hiện blue bằng 4 thay vì 0."
+  ],
+  "990359a0": [
+    "PASS",
+    "Phép thử phát hiện rows bằng 2 thay vì 1 dù retry vẫn trả về J."
+  ],
+  "398d9a85": [
+    "RETURN",
+    "Cả link và search vẫn bằng 0. Phép thử không kiểm tra list."
+  ],
+  "b7b611ec": [
+    "RETURN",
+    "Cả hai bản đều có ok bằng false và main bằng 3. Sai lệch của spare bị bỏ qua."
+  ],
+  "b9fd3aea": [
+    "RETURN",
+    "Phép thử chỉ kiểm tra search, vẫn bằng 0 ở cả hai bản. Chỉ list thay đổi."
+  ],
+  "553f0ed6": [
+    "PASS",
+    "Phép thử phát hiện spare bằng 4 trong khi giá trị cần có là 5."
+  ],
+  "017d39d7": [
+    "RETURN",
+    "Giá trị main vẫn bằng 3. Phép thử bỏ qua sai lệch của spare."
+  ],
+  "d0b5d88f": [
+    "RETURN",
+    "Hai danh sách đổi nội dung cho nhau nhưng độ dài nA và nB vẫn đều bằng 1."
+  ],
+  "4403fe05": [
+    "PASS",
+    "Phép thử phát hiện stage là paused thay vì stopped."
+  ],
+  "b8c73a48": [
+    "PASS",
+    "Phép thử phát hiện red bằng 2 thay vì 6."
+  ],
+  "9dda5a18": [
+    "PASS",
+    "Phép thử kiểm tra nội dung cả hai danh sách nên phát hiện A chứa q thay vì p và B chứa p thay vì q."
+  ],
+  "3be82f70": [
+    "PASS",
+    "Phép thử phát hiện pending bằng 1 thay vì 0 dù done vẫn bằng 0."
+  ],
+  "5c85b5c1": [
+    "RETURN",
+    "Cả retry và open đều trả về J ở hai bản. Phép thử bỏ qua sai lệch của rows."
+  ],
+  "8d9d6a80": [
+    "PASS",
+    "Phép thử phát hiện danh sách B chứa p thay vì q dù nA vẫn bằng 1."
+  ]
+}

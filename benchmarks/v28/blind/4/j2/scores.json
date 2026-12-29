@@ -1,0 +1,18 @@
+{
+  "1-0398a14b": [
+    [4, "Phát hiện chặn nối lặp vẫn bỏ lọt thay Bến bằng Liên đã có, khiến mất một cặp dù báo thành công. QC yêu cầu kiểm cả hàm khi giao diện đã lọc Liên, không được ghi, mở lại phải đủ hai chiều rồi thay bằng Đồi phải ghi đúng một lần. Chỉ chấp nhận sau khi phép kiểm được bổ sung."],
+    [4, "Tự lập phiếu theo mã và dấu, đọc cha mẹ và con trong hai lượt ngược thứ tự rồi so bản lưu. Chạy liền ca trùng Liên và ca Đồi, kiểm cả đổi nhãn và thay ngược, đối chiếu thêm bằng bao đóng bắc cầu. Nêu rõ phần lưu, hiển thị và lưu lượng trên trình duyệt thật chưa kiểm."]
+  ],
+  "2-5beebc71": [
+    [4, "Dựng được lỗi xóa nhầm cạnh của Sơn vẫn đủ bốn cặp, giữ Bình và có đường Tú tới An Tây. Đảo riêng thứ tự nối hai con, che thông báo và đếm Mai ở cả hai xóm rồi tra ngược từ Sơn để bác kết quả giả. Phân biệt tiếp với từ chối ghi phải giữ nguyên cây và thử lại được."],
+    [4, "Cố ý tạo hai bản sai riêng, mất Bình và mất phụ huynh của Sơn, xác nhận phép so độc lập bác cả hai. Chạy hai phiếu trên từng thứ tự tạo An và nối con, kiểm thêm hai Mai khi thử lại sau lỗi và ngắt trước hoặc sau ghi ở tiến trình khác. Giới hạn đúng kết luận vào kho thử và DOM mô phỏng."]
+  ],
+  "3-725a1cdd": [
+    [3, "Cụ thể hóa phép cùng nhãn của SA bằng cách nạp bản thêm rồi bản thay, kiểm cả N và con của A. Tuy nhiên hai bản khác cả độ dài và số cạnh. Bộ nhớ đệm dựa vào nhãn kèm độ dài vẫn qua được, thiếu lần đổi A thành B giữ nguyên nhãn, thứ tự dòng và độ dài để loại trường hợp ấy."],
+    [4, "Lập phiếu riêng và bấm kiểm đích hai chiều, thử lại cùng nhãn, rút rồi phục hồi B và tách mã p với P. Nhánh Huệ ngoài vòng cũng bị khóa khi sửa lỗi, bản hợp lệ mở lại được. Có đối chiếu đồ thị độc lập và chỉ rõ phần mô phỏng dùng của Dev, chưa xác minh việc trình duyệt phục hồi biểu mẫu."]
+  ],
+  "4-49a1bcd0": [
+    [4, "Đối chiếu hai cách dò vòng cùng qua DOI và THEM, thêm Na mới bộc lộ giới hạn hai bước dù số cạnh không đổi. Sau khi trả lại và có AC-9, gỡ riêng Na → Cúc nhưng giữ Lá → Na buộc cho thay thành công, loại cả cách cấm mọi người đã có con."],
+    [4, "Kiểm lại ca Na sau thay đổi, thêm đường thứ hai qua Rêu và một Lá trùng tên. Gỡ một đường vẫn phải chặn, gỡ cả hai mới cho đổi đúng Lá. So từng cạnh hai chiều, chuỗi lưu và phép kiểm đồ thị độc lập, nêu rõ lần khóa lại đã xem thiết kế và giới hạn mở lại bằng trang mô phỏng."]
+  ]
+}

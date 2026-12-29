@@ -1,0 +1,22 @@
+{
+  "1-0e336c61": [
+    [4, "Cùng đề nghị thay An cho Lá, chỉ thêm Lá → Cúc là phải đảo quyết định vì sinh vòng. Phân biệt lời kể bị rút với xóa người, nêu ai xử lý bất đồng, giữ nguồn để nối lại và kiểm hai nhánh sau gián đoạn."],
+    [4, "Đảo thứ tự giấy và web, đổi bộ phiếu, chấm đường đi độc lập và tính cả công rà soát. Nếu tổng công giảm mà người chép không kham nổi vẫn dừng, nếu trở ngại là mất chứng tích thì đổi sang thử phục hồi nguồn."],
+    [3, "AC-3 và AC-4 bắt được đổi nhầm An lẫn mất cạnh cũ khi thay gây vòng, AC-7 có thử lại sau lỗi. Nhưng AC-5 thử tự nối và lặp Sơn khi Lá đã đủ hai phụ huynh. Chỉ chặn vì đủ chỗ vẫn có thể lọt lỗi tự nối hoặc lặp khi còn chỗ, chưa có đối chứng ở trạng thái đó."]
+  ],
+  "2-23a66ff7": [
+    [4, "Từ cùng bản có A và D, phiếu thay phải bỏ A riêng ở Nam, phiếu bổ sung phải giữ cả ba người và tên Vinh chưa rõ thì hoãn. Theo tiếp từ nghi vấn đến rút rồi nối lại sau đổi tên, giữ nguồn và người phân xử riêng."],
+    [4, "Phân biệt tra nhầm do tên lặp với mất dấu nguồn khi bàn giao bằng hai việc thử riêng. Đo cả bỏ cuộc và công giữ bản, đặt điều kiện dừng dù người tra có lợi, kể cả khi một quan hệ còn có thể tiết lộ gián tiếp thông tin bị phản đối."],
+    [4, "Giao rõ ai giữ bản chữ và khi nào trang chỉ được tra một bản trọn vẹn. Nạp v2 đảo dòng, v3 bổ sung, rồi bản lỗi và bản sửa giúp tách thay đúng khỏi cộng dồn hoặc giữ kết quả cũ. Đóng trang lúc đang soạn và nạp lại v2 còn kiểm được ranh giới lưu thủ công."]
+  ],
+  "3-d432f774": [
+    [4, "Theo việc từ thẻ nguồn, tách nháp, bản ghi và điều đã xác minh đến lúc rút quyền hoặc đổi người giữ. Chỉ một cạnh Tú → Đồi khiến cùng lần sửa hợp lệ thành vòng, gỡ đúng cạnh lại sửa được mà Sơn và Liên phải còn."],
+    [4, "So cả sổ tương tác, trang chỉ đọc và giấy trên việc tra lại sau sửa, có đáp án kín và nhánh nhiễu. Nêu khi nào giữ giấy, khi nào chọn bản chỉ đọc, và dừng nếu người ghi phải gánh quá nhiều dù người đọc nhanh hơn. Cặp thẻ khác loại còn có thể bác bỏ cách ghi chung."],
+    [4, "Cho dựng từ trống rồi đối chiếu đủ tám người, sáu cạnh, đường trực hệ và nhánh không đổi. Đảo thứ tự tạo An và đổi ngược buộc sửa đúng liên kết, tránh kết quả trúng do thứ tự. Ca vòng, ghi lỗi và gỡ rồi nối lại đều có trạng thái đối chiếu khi mở lại."]
+  ],
+  "4-a57b6a96": [
+    [4, "Tách đổi tên khỏi đổi quan hệ, phân biệt sửa ở Mai và ở Sơn bằng tổ tiên của Tú. Hai lần đóng đều mất hộp sửa nhưng phải hành động khác nhau theo cây đã ghi, kể cả dừng khi trạng thái lẫn hoặc thiếu phiếu. Có cách xử lý nguồn bất đồng và mất căn cứ."],
+    [4, "Kiểm riêng nhu cầu lập sửa và nhu cầu phân loại quan hệ, kể cả khi đã chuyển sang chỉ đọc. So công theo từng vai với cách giấy tương ứng, đổi công cụ và phiếu, từ bỏ đầu tư cả khi nhóm tiết kiệm nhưng người giữ từ chối duy trì hoặc người đọc sai nhánh."],
+    [3, "AC-6 và AC-7 đối chiếu trọn nhánh sau lỗi và sau đóng trước hoặc sau khi ghi. Tuy nhiên AC-4 đổi đồng thời người cần sửa và thứ tự nhập hai An so với AC-3. Cách chọn Mai hay Sơn theo thứ tự tạo An vẫn qua cả hai ca, thiếu lần đổi riêng đối tượng trên đúng sổ cũ trong bộ nghiệm thu."]
+  ]
+}

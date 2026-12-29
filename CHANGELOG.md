@@ -1,5 +1,11 @@
 # Changelog
 
+## Agile Agent Workflow 2.8.0 - Unreleased
+
+- Compare intended, preserved and failed outcomes. Check interacting rules, interrupted work and dependent assumptions.
+- Require SA and QC probes for independent MVPs and a separate test for converging results.
+- Preserve first handoffs for blind assessment and aggregate domain-free review lessons.
+
 ## Agile Agent Workflow 2.7.0 - Unreleased
 
 - Seal free initial interpretations before exposing the workflow checklist.

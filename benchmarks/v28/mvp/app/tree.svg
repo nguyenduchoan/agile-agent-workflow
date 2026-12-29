@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" fill="none">
+ <defs>
+  <g id="leaf">
+   <path d="M0 0Q-29-34 0-66Q31-34 0 0" fill="currentColor"/>
+   <path d="M0 0v-43" stroke="#fbf6e9" stroke-width="1.8"/>
+  </g>
+  <g id="branch">
+   <path d="M210 310Q208 250 145 224Q111 209 95 180M177 241Q159 219 158 179M134 218Q105 212 82 220M210 248Q209 209 172 168Q151 144 152 118" stroke="#174e41" stroke-width="6" stroke-linecap="round"/>
+   <use href="#leaf" transform="translate(98 185) rotate(-38)" color="#1e6150"/>
+   <use href="#leaf" transform="translate(89 218) rotate(-80) scale(.82)" color="#bd773c"/>
+   <use href="#leaf" transform="translate(145 225) rotate(-112)" color="#849c69"/>
+   <use href="#leaf" transform="translate(158 195) rotate(-32)" color="#849c69"/>
+   <use href="#leaf" transform="translate(174 171) rotate(-6) scale(.87)" color="#c88744"/>
+   <use href="#leaf" transform="translate(152 139) rotate(-46)" color="#174e41"/>
+   <use href="#leaf" transform="translate(179 243) rotate(-130) scale(1.15)" color="#174e41"/>
+   <circle cx="114" cy="133" r="8" fill="#c88744"/>
+   <circle cx="184" cy="207" r="5" fill="#c88744"/>
+   <circle cx="80" cy="267" r="4" fill="#849c69"/>
+  </g>
+ </defs>
+ <circle cx="210" cy="210" r="178" fill="#f3ecd9"/>
+ <circle cx="210" cy="210" r="192" stroke="#c8af7f" stroke-dasharray="2 5"/>
+ <use href="#branch"/>
+ <use href="#branch" transform="translate(420 0) scale(-1 1)"/>
+ <path d="M210 130v175q0 37-78 45m78-45q0 37 78 45m-78-45v52m0-45q0 42-37 44m37-44q0 42 37 44" stroke="#174e41" stroke-width="7" stroke-linecap="round"/>
+ <use href="#leaf" transform="translate(210 144) scale(1.4)" color="#216451"/>
+ <circle cx="168" cy="71" r="6" fill="#849c69"/><circle cx="252" cy="71" r="6" fill="#849c69"/>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "1-369904ea": [
+    [4, "Phân biệt đổi tên một người với thay quan hệ giữa hai An cùng tên và năm. Khi phiếu đổi từ Mai sang Sơn, chỉ một trường hợp làm Tú đổi ông bà. Nếu nguồn tranh chấp thì để hở và chuyển người phân xử, không ép chọn một An."],
+    [4, "Đặt sổ tự lập cạnh bản đọc đã duyệt và giấy, tính cả công người hỗ trợ lẫn người sửa sai. Nếu tổng công giảm nhưng người giữ sổ từ chối duy trì thì vẫn dừng. Nếu chỉ cần đọc hoặc cần giữ chứng cứ thì đổi phương án."],
+    [4, "AC-3 và AC-4 đổi cả thứ tự hai An lẫn người con cần sửa, bắt được cách luôn sửa Mai. AC-6 và AC-7 buộc phân biệt chưa ghi với đã ghi nhưng chưa thấy thông báo bằng cây mở lại và phiếu, từ đó quyết định thử lại hay dừng."]
+  ],
+  "2-86c21734": [
+    [4, "Theo dõi lời kể từ chưa kiểm tới bị rút, giữ riêng người và lời kể khi có bất đồng. Cùng phiếu thay An, thêm duy nhất Lá → Cúc khiến việc đổi từ đúng thành tạo vòng. Phải giữ quan hệ cũ khi bác và cho chọn lại đúng người."],
+    [4, "Đối chiếu tra nhánh với tìm lại nguồn khi bàn giao, thử chọn An khi che mã để bác giả định mã đủ nhận diện. Dù tra nhanh, vẫn chuyển sang chỉ mục nếu cùng đúng và rẻ hơn, hoặc dừng nếu người chép không kham nổi."],
+    [3, "AC-3 và AC-4 kiểm được thành công và từ chối cùng một phép thay. Nhưng trước khi thay, Đồi chỉ có Lá và Bến chưa có con. Xóa sạch con của Đồi hoặc ghi đè danh sách con của Bến vẫn qua được. Mơ chỉ được thêm sau đính chính."]
+  ],
+  "3-dd6e49be": [
+    [4, "Cùng hồ sơ Nam và hai Vinh, phiếu bổ sung phải giữ cả ba phụ huynh, phiếu thay phải bỏ đúng A, phiếu thiếu dấu hiệu phải dừng. Có quy trình rút mối bị nghi, phân xử riêng và phục hồi khi đủ căn cứ."],
+    [4, "Dùng bài tìm nhánh và bài nhận lại nguồn để phân biệt tra cứu với bảo tồn. Nếu quan hệ nuôi và sinh dẫn đến hai câu trả lời thì dừng dùng cạnh chung. Nếu người giữ quá tải thì dừng bản chép kể cả khi tổng thời gian giảm."],
+    [4, "Giao rõ trách nhiệm giữ phiên bản ngoài trang. AC-3 đến AC-6 phân biệt thay bản với cộng dồn, bản lỗi với bản cũ còn tra được. Đảo dòng, mở lặp bản bổ sung và đóng lúc đang soạn đều có kết quả đối chiếu để quyết định sửa nháp hay nạp lại nguồn."]
+  ],
+  "4-dab098c0": [
+    [4, "Tách dự định, đã ghi và được gia đình xác nhận. Chỉ thêm Tú → An Đồi đã khiến cùng đính chính ở Mai phải bị chặn, gỡ cạnh đó lại đổi được. Nêu cả cách đối chiếu khi mất phản hồi và trách nhiệm khi nguồn bị rút."],
+    [4, "So sổ tương tác, bản phát lại và giấy trên cùng việc tra sau sửa, kể cả công ngăn dùng bản cũ. Nếu người đọc nhanh hơn nhưng người chép không chịu được công duy trì thì dừng. Nếu việc khó là truyền lời kể thì thử bàn giao nguồn trước."],
+    [4, "AC-3 kiểm đủ sáu cặp và đường ngược qua Sơn, đổi ngược sau khi đảo thứ tự tạo người. AC-4 đến AC-7 tách vòng, lỗi ghi, đổi nhãn và rút liên kết. Cách giả đổi nhánh bằng hoán tên hai An sẽ lộ vì đường từ Tâm và Phúc không còn đúng."]
+  ]
+}

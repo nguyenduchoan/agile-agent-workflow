@@ -1,0 +1,58 @@
+{
+  "1-3f786b0b": [
+    [
+      4,
+      "Phát hiện cả hai An lẫn Sơn có thể đúng nhưng Bình vẫn mất Mai nếu lệnh thay ghi đè toàn bộ phụ huynh. Kiểm từ Bình và từ Tú qua Mai, chỉ ra vì sao đổi ở Sơn lại che lỗi. Khi phải giải thích mối đã rút thì cần quay về phiếu."
+    ],
+    [
+      4,
+      "Chỉ ra AC-4 đổi đồng thời thứ tự tạo hai An và người con. Thử chéo cả hai phiếu ở mỗi thứ tự, đảo cả lúc nối con, nên cách chọn theo vị trí không còn tình cờ đạt. Che rồi trả dấu xóm để quyết định có cần xét lại cách nhận diện trước khi đo công."
+    ],
+    [
+      4,
+      "Đọc lại bản hiện hành trước khi đổi và bác lệnh cũ. Tách ngắt trước ghi, sau ghi nhưng mất thông báo và chặn đọc dù còn ghi được. So nguyên tập cặp bằng phiếu độc lập giúp biết lúc cần thử lại, dừng hay đối chiếu nguồn."
+    ]
+  ],
+  "2-4697c0c4": [
+    [
+      4,
+      "Từ v4 không phân biệt được B chưa từng có con với B vừa bị rút khỏi N. Đòi hỏi tra phiếu trước phục hồi, phân biệt v4 và v5 qua kết quả tìm Bình lẫn đường ngược. Còn bắt được cách đổi đúng đường tới Huệ nhưng giữ danh sách con cũ."
+    ],
+    [
+      4,
+      "Đưa hai bản đều hợp lệ cùng phiếu sửa cho người nhận tự chọn rồi giải thích hai nhánh. Tráo nhãn trong phép thử dữ liệu loại cách đoán theo phiên bản. Nếu người nhận vẫn dùng nhầm bản, ưu tiên bàn giao và phục hồi dù trang cho tra đúng bản đang mở."
+    ],
+    [
+      4,
+      "Kiểm cả nhánh không được chọn, chấp nhận hai đường về một tổ nhưng bác vòng ở phần tách rời. Xóa nút và kết quả cũ khi sửa, giữ nháp lỗi, chỉ mở toàn bản đạt. Thử phiên mới rỗng và nạp lại bản tự giữ để phân biệt phục hồi với biểu mẫu còn sót."
+    ]
+  ],
+  "3-dc179ebe": [
+    [
+      4,
+      "Chỉ ra đường từ Lá đến Cúc vẫn đúng khi Mơ bị chuyển oan hoặc Tre bị mất phụ huynh. Đặt hai con ngoài phiếu ở hai nhánh từ trước và đối chiếu từng đường ngược. Nếu cần bằng chứng cho từng lời kể thì phải đổi cách lưu vì một cặp không giữ căn cứ."
+    ],
+    [
+      4,
+      "Chứng minh sửa một cặp và chuyển cả nhóm cho cùng kết quả ở DOI lẫn khi gặp vòng. Mơ thêm sau khi sửa không bắt được lỗi. Đưa Mơ và Tre vào trước rồi đảo thứ tự cạnh phân biệt cả lỗi chọn con đầu, đủ căn cứ bổ sung phép nghiệm thu AC-8."
+    ],
+    [
+      4,
+      "Lệnh mang đủ ba mã, xóa dự kiến khi đổi hồ sơ, kiểm giới hạn hai người sau khi bỏ đúng cạnh trên bản sao. Thử lặp lệnh, đổi ngược, lỗi đọc và ghi riêng, so ngay và sau mở lại để bắt mất nhánh kể cả khi sáu cạnh vẫn đủ."
+    ]
+  ],
+  "4-7bec8067": [
+    [
+      4,
+      "Phân biệt tên nguyên văn An (Đồi) với tên An có dấu nhận biết Đồi. Hoán đổi dấu vẫn làm Mai hiện đúng và đủ sáu cặp, nhưng mã gắn thẻ và các đường từ Tâm, Phúc sẽ lộ sai. Khi cần nghĩa sinh hay nuôi, giữ cặp cũ ở diện chưa rõ để đối chiếu."
+    ],
+    [
+      3,
+      "Bổ sung kiểm mã từng thẻ và hai trường có thể nhìn giống nhau. Tuy nhiên ca tráo dấu đã bị đường Tâm, Phúc của BA loại. Phép so sau nghỉ vẫn đối chiếu giấy với sổ tự sửa, chưa thử bản chỉ đọc đã phát lại sau đính chính để quyết định giữa hai phương án khi chỉ người soạn cần sửa."
+    ],
+    [
+      4,
+      "Kiểm cặp cũ có thật và duyệt từ con tới người thay, cho phép đường hội tụ. Đếm một lần ghi khi hợp lệ và không ghi khi có vòng, thử đổi ngược và gỡ cạnh gây vòng. Tách khóa vắng với bản hỏng, giữ bản cũ khi ghi lỗi rồi đối chiếu lại trước khi thử tiếp."
+    ]
+  ]
+}

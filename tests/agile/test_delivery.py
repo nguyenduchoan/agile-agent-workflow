@@ -56,6 +56,7 @@ class DeliveryTest(WorkflowCase):
                            '[implemented] R1 AC-1 MATCH slotA {"rows": 1, "staff": 1}',
             "QC.business": "AC-3 lost reply replayed. Desk shows one row with the original code.",
             "QC.review": ('[observed] R1 AC-1 MATCH slotA {"rows": 1, "staff": 1}\n'
+                          '[recheck] AC-1 | One row after single request | No empty ledger on success | Second clerk checked identifier | Failure left original staff unchanged\n'
                           '[evidence] MODEL One fixture checked with no browser'),
             "QC.results": "- AC-1 PASS created one row\n- AC-2 PASS conflict hid customer data\n"
                           "- AC-3 PASS same identifier\n- AC-4 PASS changed time rejected",
@@ -614,14 +615,17 @@ class DeliveryTest(WorkflowCase):
         self.cli(*check[:-1], self.base / "BA" / "first.md", "--export", cwd=self.work, ok=False)
         self.cli(*check[:6], "dev", *check[7:], "--export", cwd=self.work, ok=False)
         packet = json.loads(self.cli(*check, "--export", cwd=self.work).stdout)
-        data = dict(token=packet["token"], severity="CLEAR", verdict="PASS", ac="AC-1",
+        data = dict(token=packet["token"], cause="other", wrongState={"rows": 0, "staff": 1},
+                    severity="CLEAR", verdict="PASS", ac="AC-1",
                     wrong="Always show a success confirmation", distinguish="Compare saved rows against issued codes",
                     finding="Second claimant receives no extra confirmation", responsible="SA",
                     resolution="Reject the competing request without disclosing details",
                     alternative="REJECTED", consistent=True)
         target = self.base / "opinion.json"
         for patch in (dict(token="prior"), dict(consistent=False), dict(severity="INVALID"),
-                      dict(alternative="SURVIVES"), dict(ac="AC-99")):
+                      dict(alternative="SURVIVES"), dict(ac="AC-99"), dict(cause="details"),
+                      dict(wrongState={"staff": 1}), dict(wrongState={"rows": 1, "staff": 1}),
+                      dict(wrongState={"rows": 2, "staff": 1})):
             target.write_text(json.dumps({**data, **patch}))
             self.cli(*check, "--file", target, cwd=self.work, ok=False)
         target.write_text(json.dumps(data))
@@ -645,6 +649,13 @@ class DeliveryTest(WorkflowCase):
         self.assertIn("cross-check", self.prepare(ok=False).stderr)
         self.replace("created two rows", "created one row")
         self.prepare()
+        stages = self.registry()["tasks"]["t1"]["stage_seals"]
+        self.assertEqual(set(stages), {"BA", "SA", "QC"})
+        self.assertEqual(stages["SA"]["fields"], packet["fields"])
+        self.assertTrue(all(k.startswith("BA.") for k in stages["BA"]["fields"]))
+        for stage in stages.values():
+            self.assertEqual(workflow.digest(stage["fields"]), stage["sha256"])
+        self.cli("lessons", cwd=self.work)
 
     def test_in_flight_24_mvp_has_no_retroactive_format_requirements(self):
         self.begin()
