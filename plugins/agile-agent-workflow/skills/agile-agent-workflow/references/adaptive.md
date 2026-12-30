@@ -1,7 +1,8 @@
 # Routing, reusable decisions and evidence
 
-For MVP records with quality_version 29, after sealing the free reads apply
+For MVP records with quality_version 29 or 210, after sealing the free reads apply
 [the updated evidence rules](evidence-29.md) wherever they differ below.
+For 210 also apply [product review](product-210.md).
 
 Before assigning roles, inspect the brief, applicable existing decisions, tests and actual
 impact. Run `route --title TEXT --scope PATH` with the same optional `--intent`, `--mode`

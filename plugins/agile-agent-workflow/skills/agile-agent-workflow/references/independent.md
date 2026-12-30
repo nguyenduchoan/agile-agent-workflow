@@ -1,7 +1,8 @@
 # Independent review for benchmarks or high uncertainty
 
-For MVP records with quality_version 29, after sealing the free reads apply
+For MVP records with quality_version 29 or 210, after sealing the free reads apply
 [the updated evidence rules](evidence-29.md) wherever they differ below.
+For 210 also apply [product review](product-210.md).
 
 Use fresh, authorized agents. Give BA and SA separate empty directories and the identical
 verbatim brief, milestone and operational limits. No access to the other author, other
@@ -45,7 +46,8 @@ After BA hands off, the coordinator runs the following in the task worktree. Kee
 Share only the exported brief, scope, rules, boundary and criteria. Keep SA's analysis and all
 implementation files out of this step. Have QC write one line per tag in plan.md with
 `[positive] AC-n` and `[negative] AC-n` followed by a concrete input and expected result,
-plus `[oracle]` explaining how to distinguish a false success. Use one AC per case.
+plus `[oracle]` explaining how to distinguish a false success. Use one AC per case. Use each tag once. Leave supporting cases untagged.
+For 210 record a possible omission from the brief before inspecting the design.
 
 ```sh
 python3 .agents/skills/agile-agent-workflow/scripts/workflow.py qc-plan --id mvp --owner sa --export > "$QC/input.json"

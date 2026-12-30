@@ -3,7 +3,7 @@ name: agile-agent-workflow
 description: Use Agile Agent Workflow for vague customer briefs, product discovery, quick UI mockups, solution architecture, and multi-step Git changes. Guide BA, SA, Dev and QC through MVP, UAT or PROD with verifiable handoffs and isolated worktrees. Use in projects that adopt this workflow or when asked to set it up. Skip unrelated questions and trivial edits.
 license: MIT
 metadata:
-  version: "2.9.0"
+  version: "2.10.0"
   homepage: "https://github.com/nguyenduchoan/agile-agent-workflow"
 ---
 
@@ -29,15 +29,14 @@ For a new product or ambiguous objective, start as BA. Read [discovery](referenc
 Record the original brief, explore the service and compare competing options first. On implementation
 tasks reserve paths, then run `domain-discovery` as BA before writing a proposal. Only then give
 the customer a short playback, an end-to-end recommendation,
-a concrete exception and the few decisions that could change the plan. Show a rough mock only if it
-settles a real interaction question. Use the customer's language. Never turn a suggestion into consent.
+a concrete exception and the few decisions that could change the plan. For a new MVP sketch the primary interaction and test what a generic solution could miss. Use the customer's language. Never turn a suggestion into consent.
 
 Choose MVP, UAT or PROD from the requested outcome. If unclear, propose MVP for discovery, state
 the assumption and resolve material ambiguity before building. Analysis or mock only? Deliver that
 without starting a Git task or implying implementation approval. For product implementation, use
 `start` or `adopt` with `--milestone`. Follow [role handoffs](references/delivery.md) on each slice.
 After both free readings are sealed, follow [independent challenge](references/review-27.md).
-After free readings are sealed, for new MVPs all four roles read [Evidence rules](references/evidence-29.md), [Interaction checks](references/interaction-28.md) and [Decision checks](references/decisions-26.md) before filling the worksheet.
+After free readings are sealed, for new MVPs all four roles read [Product review](references/product-210.md), [Evidence rules](references/evidence-29.md), [Interaction checks](references/interaction-28.md) and [Decision checks](references/decisions-26.md) before filling the worksheet.
 
 BA, SA and QC must read [Business Review](references/business-review.md). BA covers first use,
 a complete business cycle and the product boundary. SA checks the design independently and runs

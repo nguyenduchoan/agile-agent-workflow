@@ -53,12 +53,12 @@ class DeliveryTest(WorkflowCase):
             "BA.operations": "Desk reconciles missing appointments. Pause on the first duplicate.",
             "SA.resilience": "Disable new bookings, retain reads, verify the booking count after restore.",
             "QC.readiness": "Alert and recovery exercise on synthetic records showed identical counts.",
-            "DEV.changes": "src/a.py covers AC-1 AC-2 AC-3 AC-4 using the slot fixture.\n"
+            "DEV.changes": "src/a.py covers AC-1 AC-2 AC-3 AC-4 using the slot fixture.\n[demo] AC-1 src/a.py | python3 src/a.py on local fixture | check the returned confirmation\n"
                            '[implemented] R1 AC-1 MATCH slotA {"rows": 1, "staff": 1}',
             "QC.business": "AC-3 lost reply replayed. Desk shows one row with the original code.",
             "QC.review": ('[observed] R1 AC-1 MATCH slotA {"rows": 1, "staff": 1}\n'
                           '[recheck] AC-1 | One row after single request | No empty ledger on success | Second clerk checked identifier | Failure left original staff unchanged\n'
-                          '[evidence] MODEL One fixture checked with no browser'),
+                          '[experience] AC-1 | Final selection reviewed carefully | Read back the exact confirmation | Refusal left prior selection intact | Isolated fixture without real participants\n[evidence] MODEL One fixture checked with no browser'),
             "QC.results": "- AC-1 PASS created one row\n- AC-2 PASS conflict hid customer data\n"
                           "- AC-3 PASS same identifier\n- AC-4 PASS changed time rejected",
         })
@@ -72,7 +72,7 @@ class DeliveryTest(WorkflowCase):
             self.replace("- [ ] AC-", "- [x] AC-")
             self.task(self.work, status="review")
             record = self.registry()["tasks"]["t1"]
-            if record.get("quality_version") == 29 and workflow.panel(record):
+            if record.get("quality_version") in (29, 210) and workflow.panel(record):
                 args = ("verify", "--id", "t1", "--owner", self.owner, "--label", "paired controls")
                 self.cli(*args, "--result", "PASS", cwd=self.work, ok=False)
                 self.cli(*args, "--run", sys.executable, "-c", "print('OK')", cwd=self.work, ok=False)
@@ -80,7 +80,12 @@ class DeliveryTest(WorkflowCase):
     for rows, outcome in [(1, 'CLEAN'), (wrong, 'REJECT')]:
         assert (rows == 1) == (outcome == 'CLEAN')
         print('AAW_PROBE AC-1', label, 'rows-' + label, outcome)
+        import json
+        print('AAW_STATE AC-1', label, 'rows-' + label, outcome, json.dumps({'rows': rows, 'staff': 1}))
 """
+                if record.get("quality_version") == 210:
+                    self.cli(*args, "--run", sys.executable, "-c", run.replace("AAW_STATE ", "IGNORED "),
+                             cwd=self.work, ok=False)
                 gap = self.cli(*args, "--run", sys.executable, "-c", run + "print('AAW_GAP mismatch')",
                                cwd=self.work, ok=False)
                 self.assertEqual(json.loads(gap.stdout)["result"], "FAIL")

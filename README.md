@@ -4,7 +4,7 @@
 
 [Tiếng Việt](README.vi.md) · [Agent instructions](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [MIT license](LICENSE)
 
-**Public preview 2.9.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
+**Public preview 2.10.0** · [Give feedback](https://github.com/nguyenduchoan/agile-agent-workflow/issues)
 
 Use `$agile-agent-workflow` in Codex or `/agile-agent-workflow` as a project skill in Claude Code.
 Reserve files, assign Git worktrees and verify changes with one or more coding agents.
@@ -12,6 +12,13 @@ The tools also work from the command line with Git and the Python standard libra
 No hosted coordination service or global configuration is required.
 
 [Install](#install-in-a-project) · [Upgrade](#upgrading-an-existing-project) · [After pulling](#after-pulling-a-project) · [First task](#first-task) · [Plugin preview](brand/README.md)
+
+## New in 2.10
+
+[Product review](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/product-210.md) traces one distinctive user task through a sketch,
+an alternative, a runnable demo and a fresh check. New browser MVPs need browser
+evidence before close. Probe states are checked against both sealed reviews.
+Measure omissions separately from test detection. Existing tasks and LIGHT keep their rules.
 
 ## New in 2.9
 

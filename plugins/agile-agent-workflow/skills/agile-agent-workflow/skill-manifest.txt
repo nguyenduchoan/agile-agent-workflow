@@ -19,6 +19,7 @@ references/interaction-28.md
 references/lifecycle.md
 references/multi-agent.md
 references/policy.md
+references/product-210.md
 references/review-27.md
 references/troubleshooting.md
 scripts/init.py

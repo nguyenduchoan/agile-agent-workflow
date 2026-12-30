@@ -1,7 +1,8 @@
 # Interaction checks for new MVPs · 2.8
 
-For MVP records with quality_version 29, after sealing the free reads apply
+For MVP records with quality_version 29 or 210, after sealing the free reads apply
 [the updated evidence rules](evidence-29.md) wherever they differ below.
+For 210 also apply [product review](product-210.md).
 
 After free readings have been sealed, apply these checks alongside decisions-26.md and review-27.md.
 No new sections. Put each tag on its own line in the named field. Each pipe-delimited part after

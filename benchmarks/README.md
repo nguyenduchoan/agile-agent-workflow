@@ -1,5 +1,29 @@
 # Thử nghiệm Agile Agent Workflow
 
+## Bản 2.10
+
+[Đánh giá sản phẩm và độ nhạy](product.py) chạy độc lập với điểm hồ sơ.
+Giữ đề, khóa, phiếu, dữ liệu, chương trình thử và bản chụp trong thư mục riêng.
+Khóa tiêu chí, loại lỗi và mức trọng yếu trước khi mở bài. Đổi đề đã công bố.
+
+```sh
+python3 -B benchmarks/product.py product "$PRIVATE/product-key.json" "$PRIVATE/ballots.json"
+python3 -B benchmarks/product.py faults "$PRIVATE/key.json" "$PRIVATE/dev.json" "$PRIVATE/qc.json"
+```
+
+- Khóa sản phẩm là đối tượng JSON ánh xạ từng mã năng lực tới boolean chỉ mức trọng yếu.
+  Phiếu là mảng đối tượng có `judge` duy nhất và `items` theo mã, mỗi mục có `result`
+  (`PASS`, `GAP`, `UNKNOWN`) và `basis` ghi bằng chứng. Báo riêng mâu thuẫn và thiếu phiếu.
+- Khóa lỗi ánh xạ từng mã lỗi tới `scope` (`contract` hoặc `defensive`), `critical` kiểu
+  boolean và `effect` mô tả lỗi. Hai bộ kết quả cùng ánh xạ theo mã, mỗi mục có
+  `clean` (`PASS`, `FAIL`, `UNKNOWN`), `mutant` (`PASS`, `ASSERTION`, `UNKNOWN`).
+  Khi xác nhận phép thử bắt đúng lỗi, ghi `ASSERTION` với `effect` khớp khóa.
+  Lỗi môi trường, sai triệu chứng, hết giờ hoặc thiếu đối chứng đều chưa đủ kết luận.
+  Chỉ tính bắt chung khi cả hai bộ có kết quả xác định và ít nhất một bộ phát hiện.
+- Báo cả tử số và mẫu số, phần giao và phần riêng, số lỗi trọng yếu còn mở.
+  Thử lại trên bản sao sạch đã ghim mã nguồn và bộ kiểm. Trình tổng hợp không tự
+  xác minh nguyên nhân thất bại. Dùng [assess.py](assess.py) cho bài phân loại quyết định.
+
 ## Bản 2.8
 
 [Báo cáo](v28/REPORT.vi.md) · [Thang chấm](v28/rubric.md) · [Bốn đợt chấm mù](v28/blind.py)

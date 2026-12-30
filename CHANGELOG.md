@@ -1,5 +1,11 @@
 # Changelog
 
+## Agile Agent Workflow 2.10.0 - Unreleased
+
+- Connect a beneficiary task, a design walkthrough, an in-scope demo and independent observations on new MVPs.
+- Require browser evidence for web delivery. Cross-check independent probe outputs against the sealed maps.
+- Add separate offline product and paired fault evaluations. Keep active records and maintenance routing intact.
+
 ## Agile Agent Workflow 2.9.0 - Unreleased
 
 - Test alternative decisions and incremental value after independent readings.

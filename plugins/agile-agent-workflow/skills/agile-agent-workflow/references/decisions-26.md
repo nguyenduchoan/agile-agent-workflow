@@ -1,7 +1,8 @@
 # Review an MVP decision / Đối chiếu quyết định MVP
 
-For MVP records with quality_version 29, after sealing the free reads apply
+For MVP records with quality_version 29 or 210, after sealing the free reads apply
 [the updated evidence rules](evidence-29.md) wherever they differ below.
+For 210 also apply [product review](product-210.md).
 
 Applies to new MVPs only. Use the customer's language. Keep each tag on one visible line, with
 at least four distinct words of evidence, outside fences and comments. Identifiers use ASCII

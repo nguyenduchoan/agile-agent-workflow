@@ -145,6 +145,8 @@ giờ khác và xác nhận lại. Nếu mất phản hồi, khách kiểm tra l
 
 ### BA.mock
 
+[experience] AC-1 OTHER | Khách cần biết lịch nào đã chắc chắn | Dùng phiếu thử để đối chiếu giờ đã nhận với lịch quầy | Chỉ nhận yêu cầu vẫn có thể khiến khách đến nhầm
+
 Màn chọn giờ cần ba trạng thái để phân biệt chọn tạm, đã xác nhận và hết chỗ.
 Dùng bản phác trong phần phản hồi đầu tiên cho AC-1 và AC-2. Khi mạng chập chờn, hiển thị
 “Chưa rõ kết quả · Kiểm tra lại” cho AC-3. Không để khách hiểu nhầm đã có lịch.
@@ -217,6 +219,8 @@ Khóa theo mã ca cố định gây khó khi dịch vụ kéo dài qua hai ca. T
 tách khoảng chiếm dụng theo nhân viên, chuyển dữ liệu hẹn cũ và kiểm tra giao nhau trước khi mở bán.
 
 ### SA.design
+
+[walkthrough] AC-1 | Chọn giờ rồi xem phiếu xác nhận cùng mã | Gọi trực tiếp để lấy cùng kết quả | Giữ cách gọi nếu người dùng vẫn phải hỏi lại
 
 Giả lập dự án mới dùng một ứng dụng và cơ sở dữ liệu quan hệ. Chọn một giao dịch trên kho lịch
 dùng chung thay vì thêm dịch vụ khóa riêng. Mỗi ca có một định danh trong lịch nhân viên.

@@ -4,7 +4,7 @@
 
 [English guide](README.md) · [Hướng dẫn cho trợ lý](plugins/agile-agent-workflow/skills/agile-agent-workflow/SKILL.md) · [Giấy phép MIT](LICENSE)
 
-**Bản thử nghiệm công khai 2.9.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
+**Bản thử nghiệm công khai 2.10.0.** Gọi `$agile-agent-workflow` trong Codex hoặc `/agile-agent-workflow` khi cài vào dự án dùng Claude Code.
 Mỗi công việc có một người phụ trách, một thư mục Git riêng và kết quả kiểm chứng trước khi gộp mã.
 Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ điều phối.
 
@@ -12,6 +12,13 @@ Có thể dùng trực tiếp bằng dòng lệnh. Không cần máy chủ đi�
 
 Bản [tiện ích thử nghiệm](plugins/agile-agent-workflow) dùng chung tên và biểu tượng cho Codex và Claude Code.
 Có thể [xem bộ nhận diện](brand/README.md) và thử trên máy trong thời gian thu thập phản hồi.
+
+## Có gì mới ở bản 2.10
+
+[Đánh giá sản phẩm](plugins/agile-agent-workflow/skills/agile-agent-workflow/references/product-210.md) theo sát một nhu cầu đặc trưng từ phác thảo,
+phương án thay thế đến bản chạy thử và kiểm tra độc lập. MVP web mới cần bằng chứng
+trình duyệt trước khi đóng. Đối chiếu trạng thái kiểm thử với hai phản biện đã khóa.
+Đo riêng nhu cầu bỏ sót và khả năng bắt lỗi. Giữ quy tắc cũ cho hồ sơ đang chạy và LIGHT.
 
 ## Có gì mới ở bản 2.9
 
