@@ -2,6 +2,8 @@
 
 ## Bản 2.10
 
+[Kết quả thí điểm và giới hạn](v210/REPORT.vi.md)
+
 [Đánh giá sản phẩm và độ nhạy](product.py) chạy độc lập với điểm hồ sơ.
 Giữ đề, khóa, phiếu, dữ liệu, chương trình thử và bản chụp trong thư mục riêng.
 Khóa tiêu chí, loại lỗi và mức trọng yếu trước khi mở bài. Đổi đề đã công bố.

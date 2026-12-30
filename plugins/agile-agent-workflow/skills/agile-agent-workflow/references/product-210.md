@@ -59,6 +59,9 @@ The path is relative to the worktree and within scope. Use a script or README
 with actual instructions for a service. Never auto-execute a command from text.
 Check what is promised by each visible control. Include one input unique to an
 alternate path and one nonmatch. Consider equivalent inputs from different sources.
+Follow visible links in both directions when available. Assert the destination itself
+and its context, including after reopening when promised. Matching labels, correct
+storage and a fresh search cannot verify the action taken by a control.
 
 QC, compare the final intent (including changing one's mind), preview, exact meaning
 of the response, persisted result and affected bystanders. Test an interruption
