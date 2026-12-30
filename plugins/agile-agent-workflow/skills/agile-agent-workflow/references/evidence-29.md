@@ -78,3 +78,11 @@ revision. CLI checks structure only. Without evidence keep PENDING. Report brows
 usability, value and approval separately. DOM simulation cannot establish focus,
 readability, real interaction, user benefit or consent. Run browser checks only
 where relevant, record the evidence level and leave unobserved claims at defaults.
+
+## Disclosure boundary
+
+Routine task output omits the contents of the independent second opinion. The
+coordinator shares the explicit qc-review response only with the authorized reviewer
+and decision owner. Withhold full status, the registry and QC checks from Dev.
+This is output minimization. Enforce actual isolation with separate workspaces
+and permissions where required. The original reviewer keeps the plan and opinion.

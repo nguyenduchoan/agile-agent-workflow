@@ -10,6 +10,15 @@ class EvidenceTest(unittest.TestCase):
         self.doc = worksheet()
         self.record = {"quality_version": 29}
 
+    def test_handoff_does_not_disclose_the_private_opinion(self):
+        review = dict(owner="reviewer", token="binding", verdict="PASS", at="timestamp",
+                      evidence={"wrongState": {"hidden": "probe"}}, future="private")
+        self.record["second_opinion"] = review
+        public = wf.public(self.record)["second_opinion"]
+        self.assertEqual(public, dict(owner="reviewer", token="binding", verdict="PASS", at="timestamp"))
+        self.assertIn("evidence", self.record["second_opinion"])
+        self.assertEqual(wf.public(dict(self.record, quality_version=28))["second_opinion"], review)
+
     def test_choices_incremental_and_qualitative(self):
         wf.validate_exploration(self.doc, 29)
         old = self.doc["BA.signals"]

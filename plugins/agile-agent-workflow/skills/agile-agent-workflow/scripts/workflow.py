@@ -1451,6 +1451,10 @@ def public(record):
     output.pop("stage_seals", None)
     output.pop("reviewed", None)
     output.pop("initial_proposal", None)
+    if record.get("quality_version") == 29 and "second_opinion" in record:
+        # Keep the independent probe private on routine handoffs and status.
+        output["second_opinion"] = {k: v for k, v in record["second_opinion"].items()
+                                    if k in {"owner", "token", "verdict", "at"}}
     if "domain_discovery" in record:
         output["domain_discovery"] = len(record["domain_discovery"])
     return output
