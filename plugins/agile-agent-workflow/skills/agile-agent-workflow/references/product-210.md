@@ -1,6 +1,6 @@
 # Product review for new MVPs · 2.10
 
-Use after free readings, on MVP records with `quality_version=210`. Keep the 2.9
+Use after free readings, on MVP records with `quality_version` 210 or 211. For 211 add [continuity checks](continuity-211.md). Keep the 2.9
 evidence rules. This adds no stage to LIGHT, DELTA, UAT, PROD or older tasks.
 Write in the customer's language. Replace repeated prose in the existing fields.
 Keep each tagged line outside comments and code fences. Use distinct, concrete

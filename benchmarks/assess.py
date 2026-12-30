@@ -89,6 +89,82 @@ def score(key, answers):
                 false_actions={a: sum(row[a] for k, row in cells.items() if k != a) for a in cells})
 
 
+def field_parity(stage, packets):
+    """Check presence and symmetry before a BA or SA packet is shown to a judge."""
+    anchors = {"BA.brief", "BA.scope", "BA.rules", "BA.criteria", "BA.signals",
+               "BA.decisions", "BA.mock", "BA.experiment"}
+    require(stage in ("BA", "SA") and isinstance(packets, list) and len(packets) >= 2,
+            "Need at least two field maps for one stage")
+    prefixes = ("BA.",)
+    if stage == "SA":
+        prefixes = ("BA.", "SA.")
+        anchors.update({"SA.design", "SA.challenge", "SA.comparison", "SA.checks"})
+    first = None
+    for packet in packets:
+        require(isinstance(packet, dict), "Expected a field map")
+        fields = packet.get("fields", packet)
+        require(isinstance(fields, dict) and anchors <= fields.keys(),
+                "Incomplete stage evidence. A reduced planning export cannot be graded as a full reading")
+        require(all(text(k) and k.startswith(prefixes) and text(v) for k, v in fields.items()),
+                "Unexpected role or blank content")
+        if first is None:
+            first = fields
+        require(fields.keys() == first.keys(), "Compared packets expose different fields")
+        require(fields["BA.brief"] == first["BA.brief"], "Compared packets have different briefs")
+    return dict(stage=stage, packets=len(packets), fields=len(first))
+
+
+
+
+def reviewed_scores(key, opinions, arms):
+    """Only unanimous, complete panels override a reviewed item in a separate analysis."""
+    require(isinstance(arms, dict) and len(arms) == 2 and all(text(x) for x in arms), "Need two arms")
+    frozen = {label: score(key, ballots) for label, ballots in arms.items()}
+    require(isinstance(opinions, dict) and set(opinions) == {"panel", "items"}, "Missing review plan")
+    panel, items = opinions["panel"], opinions["items"]
+    require(isinstance(panel, list) and len(panel) >= 3 and all(text(x) for x in panel)
+            and len({x.strip().casefold() for x in panel}) == len(panel), "Need distinct reviewers")
+    require(isinstance(items, dict) and items and items.keys() <= key.keys(), "Unknown review item")
+    selected = dict(key)
+    counts = Counter()
+    withheld_critical = 0
+    for code, votes in items.items():
+        require(isinstance(votes, dict) and votes.keys() <= set(panel), "Unknown reviewer")
+        levels = set()
+        for vote in votes.values():
+            require(isinstance(vote, dict) and text(vote.get("reason")) and text(vote.get("severity"))
+                    and vote["severity"] in (*VERDICT, "AMBIGUOUS"), "Malformed review")
+            levels.add(vote["severity"])
+        if votes.keys() != set(panel):
+            status = "incomplete"
+        elif len(levels) > 1:
+            status = "split"
+        elif "AMBIGUOUS" in levels:
+            status = "ambiguous"
+        else:
+            level = next(iter(levels))
+            status = "confirmed" if level == key[code]["severity"] else "changed"
+            selected[code] = dict(key[code], severity=level)
+        counts[status] += 1
+        if status in ("incomplete", "split", "ambiguous"):
+            withheld_critical += int(key[code]["critical"])
+            selected[code] = dict(severity="AMBIGUOUS", critical=False)
+    adjusted = {label: score(selected, ballots) for label, ballots in arms.items()}
+    # A missing ballot or a withheld critical case must not silently produce a winner.
+    def difference(results):
+        left, right = results.values()
+        if not left["presented"] or any(r["unresolved"] for r in results.values()):
+            return None
+        return left["severity_correct"] - right["severity_correct"]
+    old, new = difference(frozen), difference(adjusted)
+    return dict(frozen=frozen, reviewed=adjusted, decisions=dict(counts), reviewers=len(panel),
+                reviewed_items=len(items), untouched=len(key) - len(items),
+                withheld_critical=withheld_critical,
+                order_reversed=None if withheld_critical or old is None or new is None else old * new < 0)
+
+
+
+
 def unique(items):
     result = dict(items)
     require(len(result) == len(items), "Duplicate JSON key")
@@ -106,9 +182,23 @@ def main():
     report = commands.add_parser("score")
     report.add_argument("key")
     report.add_argument("answers")
+    review = commands.add_parser("adjudicate")
+    review.add_argument("key")
+    review.add_argument("opinions")
+    review.add_argument("arms")
+    parity = commands.add_parser("check-fields")
+    parity.add_argument("stage", choices=("BA", "SA"))
+    parity.add_argument("packets", nargs="+")
     args = parser.parse_args()
     try:
-        result = allocate(load(args.pairs)) if args.command == "allocate" else score(load(args.key), load(args.answers))
+        if args.command == "allocate":
+            result = allocate(load(args.pairs))
+        elif args.command == "score":
+            result = score(load(args.key), load(args.answers))
+        elif args.command == "check-fields":
+            result = field_parity(args.stage, [load(path) for path in args.packets])
+        else:
+            result = reviewed_scores(load(args.key), load(args.opinions), load(args.arms))
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, sort_keys=True, indent=2))

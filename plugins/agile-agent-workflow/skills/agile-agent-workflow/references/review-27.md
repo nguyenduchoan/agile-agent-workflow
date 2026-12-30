@@ -1,8 +1,8 @@
 # Independent MVP challenge · 2.7
 
-For MVP records with quality_version 29 or 210, after sealing the free reads apply
+For MVP records with quality_version 29, 210 or 211, after sealing the free reads apply
 [the updated evidence rules](evidence-29.md) wherever they differ below.
-For 210 also apply [product review](product-210.md).
+For 210 and 211 also apply [product review](product-210.md).
 
 Use only after free first reads. Keep old answers and evaluation criteria out of the project.
 Each author saves an unstructured first.md, no tags required. Seal both before sharing any

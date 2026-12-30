@@ -250,4 +250,4 @@ class AdaptiveTest(WorkflowCase):
             self.cli("seal", "--role", role, "--owner", owner, "--brief", "Build an app", "--directory", folder)
             paths.extend(["--" + role.lower() + "-note", folder / "receipt.json"])
         out = json.loads(self.cli(*self.start_args(), "--milestone", "MVP", *paths).stdout)
-        self.assertEqual(out["quality_version"], 210)
+        self.assertEqual(out["quality_version"], 211)

@@ -72,7 +72,7 @@ class DeliveryTest(WorkflowCase):
             self.replace("- [ ] AC-", "- [x] AC-")
             self.task(self.work, status="review")
             record = self.registry()["tasks"]["t1"]
-            if record.get("quality_version") in (29, 210) and workflow.panel(record):
+            if record.get("quality_version") in (29, 210, 211) and workflow.panel(record):
                 args = ("verify", "--id", "t1", "--owner", self.owner, "--label", "paired controls")
                 self.cli(*args, "--result", "PASS", cwd=self.work, ok=False)
                 self.cli(*args, "--run", sys.executable, "-c", "print('OK')", cwd=self.work, ok=False)
@@ -83,7 +83,10 @@ class DeliveryTest(WorkflowCase):
         import json
         print('AAW_STATE AC-1', label, 'rows-' + label, outcome, json.dumps({'rows': rows, 'staff': 1}))
 """
-                if record.get("quality_version") == 210:
+                if record.get("quality_version") == 211:
+                    self.cli(*args, "--run", sys.executable, "-c", run, cwd=self.work, ok=False)
+                    run += "print('AAW_VISIT AC-1 OPEN request receipt')\n"
+                if record.get("quality_version") in (210, 211):
                     self.cli(*args, "--run", sys.executable, "-c", run.replace("AAW_STATE ", "IGNORED "),
                              cwd=self.work, ok=False)
                 gap = self.cli(*args, "--run", sys.executable, "-c", run + "print('AAW_GAP mismatch')",

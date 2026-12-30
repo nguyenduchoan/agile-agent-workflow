@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover - native Windows
     fcntl = None
     import msvcrt
 
-__version__ = "2.10.0"
+__version__ = "2.11.0"
 
 SKILL_NAME = "agile-agent-workflow"
 LEGACY_SKILL_NAME = "agile-software-delivery"
@@ -678,8 +678,8 @@ def delivery_body(milestone, language):
     for role in ROLES:
         lines.append("## " + role + " · " + milestone)
         if role == "BA" and milestone == "MVP":
-            lines.append(("Read references/product-210.md + references/evidence-29.md + references/interaction-28.md + references/review-27.md + references/decisions-26.md. Phase 1 · Run domain-discovery after BA.signals, before editing the proposal.",
-                          "Đọc references/product-210.md + references/evidence-29.md + references/interaction-28.md + references/review-27.md + references/decisions-26.md. Bước 1 · Chạy domain-discovery sau BA.signals, trước khi viết đề xuất.")[index])
+            lines.append(("Read references/continuity-211.md + references/product-210.md + references/evidence-29.md + references/interaction-28.md + references/review-27.md + references/decisions-26.md. Phase 1 · Run domain-discovery after BA.signals, before editing the proposal.",
+                          "Đọc references/continuity-211.md + references/product-210.md + references/evidence-29.md + references/interaction-28.md + references/review-27.md + references/decisions-26.md. Bước 1 · Chạy domain-discovery sau BA.signals, trước khi viết đề xuất.")[index])
         for name, prompts in delivery_fields(milestone).items():
             if milestone == "MVP" and role == "BA" and name == "BA.problem":
                 lines.append(("## BA · 2 · MVP proposal", "## BA · 2 · Đề xuất MVP")[index])
@@ -841,7 +841,7 @@ def validate_exploration(sections, version=None):
     tagged(sections, "BA.capabilities", "loss")
     value = one_line(sections["BA.signals"], "value")
     formula = value.translate(str.maketrans({"×": "*", "−": "-", "≥": ">=", "≤": "<="}))
-    if version in (29, 210):
+    if version in (29, 210, 211):
         choices = evidence_parts(sections, "BA.signals", "switch", 5)
         require(len(set(choices[0].casefold().split())) >= 3, "Give both observations for [switch]")
         if value.startswith("NOT_VALIDATED "):
@@ -988,15 +988,65 @@ def probe_receipts(record, sections, lines):
     return {"ac": ac, "pairs": received, "design": record["second_opinion"]["token"]}
 
 
+def journey_steps(sections, ac):
+    """Compile the sealed use of an actual control into ordered, directed observations."""
+    header = evidence_parts(sections, "SA.design", "journey", 4)[0].split()
+    require(len(header) == 5 and header[0] == ac and header[1] in ("BOTH", "ONE", "RESULT")
+            and header[2] in ("LIVE", "REOPEN") and all(ID.fullmatch(t) for t in header[3:])
+            and header[3].casefold() != header[4].casefold(),
+            "SA.design [journey] needs the experience AC, direction, persistence and distinct aliases")
+    _, direction, lifetime, start, end = header
+    for alias in (start, end):
+        check_credentials(alias, "journey")
+    steps = [("OPEN", start, end)]
+    if lifetime == "REOPEN":
+        steps.append(("RELOAD", end, end))
+    if direction == "BOTH":
+        steps.append(("BACK", end, start))
+        if lifetime == "REOPEN":
+            steps.append(("RESTORE", start, start))
+    return [("AAW_VISIT", ac, *step) for step in steps]
+
+
+def visit_receipt(sections, lines):
+    """Only digests and the exercised steps enter the registry. Never execute worksheet text."""
+    tag = evidence_parts(sections, "BA.mock", "experience", 4)[0].split()
+    require(len(tag) == 2, "Missing experience AC")
+    steps = journey_steps(sections, tag[0])
+    require([tuple(line.split()) for line in lines] == steps,
+            "AAW_VISIT must follow the sealed journey with the actual endpoints in order")
+    return visit_summary(steps)
+
+
+def visit_summary(steps):
+    return {"ac": steps[0][1], "steps": [step[2] for step in steps], "sha256": digest(steps)}
+
+
+def continuity_checks(record, sections, proof, ac):
+    if record.get("quality_version") != 211:
+        return
+    require(evidence_parts(sections, "BA.mock", "distinction", 4)[0] == ac,
+            "BA.mock [distinction] must test the experience AC")
+    if "SA" in proof:
+        steps = journey_steps(sections, ac)
+        if "QC" in proof and panel(record):
+            receipt = record.get("checks", {}).get("QC", {}).get("visits")
+            require(receipt == visit_summary(steps),
+                    "Missing or stale independent journey evidence")
+
+
+
+
 def product_checks(record, sections, proof):
     """Trace the beneficiary task separately from the pivotal state transition."""
-    if record.get("quality_version") != 210:
+    if record.get("quality_version") not in (210, 211):
         return
     tag = evidence_parts(sections, "BA.mock", "experience", 4)[0].split()
     criteria = set(re.findall(r"(?m)^- \[[ xX]\] (AC-[1-9]\d*) ", sections["BA.criteria"]))
     require(len(tag) == 2 and tag[0] in criteria and tag[1] in ("WEB", "UI", "OTHER"),
             "BA.mock [experience] needs a current AC and WEB, UI or OTHER")
     ac, surface = tag
+    continuity_checks(record, sections, proof, ac)
     if "SA" in proof:
         require(evidence_parts(sections, "SA.design", "walkthrough", 4)[0] == ac,
                 "SA.design [walkthrough] must address the experience AC")
@@ -1016,7 +1066,7 @@ def product_checks(record, sections, proof):
 
 
 def require_demo(root, record, body, document):
-    if record.get("quality_version") != 210:
+    if record.get("quality_version") not in (210, 211):
         return
     entry = one_line(delivery_sections(body)["DEV.changes"], "demo").split("|", 1)[0].split(maxsplit=1)[1].strip()
     path = managed_path(root, entry)
@@ -1048,7 +1098,7 @@ def probe_observations(record, sections, probes, lines):
 
 
 def interaction_checks(record, sections, proof):
-    if record.get("quality_version") not in (28, 29, 210):
+    if record.get("quality_version") not in (28, 29, 210, 211):
         return
     _, ac, _, after = read_contract(sections)
     original = json.loads(one_line(sections["BA.rules"], "contract").split(maxsplit=3)[3])
@@ -1067,7 +1117,7 @@ def interaction_checks(record, sections, proof):
             all(type(failure[k]) is type(before[k]) for k in before) and
             all(digest(failure[k]) == digest(before[k]) for k in original["keep"]),
             "Failure must cover all facts and preserve invariant keys")
-    if record["quality_version"] in (29, 210):
+    if record["quality_version"] in (29, 210, 211):
         state_semantics(sections, original, failure)
     resume = evidence_parts(sections, "BA.flow", "resume", 5)
     require(resume[0] in ac_ids(sections["BA.criteria"]), "Unknown AC in [resume]")
@@ -1084,7 +1134,7 @@ def interaction_checks(record, sections, proof):
     require(probe[0] == ac, "Mutation must name the pivotal AC")
     wrong = json.loads(one_line(sections["SA.challenge"], "wrong-state"), object_pairs_hook=unique_object)
     mutation(sections, wrong)
-    if record["quality_version"] in (29, 210):
+    if record["quality_version"] in (29, 210, 211):
         state_semantics(sections, original, failure, wrong)
         evidence_parts(sections, "SA.challenge", "decision", 3)
     if "QC" in proof:
@@ -1109,7 +1159,7 @@ def review_summary(records):
     counts = {}
     totals = {}
     for record in records:
-        if record.get("quality_version") not in (28, 29, 210):
+        if record.get("quality_version") not in (28, 29, 210, 211):
             continue
         for e in record["events"]:
             role = e.get("from_role")
@@ -1124,7 +1174,7 @@ def review_summary(records):
 
 
 def freeze_stage(record, body, role):
-    if record.get("quality_version") in (28, 29, 210):
+    if record.get("quality_version") in (28, 29, 210, 211):
         fields = reading(delivery_sections(body), role)["fields"]
         snapshots = record.setdefault("stage_seals", {})
         snapshots.setdefault(role, dict(at=now(), sha256=digest(fields), fields=fields))
@@ -1153,7 +1203,7 @@ def check_consequence(record, sections, proof):
         evidence = tagged(sections, "QC.review", "evidence")["evidence"].split()[0]
         require(evidence in ("MODEL", "SIMULATED", "BROWSER", "USER"), "Declare evidence level")
         outcomes = record.get("checks", {}).get("QC", {}).get("outcomes", {})
-        if record.get("quality_version") in (29, 210):
+        if record.get("quality_version") in (29, 210, 211):
             approval_evidence(outcomes)
         if evidence in ("BROWSER", "USER"):
             require(outcomes.get("browser", "").startswith("PASS "), "Missing real browser evidence")
@@ -1187,7 +1237,7 @@ def reading(sections, role):
 
 
 def require_reading(record, sections, role):
-    if not (record.get("independent") and record.get("quality_version") in (26, 27, 28, 29, 210)):
+    if not (record.get("independent") and record.get("quality_version") in (26, 27, 28, 29, 210, 211)):
         return
     key = "SA.challenge" if role == "SA" else "QC.review"
     parts = [s.strip() for s in one_line(sections[key], "audit").split("|")]
@@ -1203,6 +1253,10 @@ for _key, _tags in {"BA.flow": "[resume]", "BA.decisions": "[depends]", "BA.rule
     DECISIONS[_key] = tuple(t + extra for t in DECISIONS.get(_key, ("", "")))
 
 
+for _field, _tag in (("BA.mock", "[distinction]"), ("SA.design", "[journey]"), ("QC.review", "AAW_VISIT")):
+    DECISIONS[_field] = tuple(t + " " + _tag + " · continuity-211.md." for t in DECISIONS[_field])
+
+
 for _field, _extra in DECISIONS.items():
     QUALITY[_field] = tuple((old + " " + new).strip()
                             for old, new in zip(QUALITY.get(_field, ("", "")), _extra))
@@ -1211,7 +1265,7 @@ for _field, _extra in DECISIONS.items():
 # Independent MVPs: the QC plan precedes disclosure of the design. The second
 # opinion binds the complete candidate and the original first read, not only tags.
 def panel(record):
-    return record.get("quality_version") in (27, 28, 29, 210) and bool(record.get("independent"))
+    return record.get("quality_version") in (27, 28, 29, 210, 211) and bool(record.get("independent"))
 
 
 def review_key(record, sections):
@@ -1239,12 +1293,12 @@ def decision_check(record, sections, data, first):
             "Name the decision owner")
     require(hashlib.sha256(first).hexdigest() == record["independent"]["SA"]["sha256"],
             "SA first read mismatch")
-    if record.get("quality_version") in (28, 29, 210):
+    if record.get("quality_version") in (28, 29, 210, 211):
         require(isinstance(data.get("cause"), str) and data["cause"] in LESSONS,
                 "Name a general cause for the review")
         if data["verdict"] == "PASS":
             mutation(sections, data.get("wrongState"))
-            if record["quality_version"] in (29, 210):
+            if record["quality_version"] in (29, 210, 211):
                 original = json.loads(one_line(sections["BA.rules"], "contract").split(maxsplit=3)[3])
                 failure = json.loads(one_line(sections["BA.rules"], "effects"))["failure"]
                 state_semantics(sections, original, failure, data["wrongState"])
@@ -1329,7 +1383,7 @@ def quality_review(record, sections, proof):
         if role in proof:
             value = tagged(sections, field, key)[key]
             visible = "\n".join(v for k, v in sections.items() if k.startswith(role + "."))
-            require(value.split()[:3] == [name, ac, "MATCH"] and (record.get("quality_version") in (26, 27, 28, 29, 210) or len(value.split()) >= 7)
+            require(value.split()[:3] == [name, ac, "MATCH"] and (record.get("quality_version") in (26, 27, 28, 29, 210, 211) or len(value.split()) >= 7)
                     and not re.search(r"\b(?:CONFLICT|MISMATCH|BLOCKER)\b", visible),
                     field + " rule, AC or surface conflict. Return for review")
     if record.get("independent"):
@@ -1433,10 +1487,10 @@ def reviewed_delivery(record, metadata, body, through, deciding=False):
             require(all(value != answer for field, value in other.items() if field != key),
                     t("delivery_fields", fields=key))
         proof["SA"] = digest([proof["SA"], answers])
-    if discovery and record.get("quality_version") in (25, 26, 27, 28, 29, 210):
+    if discovery and record.get("quality_version") in (25, 26, 27, 28, 29, 210, 211):
         sections = delivery_sections(body)
         quality_review(record, sections, proof)
-        if record["quality_version"] in (26, 27, 28, 29, 210):
+        if record["quality_version"] in (26, 27, 28, 29, 210, 211):
             check_consequence(record, sections, proof)
             interaction_checks(record, sections, proof)
             product_checks(record, sections, proof)
@@ -1518,7 +1572,7 @@ def public(record):
     output.pop("stage_seals", None)
     output.pop("reviewed", None)
     output.pop("initial_proposal", None)
-    if record.get("quality_version") in (29, 210) and "second_opinion" in record:
+    if record.get("quality_version") in (29, 210, 211) and "second_opinion" in record:
         # Keep the independent probe private on routine handoffs and status.
         output["second_opinion"] = {k: v for k, v in record["second_opinion"].items()
                                     if k in {"owner", "token", "verdict", "at"}}
@@ -2635,7 +2689,7 @@ class Workflow:
             record["reviewed"] = {}
             record["business_review"] = {"decision": "PENDING"}
             if milestone == "MVP":
-                record["quality_version"] = 210
+                record["quality_version"] = 211
                 record["domain_discovery"] = []
                 record["initial_proposal"] = proposal_digest(delivery_sections(body))
         add_event(record, args.command, owner=args.owner)
@@ -2744,14 +2798,16 @@ class Workflow:
         proof = dict(result=args.result, source=revision, owner=args.owner, scope=list(record["scope"]),
                      validation=summary, at=now(), outcomes=outcomes,
                      method="command" if args.run else "attestation")
-        if record.get("quality_version") in (29, 210):
+        if record.get("quality_version") in (29, 210, 211):
             approval_evidence(outcomes)
             if role == "QC" and panel(record) and args.result == "PASS":
                 require(args.run, "Independent QC needs verify --run with paired controls")
                 sections = delivery_sections(body)
                 proof["probes"] = probe_receipts(record, sections, args.probes)
-                if record["quality_version"] == 210:
+                if record["quality_version"] in (210, 211):
                     proof["observations"] = probe_observations(record, sections, proof["probes"], args.states)
+                if record["quality_version"] == 211:
+                    proof["visits"] = visit_receipt(sections, args.visits)
         if args.label:
             write_text(path, task_text(metadata, body))
         record.setdefault("checks", {})[role] = proof
@@ -2769,9 +2825,9 @@ class Workflow:
         self.scope_check(record)
         sections = delivery_sections(body)
         discovery_evidence(sections)
-        if record.get("quality_version") in (25, 26, 27, 28, 29, 210):
+        if record.get("quality_version") in (25, 26, 27, 28, 29, 210, 211):
             discovery_quality(sections)
-            if record["quality_version"] in (26, 27, 28, 29, 210):
+            if record["quality_version"] in (26, 27, 28, 29, 210, 211):
                 validate_exploration(sections, record.get("quality_version"))
         if record.get("independent"):
             require(record["owner"] == record["independent"]["BA"]["owner"], "Independent BA required")
@@ -2788,13 +2844,13 @@ class Workflow:
     def cross_check(self, args, data):
         record = self.owned(data, args.id, args.owner)
         role = record.get("role")
-        require(record.get("quality_version") in (26, 27, 28, 29, 210) and role in ("SA", "QC"), "Review as SA or QC")
+        require(record.get("quality_version") in (26, 27, 28, 29, 210, 211) and role in ("SA", "QC"), "Review as SA or QC")
         _, body = parse_task(read_text(managed_path(self.root, self.document(args.id))))
         return reading(delivery_sections(body), role)
 
     def qc_plan(self, args, data):
         record = self.owned(data, args.id, args.owner)
-        require(record.get("quality_version") in (25, 26, 27, 28, 29, 210) and record.get("independent")
+        require(record.get("quality_version") in (25, 26, 27, 28, 29, 210, 211) and record.get("independent")
                 and record["role"] == "SA" and record["status"] == "in_progress",
                 "Use qc-plan after independent BA handoff, before business-review")
         path = managed_path(self.root, self.document(args.id))
@@ -2881,7 +2937,7 @@ class Workflow:
             require(not FAILED_RESULT.search(reason) and not re.search(r"\bBLOCKER\b", reason), t("br_args"))
             self.scope_check(record)
             proof = reviewed_delivery(record, metadata, body, "SA", deciding=True)
-            if record.get("quality_version") in (25, 26, 27, 28, 29, 210):
+            if record.get("quality_version") in (25, 26, 27, 28, 29, 210, 211):
                 require(len(set(re.findall(r"\w+", reason.casefold()))) >= 6,
                         "Explain the business-review decision with concrete evidence")
             require_panel(record, delivery_sections(body))
@@ -3050,8 +3106,8 @@ class Workflow:
             record["plan"] = classify(metadata["title"], record["scope"], self.policy,
                                       record["plan"]["intent"], level, record.get("milestone"),
                                       impacts=record["plan"].get("impacts", []))
-        if record.get("quality_version") in (25, 26, 27, 28, 29, 210) and "domain_discovery" in record:
-            if record["quality_version"] in (26, 27, 28, 29, 210):
+        if record.get("quality_version") in (25, 26, 27, 28, 29, 210, 211) and "domain_discovery" in record:
+            if record["quality_version"] in (26, 27, 28, 29, 210, 211):
                 record["evidence_level"] = one_line(delivery_sections(body)["QC.review"], "evidence").split()[0]
             record["knowledge_proposal"] = knowledge_candidate(
                 record, delivery_sections(body), knowledge(self.root, self.policy))
@@ -3645,8 +3701,8 @@ def main(argv=None):
                     marker = dict(result="NOT_RUN", run=os.urandom(16).hex())
                     record.setdefault("checks", {})[role] = marker
                 # Keep raw output local. Capture just the structured control identifiers.
-                args.probes, args.states = [], []
-                current = record.get("quality_version") in (29, 210)
+                args.probes, args.states, args.visits = [], [], []
+                current = record.get("quality_version") in (29, 210, 211)
                 # Treat known skipped-test
                 # summaries as incomplete even if the runner exits successfully.
                 with tempfile.TemporaryFile() as stream:
@@ -3659,9 +3715,12 @@ def main(argv=None):
                         if current and text.startswith("AAW_PROBE "):
                             require(len(args.probes) < 6 and len(text) < 200, "Unexpected probe output")
                             args.probes.append(text.strip())
-                        if record.get("quality_version") == 210 and text.startswith("AAW_STATE "):
+                        if record.get("quality_version") in (210, 211) and text.startswith("AAW_STATE "):
                             require(len(args.states) < 4 and len(text) < 65536, "Unexpected state output")
                             args.states.append(text.strip())
+                        if record.get("quality_version") == 211 and text.startswith("AAW_VISIT "):
+                            require(len(args.visits) < 4 and len(text) < 256, "Unexpected journey output")
+                            args.visits.append(text.strip())
                         failed |= bool(FAILED_RUN.search(text)) or (current and text.startswith("AAW_GAP "))
                         incomplete |= bool(INCOMPLETE_RUN.search(text))
                 with workflow.registry() as data:

@@ -1,5 +1,11 @@
 # Changelog
 
+## Agile Agent Workflow 2.11.0 - Unreleased
+
+- Keep one material distinction visible when narrowing a new MVP and check what happens with missing evidence.
+- Bind independent verification to an ordered, directed interaction and optional fresh reads.
+- Report contested benchmark labels separately from frozen results. Keep 2.10 and maintenance routing compatible.
+
 ## Agile Agent Workflow 2.10.0 - Unreleased
 
 - Connect a beneficiary task, a design walkthrough, an in-scope demo and independent observations on new MVPs.

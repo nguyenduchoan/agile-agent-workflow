@@ -1,7 +1,7 @@
 # Evidence for new MVPs · 2.9
 
 Use after the sealed free reads. Apply these changes to decisions-26.md, review-27.md
-and interaction-28.md for quality_version 29 or 210. For 210 add [product review](product-210.md). Keep existing fields and the
+and interaction-28.md for quality_version 29, 210 or 211. For 210 and 211 add [product review](product-210.md). Keep existing fields and the
 customer's language. No new gates for LIGHT, DELTA or earlier records.
 
 ## BA before domain-discovery

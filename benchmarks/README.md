@@ -1,5 +1,38 @@
 # Thử nghiệm Agile Agent Workflow
 
+## Bản 2.11
+
+Trước khi giao bài chấm, đối chiếu các trường gốc và biên nhận của từng vai.
+Gói `qc-plan --export` đã lược thông tin để lập kế hoạch độc lập và không đủ để chấm BA.
+Lệnh sau nhận bản đồ trường của vai tương ứng hoặc gói có thuộc tính `fields`.
+Kiểm tên trường, các mục tối thiểu, phạm vi vai, đề gốc và nội dung không rỗng.
+Kiểm riêng dấu băm và nguồn gốc, vì hai gói cùng thiếu một mục ngoài danh sách tối thiểu vẫn có thể khớp.
+
+```sh
+python3 -B benchmarks/assess.py check-fields BA "$PRIVATE/old/ba.json" "$PRIVATE/new/ba.json"
+python3 -B benchmarks/assess.py check-fields SA "$PRIVATE/old/sa.json" "$PRIVATE/new/sa.json"
+```
+
+Dùng [assess.py](assess.py) để so lại hai nhóm trên câu có phân xử độc lập.
+Khóa danh sách mã, ngưỡng, người đọc, cách xử lý bất đồng và tiêu chí trước khi mở nhãn.
+Ẩn cả nhóm lẫn đáp án khi đưa lập luận cho người phân xử. Giữ dữ liệu trong thư mục riêng.
+
+```sh
+python3 -B benchmarks/assess.py adjudicate "$PRIVATE/key.json" "$PRIVATE/opinions.json" "$PRIVATE/arms.json"
+```
+
+- `key.json` theo cấu trúc lệnh `score`. `arms.json` là đối tượng gồm hai tên nhóm,
+  mỗi tên trỏ tới một danh sách phiếu của lệnh `score` trên cùng bộ mã.
+- `opinions.json` có `panel` là danh sách ít nhất ba mã giám khảo khác nhau và `items`
+  ánh xạ từng mã câu cần xét đến phiếu theo giám khảo. Mỗi phiếu có `severity` và `reason`.
+  Có thể ghi `AMBIGUOUS` nếu hai cách hiểu hợp lý dẫn đến kết luận trái nhau.
+- `frozen` chấm theo khóa gốc. `reviewed` chỉ đổi nhãn khi đủ phiếu đồng thuận.
+  Các câu chưa đủ phiếu, mơ hồ hoặc bất đồng được tách riêng. Câu ngoài danh sách
+  phân xử giữ nhãn gốc. Công bố cả mẫu số, số câu chưa phân xử và ca trọng yếu bị tách.
+  `order_reversed` so thứ tự số nhãn đúng. Giá trị null khi mẫu rỗng, có phiếu chấm
+  còn thiếu trên tập tính điểm hoặc có ca trọng yếu chưa phân xử được.
+  Công cụ không xác nhận tư cách người chấm hay tính đúng đắn của lý do.
+
 ## Bản 2.10
 
 [Kết quả thí điểm và giới hạn](v210/REPORT.vi.md)
