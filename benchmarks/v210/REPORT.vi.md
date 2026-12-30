@@ -29,7 +29,9 @@ Mỗi giai đoạn được chấm ba lần bằng gói đổi mã, cùng trọn
 
 ## Thử ngắn và chi phí
 
-Bốn người đọc xử lý 12 cặp tình huống thuộc ba miền, mỗi người nhận một nửa cặp trong một điều kiện hướng dẫn. Cả hai điều kiện nhận diện đúng 9 hồ sơ cần sửa và 3 hồ sơ phải chặn. Theo khóa, nhóm cũ trả nhầm 4/12 hồ sơ hợp lệ, nhóm mới 1/12. Có một ca tranh chấp do điều kiện giữ thông tin khi chuyển ngữ cảnh chưa đủ rõ. Giữ khóa ban đầu. Cỡ mẫu nhỏ, khác người đọc, chưa chạy 12 cặp dự án đầy đủ.
+Bốn người đọc xử lý 12 cặp tình huống thuộc ba miền, mỗi người nhận một nửa cặp trong một điều kiện hướng dẫn. Cả hai điều kiện nhận diện đúng 9 hồ sơ cần sửa và 3 hồ sơ phải chặn. Theo khóa, nhóm cũ trả nhầm 4/12 hồ sơ hợp lệ, nhóm mới 1/12. Cả hai nhóm phản đối cùng một đáp án. Nhóm cũ còn nêu ba phản ví dụ riêng.
+
+**Kết luận đảo chiều nếu xét lại chất lượng đề.** Theo khóa ban đầu, nhóm cũ đúng 20/24 và nhóm mới 23/24. Trong phân tích độ nhạy sau chấm, nếu chấp nhận ba phản ví dụ về biên, điều kiện đồng thời và mất ngữ cảnh thì kết quả lần lượt là 23/24 và 22/24. Nếu chấp nhận cả phản ví dụ thứ tư về biến gây nhiễu thì là 24/24 và 21/24. Giữ nguyên khóa gốc. Không coi chênh lệch trả nhầm là bằng chứng cải thiện. Cần người phân xử độc lập trước khi dùng đề mới. Cỡ mẫu nhỏ, khác người đọc, chưa chạy 12 cặp dự án đầy đủ.
 
 | Chỉ số | 2.9 | 2.10 |
 |---|---:|---:|
