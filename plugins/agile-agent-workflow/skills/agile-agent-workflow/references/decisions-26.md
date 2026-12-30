@@ -1,5 +1,8 @@
 # Review an MVP decision / Đối chiếu quyết định MVP
 
+For MVP records with quality_version 29, after sealing the free reads apply
+[the updated evidence rules](evidence-29.md) wherever they differ below.
+
 Applies to new MVPs only. Use the customer's language. Keep each tag on one visible line, with
 at least four distinct words of evidence, outside fences and comments. Identifiers use ASCII
 letters, digits, dots, hyphens or underscores. No access to old runs, answer keys or examples.

@@ -1,5 +1,8 @@
 # Domain Discovery for a new MVP
 
+For MVP records with quality_version 29, after sealing the free reads apply
+[the updated evidence rules](evidence-29.md) wherever they differ below.
+
 The customer's words are the starting point. BA owns two passes in the same task. SA makes a
 separate decision after the design. A file reservation such as `--scope src` only limits writes.
 Choose a neutral title and reserve likely paths without deciding which outcome to implement.

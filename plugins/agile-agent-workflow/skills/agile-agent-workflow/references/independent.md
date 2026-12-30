@@ -1,5 +1,8 @@
 # Independent review for benchmarks or high uncertainty
 
+For MVP records with quality_version 29, after sealing the free reads apply
+[the updated evidence rules](evidence-29.md) wherever they differ below.
+
 Use fresh, authorized agents. Give BA and SA separate empty directories and the identical
 verbatim brief, milestone and operational limits. No access to the other author, other
 trials, product examples, customer simulations or proposed scope. Keep each first read

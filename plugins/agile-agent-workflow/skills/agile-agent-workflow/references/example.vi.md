@@ -66,8 +66,8 @@ Chi phí xây thấp, dễ quay về điện thoại nhưng phụ thuộc ca tr�
 ### BA.signals
 
 [cost] Giả sử lễ tân mất 4 phút mỗi cuộc gọi, phải chuẩn bị 30 phút mỗi tuần.
-[value] K*(F*d-M)>=C với K tuần, F lượt/tuần, d phút tiết kiệm/lượt, M công tuần và C công đầu tính bằng phút. Nếu còn 1 phút hỗ trợ mỗi lượt, 10 lượt mỗi tuần mới bù công chuẩn bị, chưa kể xây dựng.
-[switch] Đo tại quầy trong một tuần, nếu ít lượt hơn thì giữ điện thoại.
+[value] K*(F*d-M)>=C với K tuần, F lượt/tuần, d phút tiết kiệm/lượt, M chênh công tuần và C chênh công đầu so với điện thoại tính bằng phút. Nếu còn 1 phút hỗ trợ mỗi lượt, 10 lượt mỗi tuần mới bù công chuẩn bị, chưa kể xây dựng.
+[switch] Nhiều cuộc bị lỡ và khách tự điền được | Thử đặt lịch giới hạn | Khách vẫn cần nhân viên nhập hộ | Giữ kênh điện thoại | Chủ tiệm dừng nếu nhân viên từ chối tăng ca
 
 Đo thời gian phản hồi và xem cách ghi lịch tại quầy. Nếu lịch rời rạc thì ưu tiên duyệt tay.
 Nếu khách bỏ đi khi phải đợi và tiệm quản lý được một nguồn duy nhất, tự chốt có lợi hơn.
@@ -130,6 +130,7 @@ giờ khác và xác nhận lại. Nếu mất phản hồi, khách kiểm tra l
 
 ### BA.rules
 
+[semantics] {"sets":[],"ordered":[],"failure":"unchanged"}
 [effects] {"change":["rows"],"preserve":["staff"],"failure":{"rows":0,"staff":1}}
 
 [contract] R1 AC-1 slotA {"before":{"rows":0,"staff":1},"after":{"rows":1,"staff":1},"keep":["staff"],"forbid":{"rows":2}}
@@ -190,7 +191,7 @@ Giả định này của bài tập phải được kiểm tra. Hủy qua điệ
 [counter] A1 Lễ tân vừa nhận hẹn điện thoại nhưng bảng giờ vẫn báo trống.
 [impact] Khách đi đến tiệm dù không còn thợ.
 [test] AC-1 Dùng sổ quầy và gửi mã thủ công rồi đo công tiếp nhận.
-[decision] Nếu công gửi mã thấp hơn công đồng bộ thì hoãn tự động hóa.
+[decision] So sánh gửi mã và gọi trực tiếp | Nếu công gửi mã thấp hơn, thử đặt một ca | Nếu quầy vẫn phải gọi lại thì hoãn tự động hóa
 [alignment] R1 AC-1 MATCH slotA {"rows": 1, "staff": 1}
 Chỉ báo có hẹn khi quầy thấy lịch, nút chọn ca chưa xác nhận.
 

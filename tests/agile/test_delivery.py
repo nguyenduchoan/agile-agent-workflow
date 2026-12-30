@@ -1,6 +1,7 @@
 """Exercise the actual multilingual worksheets and role gates in disposable Git worktrees."""
 
 import json
+import sys
 from pathlib import Path
 
 from .support import FIRST_SA, SKILL, workflow
@@ -70,7 +71,23 @@ class DeliveryTest(WorkflowCase):
         if "QC" in roles:
             self.replace("- [ ] AC-", "- [x] AC-")
             self.task(self.work, status="review")
-            self.attest(self.work)
+            record = self.registry()["tasks"]["t1"]
+            if record.get("quality_version") == 29 and workflow.panel(record):
+                args = ("verify", "--id", "t1", "--owner", self.owner, "--label", "paired controls")
+                self.cli(*args, "--result", "PASS", cwd=self.work, ok=False)
+                self.cli(*args, "--run", sys.executable, "-c", "print('OK')", cwd=self.work, ok=False)
+                run = """for label, wrong in [('SA', 2), ('QC', 0)]:
+    for rows, outcome in [(1, 'CLEAN'), (wrong, 'REJECT')]:
+        assert (rows == 1) == (outcome == 'CLEAN')
+        print('AAW_PROBE AC-1', label, 'rows-' + label, outcome)
+"""
+                gap = self.cli(*args, "--run", sys.executable, "-c", run + "print('AAW_GAP mismatch')",
+                               cwd=self.work, ok=False)
+                self.assertEqual(json.loads(gap.stdout)["result"], "FAIL")
+                result = self.cli(*args, "--run", sys.executable, "-c", run, cwd=self.work)
+                self.assertEqual(set(json.loads(result.stdout)["probes"]["pairs"]), {"SA", "QC"})
+            else:
+                self.attest(self.work)
 
     def route(self, role, *extra, owner=None, ok=True):
         recipient = owner or self.owner

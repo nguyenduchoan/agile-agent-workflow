@@ -3,7 +3,7 @@ name: agile-agent-workflow
 description: Use Agile Agent Workflow for vague customer briefs, product discovery, quick UI mockups, solution architecture, and multi-step Git changes. Guide BA, SA, Dev and QC through MVP, UAT or PROD with verifiable handoffs and isolated worktrees. Use in projects that adopt this workflow or when asked to set it up. Skip unrelated questions and trivial edits.
 license: MIT
 metadata:
-  version: "2.8.0"
+  version: "2.9.0"
   homepage: "https://github.com/nguyenduchoan/agile-agent-workflow"
 ---
 
@@ -37,7 +37,7 @@ the assumption and resolve material ambiguity before building. Analysis or mock 
 without starting a Git task or implying implementation approval. For product implementation, use
 `start` or `adopt` with `--milestone`. Follow [role handoffs](references/delivery.md) on each slice.
 After both free readings are sealed, follow [independent challenge](references/review-27.md).
-For new MVPs all four roles read [Interaction checks](references/interaction-28.md) and [Decision checks](references/decisions-26.md) before filling the worksheet.
+After free readings are sealed, for new MVPs all four roles read [Evidence rules](references/evidence-29.md), [Interaction checks](references/interaction-28.md) and [Decision checks](references/decisions-26.md) before filling the worksheet.
 
 BA, SA and QC must read [Business Review](references/business-review.md). BA covers first use,
 a complete business cycle and the product boundary. SA checks the design independently and runs

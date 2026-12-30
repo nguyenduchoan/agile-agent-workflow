@@ -1,5 +1,8 @@
 # Interaction checks for new MVPs · 2.8
 
+For MVP records with quality_version 29, after sealing the free reads apply
+[the updated evidence rules](evidence-29.md) wherever they differ below.
+
 After free readings have been sealed, apply these checks alongside decisions-26.md and review-27.md.
 No new sections. Put each tag on its own line in the named field. Each pipe-delimited part after
 the first must be different, at least three distinct words. Use the customer's language.

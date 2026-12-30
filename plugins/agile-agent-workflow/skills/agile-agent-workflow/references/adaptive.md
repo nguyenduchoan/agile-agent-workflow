@@ -1,5 +1,8 @@
 # Routing, reusable decisions and evidence
 
+For MVP records with quality_version 29, after sealing the free reads apply
+[the updated evidence rules](evidence-29.md) wherever they differ below.
+
 Before assigning roles, inspect the brief, applicable existing decisions, tests and actual
 impact. Run `route --title TEXT --scope PATH` with the same optional `--intent`, `--mode`
 and paths as start/adopt. The assistant decides semantic intent from context. Auto uses

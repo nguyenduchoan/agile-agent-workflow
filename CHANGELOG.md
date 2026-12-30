@@ -1,5 +1,11 @@
 # Changelog
 
+## Agile Agent Workflow 2.9.0 - Unreleased
+
+- Test alternative decisions and incremental value after independent readings.
+- Declare collection and failure semantics. Bind independent QC controls and approval evidence to the verified revision.
+- Keep existing tasks and maintenance routing compatible. Add a frozen regression and blind pilot.
+
 ## Agile Agent Workflow 2.8.0 - Unreleased
 
 - Compare intended, preserved and failed outcomes. Check interacting rules, interrupted work and dependent assumptions.

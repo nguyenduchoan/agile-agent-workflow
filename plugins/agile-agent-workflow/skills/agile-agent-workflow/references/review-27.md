@@ -1,5 +1,8 @@
 # Independent MVP challenge · 2.7
 
+For MVP records with quality_version 29, after sealing the free reads apply
+[the updated evidence rules](evidence-29.md) wherever they differ below.
+
 Use only after free first reads. Keep old answers and evaluation criteria out of the project.
 Each author saves an unstructured first.md, no tags required. Seal both before sharing any
 checklist. BA does not see SA until handoff. Use the customer's language. Keep the existing
