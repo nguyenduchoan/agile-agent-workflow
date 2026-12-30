@@ -2,6 +2,8 @@
 
 ## Bản 2.11
 
+[Kết quả thí điểm, phân xử nhãn và giới hạn](v211/REPORT.vi.md)
+
 Trước khi giao bài chấm, đối chiếu các trường gốc và biên nhận của từng vai.
 Gói `qc-plan --export` đã lược thông tin để lập kế hoạch độc lập và không đủ để chấm BA.
 Lệnh sau nhận bản đồ trường của vai tương ứng hoặc gói có thuộc tính `fields`.
